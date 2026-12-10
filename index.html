@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: o navegador só aceita o que a página precisa. connect-src aceita https: porque o servidor
      de rotas próprio (OSRM) é configurável na aba Lojas. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-uWHc7Pge3jiKWU177kWNP24vJiJt9KNf27vVj+SbiBE=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-mbtZwHQQUrklmnG2rrGqshnjti0hxCFAL1FQyERvNs0='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#30363b">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1088,17 +1088,38 @@ function paraEstado(db) {
       store: r.loja || '—', veh: r.veiculo || '', driver: r.motorista || '', seller: vend(p), km: n(r.km), cost: n(r.custo), freight: n(r.frete), plannedDay: r.dia_planejado || '', gratis: !!p.frete_gratis
     };
   });
-  const tripAdj = (db.ajustes || []).map(a => ({ id: String(a.id), store: String(a.loja_id), veh: String(a.veiculo_id), keys: (a.chaves || []).map(String), dados: a.dados || {} }));
   const paradasDe = new Map();
   for (const x of (db.paradas || []).slice().sort((a, b) => a.ordem - b.ordem)) { const k = String(x.viagem_id); if (!paradasDe.has(k)) paradasDe.set(k, []); paradasDe.get(k).push(x); }
-  const tripReg = (db.viagens || []).filter(v => v.plano && Array.isArray(v.plano.keys) && v.plano.base).sort((a, b) => a.id - b.id).map(v => {
+  // plano gravado no banco: qualquer um da operação grava esse JSON; aqui tudo vira número, menos os
+  // textos conhecidos (que a tela mostra escapados). Sem isso, um texto com HTML entraria cru nos relatórios.
+  const TEXTOS = new Set(['motorista', 'cidades', 'fuel']), ITENS = ['hosp', 'cafe', 'almoco', 'jantar', 'agua'];
+  const numerico = (o, k) => {
+    if (k && TEXTOS.has(k)) return o == null ? '' : String(o);
+    if (k === 'faltam') return Array.isArray(o) ? o.map(String).filter(x => /^[a-zà-ú ]{1,30}$/i.test(x)) : [];
+    if (Array.isArray(o)) return o.map(x => numerico(x));
+    if (o && typeof o === 'object') { const r = {}; for (const [kk, v] of Object.entries(o)) r[kk] = numerico(v, kk); return r; }
+    if (typeof o === 'boolean' || o == null) return o;
+    const n = Number(o); return Number.isFinite(n) ? n : 0;
+  };
+  const lista = x => Array.isArray(x) ? x.map(String) : [];
+  const dadosOk = d => d && typeof d === 'object' && !Array.isArray(d) ? numerico(d) : {};
+  const planoOk = pl => {   // plano de despesa sempre com os campos que a tela usa
+    const p = pl && typeof pl === 'object' ? numerico(pl) : {};
+    const it = p.itens && typeof p.itens === 'object' ? p.itens : {};
+    p.itens = {}; for (const k of ITENS) { const x = it[k] && typeof it[k] === 'object' ? it[k] : {}; p.itens[k] = { q: +x.q || 0, v: +x.v || 0, total: +x.total || 0 }; }
+    for (const k of ['km', 'kml', 'litros', 'preco', 'abastecimento', 'pedagio', 'refeicoes', 'total']) p[k] = +p[k] || 0;
+    p.motorista = String(p.motorista || ''); p.cidades = String(p.cidades || ''); p.faltam = Array.isArray(p.faltam) ? p.faltam : [];
+    return p;
+  };
+  const tripAdj = (db.ajustes || []).map(a => ({ id: String(a.id), store: String(a.loja_id), veh: String(a.veiculo_id), keys: lista(a.chaves), dados: dadosOk(a.dados) }));
+  const tripReg = (db.viagens || []).filter(v => v.plano && typeof v.plano === 'object' && Array.isArray(v.plano.keys) && v.plano.base && typeof v.plano.base === 'object').sort((a, b) => a.id - b.id).flatMap(v => { try {
     const pl = v.plano, r = { id: String(v.id), status: v.status === 'concluida' && pl.plan ? 'concluida' : 'aberta', date: v.data, store: String(v.loja_id), veh: v.veiculo_id != null ? String(v.veiculo_id) : '',
-      storeName: pl.storeName || '', vehName: pl.vehName || '', keys: pl.keys.map(String),
+      storeName: String(pl.storeName || ''), vehName: String(pl.vehName || ''), keys: pl.keys.map(String),
       motoristaId: v.motorista_id != null ? String(v.motorista_id) : '', motoristaNome: v.motorista_id != null && mem.has(String(v.motorista_id)) ? mem.get(String(v.motorista_id)).nome : '',
-      paradas: (paradasDe.get(String(v.id)) || []).map(x => ({ pedido: String(x.pedido_id), ordem: x.ordem, previsao: x.previsao ? new Date(x.previsao).toISOString() : null })), done: (pl.done || []).map(String), adjId: pl.adjId || '', dados: pl.dados || {}, base: pl.base, qty: pl.qty || 0, qtys: pl.qtys || {}, presas: (pl.presas || []).map(String), plannedDay: pl.plannedDay || '', mapa: pl.mapa || null };
-    if (r.status === 'concluida') r.plan = pl.plan;
-    return r;
-  });
+      paradas: (paradasDe.get(String(v.id)) || []).map(x => ({ pedido: String(x.pedido_id), ordem: x.ordem, previsao: x.previsao ? new Date(x.previsao).toISOString() : null })), done: lista(pl.done), adjId: String(pl.adjId || ''), dados: dadosOk(pl.dados), base: numerico(pl.base || {}), qty: numerico(pl.qty || 0), qtys: numerico(pl.qtys || {}), presas: lista(pl.presas), plannedDay: String(pl.plannedDay || '').slice(0, 20), mapa: pl.mapa ? { ...numerico({ ...pl.mapa, pts: [] }), pts: (Array.isArray(pl.mapa.pts) ? pl.mapa.pts : []).map(x => [Number(x[0]) || 0, Number(x[1]) || 0, x[2] == null ? '' : String(x[2]).slice(0, 80)]) } : null };
+    if (r.status === 'concluida') r.plan = planoOk(pl.plan);
+    return [r];
+  } catch (e) { return []; } });   // viagem com plano estragado fica de fora; o resto abre normal
   const sellers = (db.membros || []).filter(m => m.ativo !== false).map(m => ({ id: String(m.id), nome: m.nome, papel: m.papel }));
   return { v: 1, sample: false, stores, settings, deliveries, history, tripAdj, tripReg, sellers };
 }
@@ -1161,7 +1182,7 @@ function criarNuvem(opts) {
   async function sair(descartar) {
     const k = pendentes();
     if (k && !descartar) return k;
-    clearTimeout(timer);
+    clearTimeout(timer); pararAoVivo();
     if (armazenamento && eu) try { armazenamento.removeItem(chaveCache()); } catch (e) {}
     eu = null; base = null;
     try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
@@ -1272,6 +1293,28 @@ function criarNuvem(opts) {
   function pendentes() { return getS && base ? pendencias(base, linhas(getS(), cidadeDe)) : 0; }
 
   function ligar(fnS) { getS = fnS; }
+
+  // ---- tempo real: o banco avisa quando alguém muda uma destas tabelas.
+  // Cada aviso só chega a quem pode ver a linha (regra de acesso do perfil). Aqui o aviso serve só de sinal:
+  // os dados são relidos pelo caminho normal. O eco do que este aparelho acabou de gravar é ignorado.
+  let canal = null, fimEnvio = 0;
+  function aoVivo(tabelas, aviso) {
+    pararAoVivo();
+    if (!eu || !sb || typeof sb.channel !== 'function') return false;
+    let t = 0;
+    const chegou = () => {
+      if (ocupado || Date.now() - fimEnvio < 2500) return;
+      clearTimeout(t); t = setTimeout(() => { try { aviso(); } catch (e) {} }, 800);
+    };
+    // canal privado da empresa: o banco manda só "mudou a tabela X" (sem dados) e só membros da empresa recebem
+    const quero = new Set(tabelas);
+    const c = canal = sb.channel(`empresa:${eu.empresa_id}`, { config: { private: true } });
+    c.on('broadcast', { event: 'mudou' }, m => { const tb = m && m.payload && m.payload.t; if (!tb || quero.has(tb)) chegou(); });
+    Promise.resolve(sb.realtime && sb.realtime.setAuth ? sb.realtime.setAuth() : null).catch(() => {})
+      .then(() => { if (canal === c) c.subscribe(); });
+    return true;
+  }
+  function pararAoVivo() { if (canal) { try { sb.removeChannel(canal); } catch (e) {} canal = null; } }
   function agendar(ms = 700) {
     guardar();
     clearTimeout(timer);
@@ -1396,6 +1439,10 @@ function criarNuvem(opts) {
         const d = S.deliveries.find(x => x.id === id);
         // cliente já gravado numa tentativa anterior (a conexão caiu antes do pedido): reaproveita
         let cid = p.cliente && ehDb(p.cliente) ? +p.cliente : null, criado = false;
+        if (cid) {   // a limpeza diária apaga cliente sem pedido depois de 7 dias: confere antes de usar
+          const { data, error } = await sb.from('clientes').select('id').eq('id', cid).maybeSingle();
+          if (!error && !data) cid = null;
+        }
         if (!cid) { const c = await inserir('clientes', { nome: p.nome, telefone: p.telefone }, 'cliente ' + p.nome); cid = c.id; criado = true; if (d) d.cid = String(cid); }
         let r;
         try { r = await inserir('pedidos', { ...linhaPedido(p), cliente_id: cid }, 'entrega de ' + p.nome); }
@@ -1538,7 +1585,7 @@ function criarNuvem(opts) {
         avisar('erro', e.message || 'O banco recusou a alteração.');
         avisar('recarregar');                  // volta para o que está no banco
       }
-    } finally { ocupado = false; }
+    } finally { ocupado = false; fimEnvio = Date.now(); }
   }
 
   // ---- Área do vendedor: as próprias vendas (o banco mostra só as do vendedor ou do time do gestor comercial).
@@ -1678,7 +1725,7 @@ function criarNuvem(opts) {
     return k;
   }
 
-  return { sessao, entrar, sair, identificar, conferirConexao, carregar, minhasVendas, minhasRotas, rastrear, enviarFoto, concluirEntrega, linksFotos, comprovacoes, conferir, limparFotosVencidas, doCache, ligar, agendar, sincronizar, pendentes, importarHistorico, get eu() { return eu; }, get base() { return base; }, set base(b) { base = b; } };
+  return { aoVivo, pararAoVivo, sessao, entrar, sair, identificar, conferirConexao, carregar, minhasVendas, minhasRotas, rastrear, enviarFoto, concluirEntrega, linksFotos, comprovacoes, conferir, limparFotosVencidas, doCache, ligar, agendar, sincronizar, pendentes, importarHistorico, get eu() { return eu; }, get base() { return base; }, set base(b) { base = b; } };
 }
 
 const api = { CONFIG, criarNuvem, linhas, soBanco, diferencas, pendencias, paraEstado, classificar, ehDb };
@@ -3879,7 +3926,7 @@ function renderList() {
 <div class="venda-vals"><label>Valor da negociação (R$)<input data-f="valor" inputmode="decimal" value="${esc(decBR(d.valor))}"></label><label>Entrada (R$)<input data-f="entrada" inputmode="decimal" value="${esc(decBR(d.entrada))}"${d.valor == null ? ' disabled' : ''}></label><div class="restante"><span>Restante</span><b>${d.valor != null ? Despesa.reais(restanteDe(d)) : '—'}</b></div></div>
 </fieldset>
 <label>Observação<textarea data-f="note" maxlength="2000" rows="3">${esc(d.note)}</textarea></label>
-<div class="btnrow"><button type="button" data-a="map">Ver no mapa</button><button type="button" data-a="move">Mover pino</button><button type="button" data-a="done">${d.done ? 'Voltar para pendente' : d.kind === 'coleta' ? 'Marcar coletada' : 'Marcar entregue'}</button><button type="button" data-a="del" class="danger">Excluir</button></div>
+<div class="btnrow"><button type="button" data-a="map">Ver no mapa</button><button type="button" data-a="move">Mover pino</button>${d.viaMotorista ? '' : `<button type="button" data-a="done">${d.done ? 'Voltar para pendente' : d.kind === 'coleta' ? 'Marcar coletada' : 'Marcar entregue'}</button>`}<button type="button" data-a="del" class="danger">Excluir</button></div>
 </div></li>`;
   }).join('');
 }
@@ -4493,9 +4540,10 @@ async function abrirSessao(sessao) {
   let eu;
   try { eu = await NV.identificar(sessao.user.id); }
   catch (e) { telaAcesso('msg', 'Sem conexão com o sistema', 'Verifique a internet e tente de novo.', { tentar: true, sair: true }); return; }
-  if (!eu) { telaAcesso('msg', 'Acesso não liberado', 'Seu login existe, mas não está ativo no cadastro da empresa. Fale com a gestão.', { sair: true }); return; }
-  if (['vendedor', 'gestor_comercial'].includes(eu.papel)) { telaVendas(); return; }
-  if (eu.papel === 'motorista') { telaMotorista(); enviarFila(); return; }
+  uidSessao = sessao.user.id;
+  if (!eu) { limparAparelho(sessao.user.id); telaAcesso('msg', 'Acesso não liberado', 'Seu login existe, mas não está ativo no cadastro da empresa. Fale com a gestão.', { sair: true }); return; }
+  if (['vendedor', 'gestor_comercial'].includes(eu.papel)) { telaVendas(); NV.aoVivo(['pedidos', 'entrega_conclusao'], novidadesDoPainel); return; }
+  if (eu.papel === 'motorista') { telaMotorista(); enviarFila(); NV.aoVivo(['viagens', 'viagem_paradas', 'pedidos'], novidadesDoPainel); return; }
   if (!eu.operacao) { telaAcesso('msg', `Olá, ${eu.nome}`, 'Seu perfil ainda não tem uma tela no sistema. Fale com a gestão.', { sair: true }); return; }
   NV.ligar(() => S);
   const cache = NV.doCache();
@@ -4514,10 +4562,50 @@ async function abrirSessao(sessao) {
   // alterações feitas sem internet da última vez: envia e depois atualiza com o que está no banco
   if (pend) { await NV.sincronizar(); if (!NV.pendentes()) recarregar(); }
   else NV.agendar(0);
-  // LGPD: uma vez por dia, apaga as fotos de entrega com mais de 12 meses (ou de cliente anonimizado)
+  NV.aoVivo(['pedidos', 'viagens', 'viagem_paradas', 'entrega_conclusao', 'pedido_venda', 'lojas', 'veiculos'], novidadesDaEquipe);
+  // LGPD: uma vez por dia, apaga as fotos de entrega que passaram do prazo de guarda (politica_retencao.dias_fotos, mínimo 90 dias)
   const kLimpa = 'rotas-maxpower-limpeza-fotos';
   if (localStorage.getItem(kLimpa) !== todayISO()) NV.limparFotosVencidas().then(() => localStorage.setItem(kLimpa, todayISO())).catch(() => {});
 }
+// ================= tempo real: o que outra pessoa muda aparece sozinho
+// Não atualiza no meio de uma digitação nem com alteração ainda não enviada: espera e aplica depois.
+let novidade = false;
+function ocupadoNaTela() {
+  const a = document.activeElement;
+  return !!((a && a.matches && a.matches('input,textarea,select') && !a.closest('#painel')) || openEdit.size || !$('#pdfView').hidden);
+}
+async function novidadesDaEquipe() {
+  if (MODO !== 'nuvem' || !NV || !NV.eu || !NV.eu.operacao) return;
+  if (NV.pendentes() || ocupadoNaTela()) { novidade = true; return; }
+  novidade = false;
+  let novo;
+  try { novo = await NV.carregar(fixN); } catch (e) { novidade = true; return; }
+  // os dados novos entram já: a base do banco foi trocada e o estado antigo não pode ser enviado por cima
+  S = novo;
+  syncSettings(); renderStores(); renderAll(); requestOptimize(0);
+  if (!$('#tab-relatorios').hidden) renderComprovacoes(true);
+}
+async function novidadesDoPainel() {
+  if (CC || (telaAtual !== telaMotorista && telaAtual !== telaVendas)) return;
+  const a = document.activeElement;
+  if (a && a.matches && a.matches('input,textarea,select')) { novidade = true; return; }
+  novidade = false;
+  const y = scrollY, p = $('#painel'), py = p ? p.scrollTop : 0;
+  await telaAtual();
+  scrollTo(0, y); if (p) p.scrollTop = py;
+}
+const aplicarNovidade = () => { if (!novidade || !NV || !NV.eu) return; if (NV.eu.operacao) novidadesDaEquipe(); else novidadesDoPainel(); };
+document.addEventListener('focusout', () => setTimeout(aplicarNovidade, 300));
+setInterval(aplicarNovidade, 5000);
+// voltou para o app (celular desbloqueado, aba de volta): confere se perdeu algum aviso
+// mesmo efeito de um aviso do banco (usado pelos testes)
+addEventListener('rotas-novidade', () => { novidade = true; aplicarNovidade(); });
+let saiuEm = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { saiuEm = Date.now(); return; }
+  if (!NV || !NV.eu || !saiuEm || Date.now() - saiuEm < 60000) return;
+  novidade = true; aplicarNovidade();
+});
 // ================= telas do vendedor, do motorista e do cliente (rastreio)
 // Cada uma ocupa a tela inteira (#painel). O banco filtra o que cada perfil vê; aqui nada de custo aparece.
 const SIT = { novo: 'Aguardando rota', planejado: 'Rota planejada', em_rota: 'Saiu para entrega', entregue: 'Entregue', falhou: 'Não entregue', cancelado: 'Cancelado' };
@@ -4539,9 +4627,31 @@ function abrirPainel(html) {
 const topoPainel = (tit, sub, sair) => `<header class="pn-top"><div class="pn-id"><b>${esc(tit)}</b><small>${esc(sub)}</small></div>${sair ? `<div class="pn-acts"><button type="button" data-pn="atualizar">Atualizar</button><button type="button" data-pn="sair">Sair</button></div>` : ''}</header>`;
 const erroPainel = msg => `<div class="pn-vazio"><p>${esc(msg)}</p><button type="button" class="primary" data-pn="atualizar">Tentar de novo</button></div>`;
 let telaAtual = null;
+// LGPD: ao sair (ou com o acesso retirado), nada do usuário fica no aparelho: fotos e dados da fila
+// sem envio e a chave do serviço de rotas
+let uidSessao = null;
+// tudo = true (botão Sair): apaga também o que outro usuário deixou no aparelho (sessão que expirou)
+async function limparAparelho(uid, tudo) {
+  try {
+    localStorage.removeItem(KEY_ORS);
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('rotas-maxpower-nuvem:') && (tudo || k === 'rotas-maxpower-nuvem:' + uid)) localStorage.removeItem(k);
+    }
+    // cópia antiga do modo local: só sai se já foi enviada ao sistema
+    if (tudo && localStorage.getItem(KEY_IMPORT)) localStorage.removeItem(KEY);
+  } catch (e) {}
+  try { for (const it of await FILA.todos()) if (tudo || it.user === uid) await FILA.tirar(it.chave); } catch (e) {}
+}
+async function sairDeVez() { await limparAparelho(uidSessao || (NV && NV.eu ? NV.eu.user_id : null), true); await NV.sair(true); location.reload(); }
 $('#painel').addEventListener('click', async e => {
   const b = e.target.closest('[data-pn]');
-  if (b && b.dataset.pn === 'sair') { await NV.sair(true); location.reload(); return; }
+  if (b && b.dataset.pn === 'sair') {
+    let k = 0; try { k = (await FILA.todos()).length; } catch (x) {}
+    if (k) twoStep(b, `${plural(k, 'entrega guardada', 'entregas guardadas')} sem enviar: toque de novo para sair e apagar`, sairDeVez);
+    else sairDeVez();
+    return;
+  }
   if (b && b.dataset.pn === 'atualizar' && telaAtual) { telaAtual(); return; }
   const c = e.target.closest('[data-copiar]');
   if (c) copy(c.dataset.copiar, 'Link de rastreio copiado');
@@ -4666,6 +4776,9 @@ async function iniciarAcesso() {
     clearTimeout(trocaT); trocaT = setTimeout(() => { renderStores(); renderTolls(); requestOptimize(0); }, 60);
   };
   if (MODO === 'local') { aplicarModo(); return; }
+  // dentro de outro site (moldura): não abre o login, para ninguém disfarçar botões por cima (clickjacking)
+  let emoldurado = true; try { emoldurado = window.top !== window.self; } catch (e) {}
+  if (emoldurado) { telaAcesso('msg', 'Abra o sistema direto no navegador', 'Por segurança, o Rotas Maxpower não funciona dentro de outra página.'); const a = document.createElement('a'); a.href = location.href; a.target = '_top'; a.rel = 'noopener'; a.className = 'btn primary'; a.textContent = 'Abrir o sistema'; $('#acessoMsg .btnrow').appendChild(a); return; }
   telaAcesso('msg', 'Carregando…', '');
   let sessao = null;
   try { sessao = await NV.sessao(); } catch (e) {}
@@ -4682,13 +4795,11 @@ $('#loginForm').addEventListener('submit', async e => {
   finally { b.disabled = false; }
 });
 $('#amTentar').addEventListener('click', () => iniciarAcesso());
-$('#amSair').addEventListener('click', async () => { await NV.sair(true); location.reload(); });
+$('#amSair').addEventListener('click', sairDeVez);
 $('#userChip').addEventListener('click', e => {
   if (MODO !== 'nuvem') { telaAcesso('login'); return; }
   const k = NV.pendentes();
-  twoStep(e.currentTarget, k ? `${k} alteração(ões) não enviada(s): toque de novo para sair e descartar` : 'Toque de novo para sair', async () => {
-    await NV.sair(true); location.reload();
-  });
+  twoStep(e.currentTarget, k ? `${k} alteração(ões) não enviada(s): toque de novo para sair e descartar` : 'Toque de novo para sair', sairDeVez);
 });
 // Importação: o que estava só neste aparelho (Etapa 1) entra no banco uma vez.
 $('#btnImportar').addEventListener('click', e => twoStep(e.currentTarget, 'Toque de novo para enviar ao sistema', async () => {
