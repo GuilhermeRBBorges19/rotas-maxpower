@@ -619,6 +619,40 @@ body.pdf-on{overflow:hidden}
   .tabbar .tab{flex-basis:calc(100% / 3.2)}
 }
 @media print{.tabbar{display:none}}
+
+/* ===== Placas das lojas sem relevo e respiro entre os blocos (10/12/2026) ===== */
+/* placa plana: sem moldura branca interna nem borda grossa embaixo; a cor da loja vira uma faixa à esquerda */
+.sign{padding:0;border:0;border-left:5px solid var(--brand);border-radius:10px;box-shadow:none}
+.sign-in,.sign button.sign-in{border:0;border-radius:0 10px 10px 0;padding:10px 14px}
+.sign button.sign-in:hover{background:rgba(255,255,255,.06)}
+.sign-name{font-size:20px}
+.sign-num{font-size:22px}
+.sign.off{border-left-color:var(--line)}
+/* as placas do topo só aparecem na aba Rotas (lado a lado só em tela bem larga) */
+body:not([data-tab=rotas]) #signs{display:none}
+.signs{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:10px}
+/* aba Rotas: espaço entre avisos, números, data e cada loja */
+#routesView{display:grid;gap:18px}
+.store-block{gap:14px}
+.day{display:grid;gap:10px}
+.day h3{margin:4px 0 0}
+.kpis{gap:10px}
+.dateline{gap:14px}
+.warns{gap:10px}
+/* paradas: texto e botões Maps/Waze sem encostar */
+.stops li{gap:12px;padding-top:10px;padding-bottom:10px}
+.stop-act{gap:8px}
+/* painel: mais respiro entre os cartões */
+.panel{gap:18px}
+@media (max-width:520px){
+  .stops li{grid-template-columns:54px 28px minmax(0,1fr)}
+  .stops li > .stop-act{grid-column:3;justify-self:start;margin-top:-4px}
+}
+/* opção com explicação: título em cima, explicação embaixo, ao lado da caixa de marcar */
+.switch:has(.switch-txt){align-items:flex-start;gap:12px}
+.switch:has(.switch-txt) input{margin-top:1px;flex:none}
+.switch-txt{display:grid;gap:3px;min-width:0}
+.switch-txt .hint{font-weight:400;margin:0}
 </style>
 </head>
 <body>
@@ -753,8 +787,8 @@ body.pdf-on{overflow:hidden}
         <h2>Prioridade</h2>
         <label class="radio"><input type="radio" name="obj" value="total"><span>Menor tempo total<small>Cada entrega sai da loja de onde se chega mais rápido. Economiza combustível e horas de motorista.</small></span></label>
         <label class="radio"><input type="radio" name="obj" value="balance"><span>Terminar tudo mais cedo<small>Divide o trabalho entre as lojas quando uma está sobrecarregada, mesmo rodando um pouco mais.</small></span></label>
-        <label class="switch"><input type="checkbox" id="loadFirst">Ir esvaziando o veículo<small class="hint">Com o veículo cheio, entrega primeiro a moto que está perto, para seguir a viagem mais leve, quando o desvio é pequeno.</small></label>
-        <label class="switch"><input type="checkbox" id="stateFirst">Preferir entregar primeiro no estado da loja<small class="hint">Numa viagem que vai para outro estado, as paradas do estado da loja vêm antes. Cada parada do estado da loja deixada para depois da divisa só compensa se economizar mais de 1 hora de viagem.</small></label>
+        <label class="switch"><input type="checkbox" id="loadFirst"><span class="switch-txt">Esvaziar o veículo<small class="hint">Com o veículo cheio, entrega primeiro a moto que está perto, para seguir a viagem mais leve, quando o desvio é pequeno.</small></span></label>
+        <label class="switch"><input type="checkbox" id="stateFirst"><span class="switch-txt">Dar preferência ao estado da loja<small class="hint">Numa viagem que vai para outro estado, as paradas do estado da loja vêm antes. Cada parada do estado da loja deixada para depois da divisa só compensa se economizar mais de 1 hora de viagem.</small></span></label>
       </section>
       <section class="card">
         <h2>Trânsito: horário de pico</h2>
