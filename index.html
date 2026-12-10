@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: o navegador só aceita o que a página precisa. connect-src aceita https: porque o servidor
      de rotas próprio (OSRM) é configurável na aba Lojas. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-uWHc7Pge3jiKWU177kWNP24vJiJt9KNf27vVj+SbiBE=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-mbtZwHQQUrklmnG2rrGqshnjti0hxCFAL1FQyERvNs0='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-uWHc7Pge3jiKWU177kWNP24vJiJt9KNf27vVj+SbiBE=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-0VFzv5WPJnLkPSil0YdyOd8GwZRcNQU/1+OxOI1wKBQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#30363b">
+<meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,15 +32,19 @@ LAYOUT: celular: título, mapa, placas, abas; acima de 980px: painel à esquerda
 */
 :root{color-scheme:light dark;
   /* concreto e asfalto: neutros frios; laranja só para ação e para o número que importa */
-  --bg:light-dark(#eceff1,#101315);--surface:light-dark(#ffffff,#191d21);--surface2:light-dark(#f4f6f7,#20252a);
-  --ink:light-dark(#1c2125,#e9ecee);--muted:light-dark(#57606a,#a2abb3);--line:light-dark(#d5dadf,#2d3339);--field:light-dark(#8a939b,#5b646d);
+  /* estilo 1 (10/12/2026): claro e neutro, 90–95% cinza, laranja só para ação e marcas pequenas */
+  --bg:light-dark(#f6f7f8,#111417);--surface:light-dark(#ffffff,#1a1e22);--surface2:light-dark(#f1f3f4,#21262b);
+  --ink:light-dark(#1c2125,#e9ecee);--muted:light-dark(#5f6973,#a2abb3);--line:light-dark(#e6e9ec,#2a3036);--field:light-dark(#9aa2a9,#5b646d);
   --sign:light-dark(#262b30,#22272c);--sign2:light-dark(#1d2126,#1b1f23);
   --orange:light-dark(#b93a0b,#ff8a4c);--accent:#c2410c;--accent-hover:#a8380a;--accent-ink:#ffffff;--brand:#e8590c;
   --ok:light-dark(#1e7b4f,#4cc38a);--ok-bg:light-dark(#e5f4ec,#15291f);
-  --warn-bg:light-dark(#fff4d6,#30270c);--warn-line:light-dark(#e2ac2f,#8a6a17);--warn-ink:light-dark(#523c00,#ffe2a0);
+  --warn-bg:light-dark(#fffaf0,#262012);--warn-line:light-dark(#e2ac2f,#8a6a17);--warn-ink:light-dark(#8a5300,#ffd28a);
   --danger:light-dark(#b42318,#ff8f85);--danger-line:light-dark(#efb3ad,#6b2a25);
   --map:light-dark(#ebecec,#15181a);--focus:light-dark(#c2410c,#ff8a4c);
-  --c0:#e8590c;--c1:#3d4449}
+  --c0:#e8590c;--c1:#3d4449;
+  --r-card:14px;--r-ctl:10px;--soft:light-dark(#fff1e8,#2e1f14);
+  --sombra-flutua:0 8px 28px light-dark(rgba(28,33,37,.14),rgba(0,0,0,.5));
+  --dur-rapido:140ms;--dur-medio:220ms;--ease-saida:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -322,8 +326,6 @@ input[type=checkbox],input[type=radio]{accent-color:#d9480f}
 @container (min-width:640px){.ficha-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ficha-mapa{height:320px}}
 
 
-/* impressão da ficha */
-}
 
 /* ===== Navegação de aplicativo: barra inferior no celular, trilho lateral no computador ===== */
 .top{border-bottom:3px solid var(--brand)}
@@ -653,6 +655,278 @@ body:not([data-tab=rotas]) #signs{display:none}
 .switch:has(.switch-txt) input{margin-top:1px;flex:none}
 .switch-txt{display:grid;gap:3px;min-width:0}
 .switch-txt .hint{font-weight:400;margin:0}
+
+/* ===== Estilo 1 · claro e neutro (10/12/2026) =====
+   Superfícies brancas, bordas finas, quase sem negrito; laranja de ação (#c2410c) só em botão principal,
+   foco, aba ativa e marcas pequenas; laranja de marca (#e8590c) no logo e na cor da loja.
+   Os blocos antigos pintavam topo, abas, placas e cabeçalhos em grafite: aqui eles ficam claros. */
+h1,h2,h3,.sign,.tab,.trip header b{font-family:Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-weight:600;letter-spacing:-.1px}
+button,.btn{font-weight:500;border-color:var(--line)}
+.primary,a.primary{font-weight:600}
+input,select,textarea{border-color:var(--field)}
+.card{box-shadow:none;border-radius:var(--r-card)}
+.card h2{font-size:18px;font-weight:600}
+.card>h2:first-child{padding-bottom:0;border-bottom:0}
+details.card>summary{font-weight:600}
+/* topo */
+.top{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line);min-height:56px}
+.top h1{font-size:19px;font-weight:600}
+.top h1::before{width:30px;height:30px;border-radius:8px}
+.top h1 small{color:var(--muted);opacity:1}
+.mode{border-color:var(--line);background:var(--surface2);color:var(--ink);font-weight:500}
+.mode[data-m=road]{background:var(--ok-bg);border-color:transparent;color:var(--ok)}
+/* barra de abas (carrossel mantido): branca, aba ativa em laranja */
+.tabbar{background:var(--surface);box-shadow:none;border-top:1px solid var(--line)}
+.tab{color:var(--muted);font-weight:500}
+.tab:hover:not(:disabled){color:var(--ink);background:var(--surface2)}
+.tab[aria-selected=true]{color:var(--accent);background:transparent;font-weight:600;box-shadow:inset 0 2px 0 var(--accent)}
+.tab-seta{color:var(--muted)}
+.tab-seta:hover:not(:disabled){background:var(--surface2);color:var(--ink)}
+.tab-seta:active{background:var(--line)}
+@media (min-width:980px){
+  .tabbar{border:1px solid var(--line);border-radius:var(--r-card)}
+  .tab[aria-selected=true]{box-shadow:inset 0 -2px 0 var(--accent)}
+}
+/* placas das lojas: cartão claro com a cor da loja à esquerda */
+.sign{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--c,var(--brand));border-radius:var(--r-card)}
+.sign button.sign-in:hover{background:var(--surface2)}
+.sign-name{font-weight:600;font-size:18px}
+.sign-sub,.sign-num small{color:var(--muted);opacity:1}
+.sign-num{font-weight:600;font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+.sign.off{background:var(--surface2)}
+/* números */
+.kpi{border-radius:var(--r-card)}
+.kpi b{font-weight:600}
+.kpi.save{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.kpi.save b{color:var(--orange)}
+.kpi.save span,.kpi.save small{color:var(--muted)}
+/* avisos: discretos (a caixa forte fica só para o que bloqueia) */
+.warns li{background:var(--warn-bg);border:1px solid light-dark(#f1e3c2,#4a3c1c);border-left:3px solid var(--warn-line);color:var(--warn-ink)}
+.warns li::before{background:transparent;color:var(--warn-line);border:2px solid var(--warn-line);width:18px;height:18px;line-height:15px;font-size:12px}
+/* viagem (aba Rotas): cabeçalho claro */
+.trip{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:var(--r-card);box-shadow:none}
+.trip header{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.trip header .trip-tit b{font-size:19px;font-weight:600}
+.trip header .vname,.trip-facts dt,.trip-facts dd small,.trip header .trip-break{color:var(--muted)}
+.trip-facts dd{font-weight:600}
+.trip-facts .money{border-left-color:var(--line)}
+.trip-facts .money dd{color:var(--ink)}
+@media (max-width:520px){.trip-facts .money{border-top-color:var(--line)}}
+.trip header .night{color:var(--orange)!important}
+.trip header .over{color:var(--danger)}
+.stops time{font-weight:600}
+.plan{border-radius:var(--r-ctl)}
+.plan-total{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan-total b{font-weight:600}
+.placa-total{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--brand);border-bottom:1px solid var(--line);box-shadow:none}
+.placa-total b{font-weight:600}
+.liberar{background:var(--surface)}
+/* seleções */
+.seg span{border-color:var(--line);font-weight:500}
+.seg input:checked+span{background:var(--soft);color:var(--orange);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.ag-dia.sel,.ag-dia.sel:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.ag-dia.sel small,.ag-dia.sel b{color:var(--surface)}
+.comp-filtro button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.col{background:var(--soft);color:var(--orange)}
+.del{border-radius:var(--r-card)}
+.tab .n{font-weight:600}
+/* telas do motorista, do vendedor, do cliente e login */
+.pn-top{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.pn-id b{font-family:Barlow,system-ui,sans-serif;font-weight:600;font-size:19px}
+.pn-id small{color:var(--muted)}
+.pn-acts button{color:var(--ink);border-color:var(--line)}
+.pn-acts button:hover{background:var(--surface2)}
+.pn-sec h2{font-family:Barlow,system-ui,sans-serif;font-weight:600;font-size:18px}
+.rota-mot>header{background:var(--surface2);color:var(--ink);border-bottom:1px solid var(--line)}
+.rota-mot>header b{font-weight:600}
+.rota-mot>header small{color:var(--muted)}
+.par-mot li.ret .num{background:var(--muted)}
+.rs-prev{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--brand)}
+.rs-prev span{color:var(--muted)}
+.rs-prev b{font-weight:600}
+.rs-sit{font-weight:600}
+.acesso{background:var(--bg)}
+.acesso-box{border:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:var(--sombra-flutua)}
+.acesso-box h2{font-size:24px}
+.pdf-barra{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.pdf-barra small{color:var(--muted)}
+.toast{box-shadow:var(--sombra-flutua)}
+
+/* ===== Aba Entregas: dia, modo (quadro/lista), cadastro e detalhes em painel (10/12/2026) ===== */
+@media (max-width:979.98px){.mapwrap{height:34vh;min-height:240px}}
+.dia-topo{display:grid;gap:12px}
+.segmentado{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.segmentado button{position:relative;z-index:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:14px;font-weight:500;padding:4px 2px;gap:4px;flex-wrap:wrap}
+.segmentado button:hover:not(:disabled){background:transparent;color:var(--ink)}
+.segmentado button[aria-selected=true]{color:var(--ink);font-weight:600}
+.segmentado .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:500}
+.segmentado .n:empty{display:none}
+.segmentado .indicador{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc((100% - 6px - 6px) / 4);border-radius:9px;background:var(--surface);box-shadow:0 1px 2px light-dark(rgba(28,33,37,.12),rgba(0,0,0,.5));transform:translateX(calc(var(--i,0) * (100% + 2px)));opacity:var(--vis,0)}
+.dia-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dia-cab h2{font-size:20px;flex:1;min-width:0}
+.dia-cab h2 small{display:block;font:500 13px Barlow,system-ui,sans-serif;color:var(--muted);margin-top:2px}
+.vista{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vista button{min-height:36px;border:0;border-radius:0;padding:6px 12px;font-size:14px;color:var(--muted);background:var(--surface)}
+.vista button+button{border-left:1px solid var(--line)}
+.vista button[aria-pressed=true]{background:var(--ink);color:var(--surface);font-weight:600}
+.vista button[aria-pressed=true]:hover:not(:disabled){background:var(--ink)}
+.listhead:has(> [hidden] + [hidden]){display:none}
+.lista{display:grid;gap:12px}
+.lista-filtros{display:grid;gap:8px}
+.lista-filtros .chips{display:flex;gap:8px}
+.lista-filtros .chips select{flex:1;min-height:40px;border-radius:999px;border-color:var(--line);font-size:14px;padding:6px 12px}
+.del-main{cursor:pointer}
+/* botão de cadastro: fixo acima da barra de abas no celular; no fim do painel no computador */
+.fab{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:1050;border-radius:999px;padding:12px 20px;box-shadow:var(--sombra-flutua);min-height:48px}
+#tab-entregas{padding-bottom:72px!important}
+@media (min-width:980px){.fab{position:sticky;bottom:16px;right:auto;justify-self:end;margin-top:4px}#tab-entregas{padding-bottom:0!important}}
+/* painéis (folha de baixo no celular, lateral no computador) */
+.painel-lado{position:fixed;inset:0;z-index:2500;display:flex;align-items:flex-end}
+.pl-fundo{position:absolute;inset:0;background:rgba(17,20,23,.42)}
+.pl-caixa{position:relative;width:100%;max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:var(--surface);color:var(--ink);border-radius:18px 18px 0 0;padding:0 16px calc(20px + env(safe-area-inset-bottom));box-shadow:var(--sombra-flutua);display:grid;gap:14px;align-content:start}
+.pl-cab{position:sticky;top:0;z-index:2;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.pl-cab h2{font-size:19px}
+.pl-cab .icon{font-size:18px;color:var(--muted)}
+@media (min-width:980px){
+  .painel-lado{align-items:stretch;justify-content:flex-start}
+  .pl-caixa{width:min(540px,100vw);max-height:none;height:100%;border-radius:0 18px 18px 0;padding-inline:22px}
+}
+body.com-lado{overflow:hidden}
+.toast{z-index:2600}
+#detalhe .dels{list-style:none;margin:0;padding:0}
+#detalhe .del{border:0;box-shadow:none!important;background:transparent}
+#detalhe .del-main{cursor:default;padding:4px 0 8px}
+#detalhe [data-a=more]{display:none}
+#detalhe .del-edit{border-top:1px solid var(--line);padding:14px 0 4px}
+/* formulário em passos */
+.form-passos{display:grid;gap:12px}
+.passo-tit{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin:6px 0 0}
+.passo-tit span{width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--orange);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.passo-tit small{font-weight:400;color:var(--muted);font-size:13px}
+.passo-tit:not(:first-child){padding-top:12px;border-top:1px solid var(--line)}
+.bulk{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:10px}
+.bulk>summary{cursor:pointer;color:var(--orange);font-weight:600;min-height:40px;display:flex;align-items:center;list-style:none}
+/* aviso de marcar no mapa com botão de cancelar */
+.map-msg{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px}
+.map-msg button{min-height:32px;padding:4px 12px;border-radius:999px;border:0;background:rgba(255,255,255,.2);color:inherit;font-size:13px}
+
+/* ===== Quadro de saídas (aba Entregas) ===== */
+.quadro{display:grid;gap:12px}
+.q-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.q-kpis .kpi{padding:10px 12px}
+.q-kpis .kpi b{font-size:24px}
+.q-kpis .kpi span{font-size:12.5px}
+.q-kpis .kpi.atencao b{color:var(--warn-ink)}
+.viagem{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.v-cab{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:12px 12px 6px;border:0;border-radius:0;background:transparent;text-align:start;min-height:52px;font-weight:400}
+.v-cab:hover:not(:disabled){background:transparent}
+.v-cab .dot{background:var(--c);box-shadow:none;width:10px;height:10px}
+.v-tit{display:grid;gap:1px;min-width:0}
+.v-tit b{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.v-tit small{font-size:12.5px;color:var(--muted)}
+.v-hora{font:600 15px "Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seta{width:18px;height:18px;flex:none;background:currentColor;color:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+.v-cab[aria-expanded=true] .seta{transform:rotate(180deg)}
+.v-carga{padding:0 12px 10px 32px;display:grid;gap:6px}
+.bar{height:6px;border-radius:9px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--c,var(--brand))}
+.v-info{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.v-info small{color:var(--muted);font-size:12.5px}
+.v-info .link{font-size:13px;text-decoration:none;min-height:32px}
+.paradas{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.paradas li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);cursor:pointer}
+.paradas li:first-child{border-top:0}
+.paradas li:hover{background:var(--surface2)}
+.paradas .num{width:22px;height:22px;font-size:12px;line-height:22px;background:var(--surface2);color:var(--ink);font-weight:600}
+.p-txt{display:grid;gap:1px;min-width:0}
+.p-txt b{font-size:14px;font-weight:600}
+.p-txt small{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.paradas time{font:600 14px "Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.alerta{display:block;color:var(--warn-ink);font-size:12.5px;font-weight:500}
+.alerta::before{content:"! ";font-weight:700}
+.v-tit .alerta{display:inline}.v-tit .alerta::before{content:""}
+.grupo-dia{display:grid;gap:10px}
+.grupo-dia h3{font-size:16px;font-weight:600;margin:4px 0 0;text-transform:capitalize}
+.grupo-dia h3 small{display:inline;margin-left:8px;font:400 13px Barlow,system-ui,sans-serif;color:var(--muted);text-transform:none}
+.vazio{margin:0;padding:18px;border:1px dashed var(--line);border-radius:var(--r-card);background:var(--surface);color:var(--muted);display:grid;gap:10px;justify-items:start}
+.vazio p{margin:0}.vazio b{color:var(--ink);font-weight:600}
+.semrota{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.semrota li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:10px 12px;display:grid;gap:2px;cursor:pointer}
+.semrota b{font-weight:600}.semrota small{color:var(--muted);font-size:12.5px}
+.concluidas{border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+.concluidas summary{cursor:pointer;padding:10px 12px;color:var(--ok);font-weight:600;min-height:44px;display:flex;align-items:center}
+.concluidas ul{list-style:none;margin:0;padding:0 12px 10px;display:grid;gap:6px}
+.concluidas li{display:grid}.concluidas small{color:var(--muted);font-size:12.5px}
+.esqueleto{height:118px;border-radius:var(--r-card);background:linear-gradient(90deg,var(--surface) 0%,var(--surface2) 50%,var(--surface) 100%);background-size:200% 100%;border:1px solid var(--line)}
+.dia-topo .listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0}
+.dia-topo .sample-note{margin:0;font-size:12.5px}
+.dia-topo .listhead button{min-height:34px;padding:4px 12px;font-size:13px;flex:none;border-radius:999px}
+
+/* ===== Lista (aba Entregas) ===== */
+.lista-filtros{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-bottom:10px}
+.lista-filtros input,.lista-filtros select{min-height:44px}
+@media (max-width:520px){.lista-filtros{grid-template-columns:1fr 1fr}.lista-filtros input{grid-column:1/-1}}
+.del-main.lin{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px}
+.del-main.lin .dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:none}
+.del-main.lin small{font-size:12.5px;color:var(--muted)}
+.del-main.lin time{font:600 14px "Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.lista-dia{list-style:none;margin:10px 0 2px;padding:0 2px;font-size:13px;font-weight:600;color:var(--muted);text-transform:capitalize;border:0;background:none}
+
+/* ===== Rotas: pontos de atenção; Lojas: ajuda recolhível ===== */
+.warns .atencao-li{padding:0;background:none;border:0}
+.warns .atencao-li::before{display:none}
+details.atencao{border:1px solid var(--line);border-radius:var(--r-card);background:var(--warn-bg)}
+details.atencao summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:8px 12px;font-weight:600;color:var(--warn-ink)}
+details.atencao ul{margin:0;padding:0 12px 10px 28px;display:grid;gap:6px;font-size:13.5px}
+details.ajuda{margin:6px 0}
+details.ajuda summary{cursor:pointer;min-height:36px;display:inline-flex;align-items:center;color:var(--muted);font-size:13px;font-weight:500}
+details.ajuda .hint{margin-top:4px}
+
+/* ===== Movimento discreto (só transform/opacity/grid-template-rows; some com "reduzir movimento") ===== */
+.segmentado .indicador{transition:transform var(--dur-medio) var(--ease-saida),opacity var(--dur-rapido) ease}
+.segmentado button,.vista button,.tab{transition:color var(--dur-rapido) ease,background-color var(--dur-rapido) ease}
+.seta{transition:transform var(--dur-medio) var(--ease-saida)}
+@keyframes sanfona{from{grid-template-rows:0fr;opacity:0}to{grid-template-rows:1fr;opacity:1}}
+.paradas-wrap{display:grid;grid-template-rows:1fr}
+.paradas-wrap>.paradas{overflow:hidden;min-height:0}
+.paradas-wrap:not([hidden]){animation:sanfona var(--dur-medio) var(--ease-saida)}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.entra{animation:entra var(--dur-medio) var(--ease-saida) both;animation-delay:calc(var(--ord,0) * 30ms)}
+@keyframes sobe{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes desliza{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+.painel-lado:not([hidden]) .pl-caixa{animation:sobe var(--dur-medio) var(--ease-saida)}
+.painel-lado:not([hidden]) .pl-fundo{animation:aparece var(--dur-medio) ease}
+@media (min-width:980px){.painel-lado:not([hidden]) .pl-caixa{animation-name:desliza}}
+@keyframes brilho{from{background-position:100% 0}to{background-position:-100% 0}}
+.esqueleto{animation:brilho 1.4s ease-in-out infinite}
+@keyframes treme{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.treme{animation:treme .3s ease}
+details.atencao[open] ul,details.ajuda[open] .hint,.concluidas[open] ul{animation:aparece var(--dur-medio) ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lista-filtros select{width:100%;min-width:0}
+@media (max-width:520px){.lista-filtros{grid-template-columns:1fr 1fr}}
+
+/* ===== Explicações: ícone "i" e balão (ideia de tooltip do Transitions.dev, recriada em CSS) ===== */
+.dica-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;min-height:26px;padding:0;margin:0 0 0 6px;border:0;border-radius:50%;background:transparent;color:var(--muted);vertical-align:middle;flex:none;cursor:help;font:inherit}
+.dica-btn::after{content:"";position:absolute;inset:-9px}
+.dica-btn:hover:not(:disabled),.dica-btn[aria-expanded=true]{color:var(--accent);background:var(--soft)}
+.dica-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.dica-canto{position:relative}
+.dica-canto>.dica-btn[data-bloco]{position:absolute;top:10px;right:10px;margin:0}
+summary .dica-btn{margin-left:8px}
+label.switch .dica-btn,label.radio .dica-btn{margin-left:4px;vertical-align:-3px}
+.dica-balao{position:fixed;top:0;left:0;z-index:3000;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--surface);font-size:13.5px;line-height:1.45;font-weight:400;box-shadow:0 8px 28px rgba(0,0,0,.22);pointer-events:none;
+  visibility:hidden;opacity:0;transform:translateY(-4px) scale(.97);transform-origin:var(--seta,50%) top;
+  transition:opacity var(--dur-rapido) ease,transform var(--dur-rapido) var(--ease-saida),visibility 0s linear var(--dur-rapido)}
+.dica-balao[data-lado=cima]{transform:translateY(4px) scale(.97);transform-origin:var(--seta,50%) bottom}
+.dica-balao.mostra{visibility:visible;opacity:1;transform:none;transition-delay:0s;pointer-events:auto}
+.dica-balao::before{content:"";position:absolute;left:calc(var(--seta,50%) - 6px);top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.dica-balao[data-lado=cima]::before{top:auto;bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.dica-balao p{margin:0}.dica-balao p+p{margin-top:6px}
+.dica-balao b{font-weight:600}
+.dica-nome{display:inline-flex;align-items:center;gap:2px}
 </style>
 </head>
 <body>
@@ -702,53 +976,32 @@ body:not([data-tab=rotas]) #signs{display:none}
     <div id="signs" class="signs" aria-live="polite"></div>
 
     <div id="tab-entregas" role="tabpanel" class="panel" style="padding:0">
-      <form id="addForm" class="card" autocomplete="off">
-        <h2>Nova entrega</h2>
-        <label>Cliente<input id="fName" placeholder="Nome do cliente"></label>
-        <label>Endereço, cidade ou link de localização
-          <span class="row"><input id="fAddr" placeholder="Rua, nº, bairro, cidade — ou cole o link do WhatsApp"><button type="button" id="btnFind">Buscar</button></span>
-        </label>
-        <div id="geoResults" class="results"></div>
-        <button type="button" id="btnPick" class="ghost">Marcar o local no mapa</button>
-        <div class="seg" role="radiogroup" aria-label="Tipo">
-          <label><input type="radio" name="fKind" value="entrega" checked><span>Entrega</span></label>
-          <label><input type="radio" name="fKind" value="coleta"><span>Coleta (buscar moto)</span></label>
+      <div class="dia-topo">
+        <div id="diaSel" class="segmentado" role="tablist" aria-label="Dia das entregas">
+          <button type="button" role="tab" data-dia="hoje" aria-selected="false">Hoje<span class="n"></span></button>
+          <button type="button" role="tab" data-dia="amanha" aria-selected="false">Amanhã<span class="n"></span></button>
+          <button type="button" role="tab" data-dia="proximos" aria-selected="false">Próximos<span class="n"></span></button>
+          <button type="button" role="tab" data-dia="semrota" aria-selected="false">Sem rota<span class="n"></span></button>
+          <span class="indicador" aria-hidden="true"></span>
         </div>
-        <div class="grid2">
-          <label>Motos<span class="stepper"><button type="button" data-step="-1" aria-label="Menos uma">−</button><input id="fQty" type="number" min="1" max="60" value="1" inputmode="numeric"><button type="button" data-step="1" aria-label="Mais uma">+</button></span></label>
-          <label>Loja<select id="fStore"></select></label>
+        <div class="dia-cab">
+          <h2 id="diaTit">Entregas</h2>
+          <div id="vistaSel" class="vista" role="group" aria-label="Ver como">
+            <button type="button" data-vista="quadro" aria-pressed="true">Quadro</button>
+            <button type="button" data-vista="lista" aria-pressed="false">Lista</button>
+          </div>
         </div>
-        <label>Vendedor (quem vendeu)<input id="fSeller" list="sellerList" placeholder="Escolha ou digite o nome" autocomplete="off"></label>
-        <details><summary class="small" style="cursor:pointer;min-height:32px;display:flex;align-items:center">Dados da venda: modelo, cor e valores</summary>
-          <div style="display:grid;gap:10px;margin-top:8px">
-            <div class="grid2"><label>Modelo<input id="fModelo" maxlength="80" placeholder="Ex.: Scooter 2000W"></label><label>Cor<input id="fCor" maxlength="40" placeholder="Ex.: vermelha"></label></div>
-            <div class="venda-vals"><label>Valor da negociação (R$)<input id="fValor" inputmode="decimal" placeholder="0,00"></label><label>Entrada (R$)<input id="fEntrada" inputmode="decimal" placeholder="0,00"></label><div class="restante"><span>Restante</span><b id="fRestante">—</b></div></div>
-            <label class="chk2"><input id="fPago" type="checkbox">Já pago antes (o motorista não precisa fotografar comprovante)</label>
-            <p class="hint flag" id="fEntradaHint" hidden>A entrada é maior que o valor: ao salvar, fica igual ao valor total.</p>
-            <p class="hint">O restante é calculado sozinho. O cliente não vê nada disso no rastreio. O motorista vê o modelo e a cor; o restante a receber, só se a logística liberar (aba Lojas).</p>
-          </div>
-        </details>
-        <details><summary class="small" style="cursor:pointer;min-height:32px;display:flex;align-items:center">Mais opções: data, horário do cliente, urgência, telefone</summary>
-          <div style="display:grid;gap:10px;margin-top:8px">
-            <div class="grid2"><label>Data marcada<input id="fWhen" type="date"></label><label class="chk2"><input id="fUrgent" type="checkbox">Urgente (sai no 1º dia, 1ª viagem)</label></div>
-            <div class="grid2"><label>Cliente a partir de<input id="fFrom" type="time"></label><label>Cliente até<input id="fTo" type="time"></label></div>
-            <label>WhatsApp do cliente<input id="fPhone" inputmode="tel" placeholder="(73) 99999-9999"></label>
-            <label>Observação<textarea id="fNote" rows="3" maxlength="2000" placeholder="Ex.: só tem em estoque em Feira&#10;receber após 14h"></textarea></label>
-          </div>
-        </details>
-        <p id="fLoc" class="loc">Local: ainda não definido</p>
-        <button type="submit" class="primary" id="btnAdd" disabled>Adicionar e recalcular</button>
-      </form>
-      <details class="card" id="bulkBox">
-        <summary>Adicionar várias de uma vez</summary>
-        <p class="hint">Uma entrega por linha: <b>Cliente; endereço ou link; motos; loja; vendedor</b>. Só o endereço já funciona. Ex.: <i>Maria Souza; Rua Itália, 120, Porto Seguro; 1; auto; Ana</i></p>
-        <textarea id="bulkText" placeholder="Cliente; endereço ou link; motos; loja; vendedor"></textarea>
-        <button type="button" id="btnBulk" class="primary">Adicionar lista</button>
-        <p id="bulkStatus" class="small" aria-live="polite"></p>
-      </details>
-      <div class="listhead"><h2>Entregas</h2><button type="button" id="btnClearSample" hidden>Limpar exemplo</button></div>
-      <p id="sampleNote" class="sample-note" hidden>Exemplo para testar: clientes fictícios nas cidades atendidas.</p>
-      <ol id="delList" class="dels"></ol>
+        <div class="listhead"><p id="sampleNote" class="sample-note" hidden>Exemplo para testar: clientes fictícios nas cidades atendidas.</p><button type="button" id="btnClearSample" hidden>Limpar exemplo</button></div>
+      </div>
+      <div id="quadro" class="quadro" aria-live="polite"></div>
+      <div id="lista" class="lista" hidden>
+        <div class="lista-filtros">
+          <input id="listaBusca" type="search" placeholder="Buscar cliente, cidade, vendedor ou modelo" aria-label="Buscar entrega" autocomplete="off">
+          <div class="chips"><select id="listaLoja" aria-label="Loja"><option value="">Todas as lojas</option></select><select id="listaSit" aria-label="Situação"><option value="pendentes">Pendentes</option><option value="atencao">Com alerta</option><option value="concluidas">Concluídas</option></select></div>
+        </div>
+        <ol id="delList" class="dels"></ol>
+      </div>
+      <button type="button" id="btnNova" class="primary fab" aria-haspopup="dialog">+ Nova entrega</button>
     </div>
 
     <div id="tab-rotas" role="tabpanel" class="panel" style="padding:0" hidden>
@@ -759,14 +1012,14 @@ body:not([data-tab=rotas]) #signs{display:none}
       <section class="card">
         <h2>Relatórios</h2>
         <label>Período<select id="repPeriod"><option value="mes">Este mês</option><option value="ant">Mês passado</option><option value="30">Últimos 30 dias</option><option value="tudo">Tudo</option></select></label>
-        <p class="hint">Cada entrega ou coleta marcada como concluída fica registrada aqui, com a sua parte do custo, os km e o frete sugerido. O histórico fica salvo neste aparelho.</p>
+        <p class="hint dica">Cada entrega ou coleta marcada como concluída fica registrada aqui, com a sua parte do custo, os km e o frete sugerido. O histórico fica salvo neste aparelho.</p>
       </section>
       <section class="card" id="compCard" hidden>
         <div class="ag-top"><h2>Comprovação das entregas</h2><button type="button" data-compatual>Atualizar</button></div>
         <p class="hint" id="compSub"></p>
         <div class="comp-filtro" role="group" aria-label="Mostrar"><button type="button" data-compf="conferir" aria-pressed="true">A conferir</button><button type="button" data-compf="recebidas" aria-pressed="false">Recebidas</button><button type="button" data-compf="todas" aria-pressed="false">Todas</button></div>
         <div id="compList" class="comp-lista"></div>
-        <p class="hint">Fotos da moto e dos comprovantes enviadas pelo motorista ao concluir. Ficam guardadas por 12 meses e depois são apagadas sozinhas (LGPD).</p>
+        <p class="hint dica">Fotos da moto e dos comprovantes enviadas pelo motorista ao concluir. Ficam guardadas por 12 meses e depois são apagadas sozinhas (LGPD).</p>
       </section>
       <div id="repView" style="display:grid;gap:14px"></div>
       <div class="btnrow"><button type="button" id="repPdf" class="primary">Baixar PDF</button><button type="button" id="repCsv">Copiar relatório (planilha)</button><button type="button" id="repWipe" class="danger">Apagar histórico</button></div>
@@ -775,7 +1028,7 @@ body:not([data-tab=rotas]) #signs{display:none}
     <div id="tab-agenda" role="tabpanel" class="panel" style="padding:0" hidden>
       <section class="card agenda">
         <div class="ag-top"><h2 id="agTit">Agenda</h2><div class="ag-nav"><button type="button" data-ag="-1" aria-label="Mês anterior">‹</button><button type="button" data-ag="0">Hoje</button><button type="button" data-ag="1" aria-label="Próximo mês">›</button></div></div>
-        <p class="hint">Cada dia mostra as viagens calculadas e as entregas com data marcada. Toque num dia para ver o que sai nele e para marcar entregas para esse dia.</p>
+        <p class="hint dica">Cada dia mostra as viagens calculadas e as entregas com data marcada. Toque num dia para ver o que sai nele e para marcar entregas para esse dia.</p>
         <div id="agGrade" class="ag-grade" role="grid" aria-labelledby="agTit"></div>
       </section>
       <section class="card" id="agDia" hidden></section>
@@ -785,10 +1038,10 @@ body:not([data-tab=rotas]) #signs{display:none}
       <div id="storesView" style="display:grid;gap:14px"></div>
       <section class="card">
         <h2>Prioridade</h2>
-        <label class="radio"><input type="radio" name="obj" value="total"><span>Menor tempo total<small>Cada entrega sai da loja de onde se chega mais rápido. Economiza combustível e horas de motorista.</small></span></label>
-        <label class="radio"><input type="radio" name="obj" value="balance"><span>Terminar tudo mais cedo<small>Divide o trabalho entre as lojas quando uma está sobrecarregada, mesmo rodando um pouco mais.</small></span></label>
-        <label class="switch"><input type="checkbox" id="loadFirst"><span class="switch-txt">Esvaziar o veículo<small class="hint">Com o veículo cheio, entrega primeiro a moto que está perto, para seguir a viagem mais leve, quando o desvio é pequeno.</small></span></label>
-        <label class="switch"><input type="checkbox" id="stateFirst"><span class="switch-txt">Dar preferência ao estado da loja<small class="hint">Numa viagem que vai para outro estado, as paradas do estado da loja vêm antes. Cada parada do estado da loja deixada para depois da divisa só compensa se economizar mais de 1 hora de viagem.</small></span></label>
+        <label class="radio"><input type="radio" name="obj" value="total"><span>Menor tempo total<small class="dica">Cada entrega sai da loja de onde se chega mais rápido. Economiza combustível e horas de motorista.</small></span></label>
+        <label class="radio"><input type="radio" name="obj" value="balance"><span>Terminar tudo mais cedo<small class="dica">Divide o trabalho entre as lojas quando uma está sobrecarregada, mesmo rodando um pouco mais.</small></span></label>
+        <label class="switch"><input type="checkbox" id="loadFirst"><span class="switch-txt">Esvaziar o veículo<small class="hint dica">Com o veículo cheio, entrega primeiro a moto que está perto, para seguir a viagem mais leve, quando o desvio é pequeno.</small></span></label>
+        <label class="switch"><input type="checkbox" id="stateFirst"><span class="switch-txt">Dar preferência ao estado da loja<small class="hint dica">Numa viagem que vai para outro estado, as paradas do estado da loja vêm antes. Cada parada do estado da loja deixada para depois da divisa só compensa se economizar mais de 1 hora de viagem.</small></span></label>
       </section>
       <section class="card">
         <h2>Trânsito: horário de pico</h2>
@@ -796,11 +1049,11 @@ body:not([data-tab=rotas]) #signs{display:none}
         <div class="grid2"><label>Manhã, de<input type="time" id="pkA1"></label><label>até<input type="time" id="pkB1"></label></div>
         <div class="grid2"><label>Tarde, de<input type="time" id="pkA2"></label><label>até<input type="time" id="pkB2"></label></div>
         <label>Quanto mais lento no pico (%)<input type="number" id="pkPct" min="0" max="300" step="5" inputmode="numeric"></label>
-        <p class="hint">Vale para trechos curtos, de até 45 minutos (dentro e entre cidades vizinhas), que começam dentro desses horários. Estrada longa não muda.</p>
+        <p class="hint dica">Vale para trechos curtos, de até 45 minutos (dentro e entre cidades vizinhas), que começam dentro desses horários. Estrada longa não muda.</p>
       </section>
       <section class="card">
         <h2>Pedágios</h2>
-        <p class="hint">Cadastre as praças por onde seus veículos passam e o valor da tarifa do seu veículo. Cada passagem pela praça (ida e volta contam separado) entra no custo da viagem.</p>
+        <p class="hint dica">Cadastre as praças por onde seus veículos passam e o valor da tarifa do seu veículo. Cada passagem pela praça (ida e volta contam separado) entra no custo da viagem.</p>
         <div id="tollList" class="tolls"></div>
         <label>Nome da praça<input id="tName" placeholder="Ex.: Praça BR-324 Amélia Rodrigues"></label>
         <label>Local (coordenadas, link do Google Maps ou cidade)<span class="row"><input id="tWhere" placeholder="-12.39, -38.76"><button type="button" id="tFind">Buscar</button></span></label>
@@ -813,9 +1066,9 @@ body:not([data-tab=rotas]) #signs{display:none}
         <h2>Frete sugerido</h2>
         <div class="grid2"><label>Margem sobre o custo (%)<input type="number" id="mgPct" min="0" max="500" step="5" inputmode="numeric"></label><label>Frete mínimo (R$)<input type="text" id="mgMin" inputmode="decimal"></label></div>
         <label class="chk2"><input type="checkbox" id="motRest">O motorista vê o restante a receber na entrega</label>
-        <p class="hint">Ligado: o restante (valor da negociação menos a entrada) aparece na área do motorista e no roteiro enviado a ele. O valor total e a entrada nunca aparecem para o motorista.</p>
+        <p class="hint dica">Ligado: o restante (valor da negociação menos a entrada) aparece na área do motorista e no roteiro enviado a ele. O valor total e a entrada nunca aparecem para o motorista.</p>
         <p class="hint" id="freteHint" hidden>Só a gestão e o administrador alteram a margem e o frete mínimo.</p>
-        <p class="hint">O custo de cada viagem é dividido entre os clientes pela quantidade de motos e pela distância até a loja (quem está mais longe paga mais). O frete sugerido é essa parte mais a margem, respeitando o mínimo.</p>
+        <p class="hint dica">O custo de cada viagem é dividido entre os clientes pela quantidade de motos e pela distância até a loja (quem está mais longe paga mais). O frete sugerido é essa parte mais a margem, respeitando o mínimo.</p>
       </section>
       <section class="card">
         <h2>Servidor de rotas</h2>
@@ -877,6 +1130,65 @@ body:not([data-tab=rotas]) #signs{display:none}
     </div>
   </section>
 </main>
+<div id="novaEntrega" class="painel-lado" role="dialog" aria-modal="true" aria-labelledby="neTit" hidden>
+  <div class="pl-fundo" data-fechar></div>
+  <section class="pl-caixa">
+    <header class="pl-cab"><h2 id="neTit">Nova entrega</h2><button type="button" class="icon" data-fechar aria-label="Fechar">✕</button></header>
+      <form id="addForm" class="form-passos" autocomplete="off">
+        <h3 class="passo-tit"><span>1</span>Cliente e local</h3>
+        <label>Cliente<input id="fName" placeholder="Nome do cliente"></label>
+        <label>Endereço, cidade ou link de localização
+          <span class="row"><input id="fAddr" placeholder="Rua, nº, bairro, cidade — ou cole o link do WhatsApp"><button type="button" id="btnFind">Buscar</button></span>
+        </label>
+        <div id="geoResults" class="results"></div>
+        <button type="button" id="btnPick" class="ghost">Marcar o local no mapa</button>
+        <p id="fLoc" class="loc">Local: ainda não definido</p>
+        <h3 class="passo-tit"><span>2</span>Motos e loja</h3>
+        <div class="seg" role="radiogroup" aria-label="Tipo">
+          <label><input type="radio" name="fKind" value="entrega" checked><span>Entrega</span></label>
+          <label><input type="radio" name="fKind" value="coleta"><span>Coleta (buscar moto)</span></label>
+        </div>
+        <div class="grid2">
+          <label>Motos<span class="stepper"><button type="button" data-step="-1" aria-label="Menos uma">−</button><input id="fQty" type="number" min="1" max="60" value="1" inputmode="numeric"><button type="button" data-step="1" aria-label="Mais uma">+</button></span></label>
+          <label>Loja<select id="fStore"></select></label>
+        </div>
+        <label>Vendedor (quem vendeu)<input id="fSeller" list="sellerList" placeholder="Escolha ou digite o nome" autocomplete="off"></label>
+        <h3 class="passo-tit"><span>3</span>Mais detalhes <small>opcional</small></h3>
+        <details><summary class="small" style="cursor:pointer;min-height:32px;display:flex;align-items:center">Dados da venda: modelo, cor e valores</summary>
+          <div style="display:grid;gap:10px;margin-top:8px">
+            <div class="grid2"><label>Modelo<input id="fModelo" maxlength="80" placeholder="Ex.: Scooter 2000W"></label><label>Cor<input id="fCor" maxlength="40" placeholder="Ex.: vermelha"></label></div>
+            <div class="venda-vals"><label>Valor da negociação (R$)<input id="fValor" inputmode="decimal" placeholder="0,00"></label><label>Entrada (R$)<input id="fEntrada" inputmode="decimal" placeholder="0,00"></label><div class="restante"><span>Restante</span><b id="fRestante">—</b></div></div>
+            <label class="chk2"><input id="fPago" type="checkbox">Já pago antes (o motorista não precisa fotografar comprovante)</label>
+            <p class="hint flag" id="fEntradaHint" hidden>A entrada é maior que o valor: ao salvar, fica igual ao valor total.</p>
+            <p class="hint dica">O restante é calculado sozinho. O cliente não vê nada disso no rastreio. O motorista vê o modelo e a cor; o restante a receber, só se a logística liberar (aba Lojas).</p>
+          </div>
+        </details>
+        <details><summary class="small" style="cursor:pointer;min-height:32px;display:flex;align-items:center">Mais opções: data, horário do cliente, urgência, telefone</summary>
+          <div style="display:grid;gap:10px;margin-top:8px">
+            <div class="grid2"><label>Data marcada<input id="fWhen" type="date"></label><label class="chk2"><input id="fUrgent" type="checkbox">Urgente (sai no 1º dia, 1ª viagem)</label></div>
+            <div class="grid2"><label>Cliente a partir de<input id="fFrom" type="time"></label><label>Cliente até<input id="fTo" type="time"></label></div>
+            <label>WhatsApp do cliente<input id="fPhone" inputmode="tel" placeholder="(73) 99999-9999"></label>
+            <label>Observação<textarea id="fNote" rows="3" maxlength="2000" placeholder="Ex.: só tem em estoque em Feira&#10;receber após 14h"></textarea></label>
+          </div>
+        </details>
+        <button type="submit" class="primary" id="btnAdd" disabled>Adicionar e recalcular</button>
+      </form>
+      <details class="bulk" id="bulkBox">
+        <summary>Adicionar várias de uma vez</summary>
+        <p class="hint dica">Uma entrega por linha: <b>Cliente; endereço ou link; motos; loja; vendedor</b>. Só o endereço já funciona. Ex.: <i>Maria Souza; Rua Itália, 120, Porto Seguro; 1; auto; Ana</i></p>
+        <textarea id="bulkText" placeholder="Cliente; endereço ou link; motos; loja; vendedor"></textarea>
+        <button type="button" id="btnBulk" class="primary">Adicionar lista</button>
+        <p id="bulkStatus" class="small" aria-live="polite"></p>
+      </details>
+  </section>
+</div>
+<div id="detalhe" class="painel-lado" role="dialog" aria-modal="true" aria-labelledby="dtTit" hidden>
+  <div class="pl-fundo" data-fechar></div>
+  <section class="pl-caixa">
+    <header class="pl-cab"><h2 id="dtTit">Entrega</h2><button type="button" class="icon" data-fechar aria-label="Fechar">✕</button></header>
+    <ol id="detalheCorpo" class="dels"></ol>
+  </section>
+</div>
 <datalist id="drvList"></datalist>
 <datalist id="sellerList"></datalist>
 <div id="pdfView" class="pdf-view" hidden role="dialog" aria-modal="true" aria-labelledby="pdfTit">
@@ -2401,6 +2713,77 @@ const Opt = (() => {
 })();
 if (typeof module !== 'undefined') module.exports = Opt;
 </script>
+<script>// Aba Entregas: em que dia cai cada viagem/parada, contagens do dia e filtros da lista.
+// Sem interface (testável no Node: test/test_dia.js). Datas sempre como texto 'AAAA-MM-DD', no horário local.
+const Dia = (() => {
+  const somaDia = (iso, n) => {
+    const [y, m, d] = iso.split('-').map(Number), x = new Date(y, m - 1, d + n, 12);
+    return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+  };
+  function chave(iso, hojeISO) {
+    if (iso === hojeISO) return 'hoje';
+    if (iso === somaDia(hojeISO, 1)) return 'amanha';
+    return iso > hojeISO ? 'proximos' : 'passado';
+  }
+  const normalizar = txt => String(txt || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  const novoDia = iso => ({ iso, viagens: [], n: 0, motos: 0, veiculos: 0, atencao: 0 });
+  // e = { trips, where, pendentes, skipped, noRoute, isoParada(t, s) -> 'AAAA-MM-DD', isoSaida?(t) -> 'AAAA-MM-DD', hojeISO, motivoPadrao? }
+  // motos e veículos contam no dia em que o veículo sai da loja (pernoite: o 2º dia mostra as paradas, sem contar de novo)
+  function agrupar(e) {
+    const hoje = e.hojeISO, amanha = somaDia(hoje, 1), porDia = new Map();
+    const dia = iso => { if (!porDia.has(iso)) porDia.set(iso, { g: novoDia(iso), dels: new Set(), veic: new Set() }); return porDia.get(iso); };
+    for (const t of e.trips || []) {
+      const blocos = new Map();   // iso -> paradas desta viagem naquele dia
+      t.stops.forEach((s, i) => {
+        // parada de dia passado (data marcada vencida) entra hoje
+        let iso = e.isoParada(t, s); if (iso < hoje) iso = hoje;
+        if (!blocos.has(iso)) blocos.set(iso, []);
+        blocos.get(iso).push({ s, i, parte: s.job && s.job.part || 1, partes: s.job && s.job.parts || 1 });
+      });
+      let saida = e.isoSaida ? e.isoSaida(t) : [...blocos.keys()].sort()[0];
+      if (!saida || saida < hoje) saida = hoje;
+      const S0 = dia(saida);
+      S0.veic.add(`${t.si}:${t.vehicle}`);
+      for (const s of t.stops) if (!(s.job && s.job.pick) && s.del.kind !== 'coleta') S0.g.motos += s.job ? s.job.qty : (s.del.qty || 1);
+      for (const [iso, paradas] of blocos) {
+        const D = dia(iso), g = D.g;
+        g.viagens.push({ t, paradas, dias: t.span || 1, continua: iso > saida });
+        if (t.over && iso === [...blocos.keys()].sort()[0]) g.atencao++;
+        for (const p of paradas) {
+          D.dels.add(p.s.del.id);
+          if (p.s.late > 60 || p.s.del.precision === 'city') g.atencao++;
+        }
+      }
+    }
+    for (const D of porDia.values()) { D.g.n = D.dels.size; D.g.veiculos = D.veic.size; }
+    const pega = iso => porDia.has(iso) ? porDia.get(iso).g : novoDia(iso);
+    const proximos = [...porDia.keys()].filter(iso => iso > amanha).sort().map(pega);
+    const skipped = new Set((e.skipped || []).map(d => d.id)), noRoute = new Set((e.noRoute || []).map(d => d.id));
+    const itens = (e.pendentes || []).filter(d => skipped.has(d.id) || noRoute.has(d.id) || !(e.where && e.where.get(d.id) && e.where.get(d.id).length))
+      .map(d => ({ d, motivo: skipped.has(d.id) ? 'Loja escolhida está desativada' : noRoute.has(d.id) ? 'Sem rota por estrada encontrada' : e.motivoPadrao || 'Ainda não calculada' }));
+    return { hoje: pega(hoje), amanha: pega(amanha), proximos, semrota: { itens, n: itens.length } };
+  }
+  const abrirEm = G => G.amanha.n > 0 ? 'amanha' : G.hoje.n > 0 ? 'hoje' : G.proximos.length ? 'proximos' : G.semrota.n ? 'semrota' : 'amanha';
+
+  // itens = [{ d, alerta? }]; f = { busca, loja, sit: 'pendentes'|'atencao'|'concluidas' }
+  function filtrar(itens, f) {
+    const q = normalizar(f.busca).trim();
+    return itens.filter(x => {
+      const d = x.d;
+      if (f.loja && (x.lojaId || d.store) !== f.loja) return false;
+      if (f.sit === 'concluidas' ? !d.done : d.done) return false;
+      if (f.sit === 'atencao' && !x.alerta) return false;
+      if (!q) return true;
+      return [d.name, d.label, d.addr, d.seller, d.modelo].some(v => normalizar(v).includes(q));
+    });
+  }
+  const carga = t => { const cap = Math.max(1, (t.veh && t.veh.cap) | 0 || 1), pico = t.peak | 0; return { pico, cap, pct: Math.min(100, Math.round(pico / cap * 100)) }; };
+
+  return { chave, normalizar, agrupar, abrirEm, filtrar, carga, somaDia };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = Dia;
+</script>
 <script>{
 'use strict';
 // ================= utilidades
@@ -3155,7 +3538,6 @@ function initMap() {
     if (pickMode === 'toll') { setTollPending({ ...p, label: `Marcado no mapa · perto de ${nearestCity(p)}` }); setPick(false); $('#tName').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     setPending({ ...p, label: `Marcado no mapa · perto de ${nearestCity(p)}`, precision: 'manual' });
     setPick(false);
-    $('#addForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   map.on('popupopen', e => {
     const el2 = e.popup.getElement();
@@ -3163,8 +3545,23 @@ function initMap() {
   });
 }
 const pinIcon = (cls, color, txt) => L.divIcon({ className: 'pin-wrap', html: `<span class="pin${cls}" style="--c:${color}"><i>${txt}</i></span>`, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] });
+// mapa da aba Entregas: só o dia escolhido (ou só a viagem aberta); nas outras abas, tudo
+function filtroMapa() {
+  if (document.body.dataset.tab !== 'entregas' || !R || !G) return null;
+  const dia = VISTA.dia, trips = new Set(), dels = new Set();
+  if (dia === 'semrota') { G.semrota.itens.forEach(x => dels.add(x.d.id)); return { trips, dels }; }
+  const grupos = dia === 'proximos' ? G.proximos : [diaG(dia)].filter(Boolean);
+  for (const g of grupos) for (const v of g.viagens) {
+    if (VISTA.aberta && VISTA.aberta !== chaveViagem(v.t, g.iso)) continue;
+    trips.add(v.t); v.paradas.forEach(pp => dels.add(pp.s.del.id));
+  }
+  return { trips, dels };
+}
+let focoMapa = null;   // entrega pedida em "ver no mapa": aparece mesmo fora do dia escolhido, até trocar de dia
+function viagensVisiveis() { const f = filtroMapa(); return R && R.trips ? R.trips.filter(t => !f || f.trips.has(t)) : []; }
 function renderMap() {
   if (!map) return;
+  const filtro = filtroMapa();
   LY.routes.clearLayers(); LY.marks.clearLayers(); LY.stores.clearLayers(); lines.length = 0;
   S.stores.forEach((s, i) => {
     const mk = L.marker([s.lat, s.lon], { zIndexOffset: 1000, draggable: storeDrag, title: 'Loja ' + s.name, icon: L.divIcon({ className: 'store-wrap', html: `<span class="store-pin" style="--c:${s.active ? storeColor(i) : '#8a968f'}">${esc((s.name || '?')[0].toUpperCase())}</span>`, iconSize: [38, 38], iconAnchor: [19, 19], popupAnchor: [0, -18] }) });
@@ -3177,10 +3574,11 @@ function renderMap() {
     const ln = g || pts.map(p => [p.lat, p.lon]);
     const casing = L.polyline(ln, { color: '#ffffff', weight: 7, opacity: 0.8, interactive: false });
     const line = L.polyline(ln, { color: t.color, weight: 4, opacity: 0.95, dashArray: g ? null : '7 7', interactive: false });
-    LY.routes.addLayer(casing); LY.routes.addLayer(line);
+    if (!filtro || filtro.trips.has(t)) { LY.routes.addLayer(casing); LY.routes.addLayer(line); }
     lines[idx] = { key, casing, line };
   });
   for (const d of S.deliveries) {
+    if (filtro && !filtro.dels.has(d.id) && d.id !== moveId && d.id !== focoMapa) continue;
     const w = R && R.where ? R.where.get(d.id) : null;
     let cls = '', txt = '•', color = '#7a8a80';
     if (d.done) { cls = ' done'; txt = '✓'; } else if (w && w.length) { txt = String(w[0].i + 1); color = w[0].t.color; }
@@ -3225,22 +3623,32 @@ function fitTo(which) {
   $$('#mapbar [data-fit]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fit === String(which))));
   if (!map) return;
   const pts = [];
+  const filtro = filtroMapa();
   if (which === 'all') {
-    S.stores.filter(s => s.active).forEach(s => pts.push([s.lat, s.lon]));
-    S.deliveries.filter(d => !d.done).forEach(d => pts.push([d.lat, d.lon]));
+    if (filtro) {
+      viagensVisiveis().forEach(t => { pts.push([t.store.lat, t.store.lon]); t.stops.forEach(x => pts.push([x.del.lat, x.del.lon])); });
+      S.deliveries.filter(d => filtro.dels.has(d.id)).forEach(d => pts.push([d.lat, d.lon]));
+      if (!pts.length) S.stores.filter(s => s.active).forEach(s => pts.push([s.lat, s.lon]));
+    } else {
+      S.stores.filter(s => s.active).forEach(s => pts.push([s.lat, s.lon]));
+      S.deliveries.filter(d => !d.done).forEach(d => pts.push([d.lat, d.lon]));
+    }
   } else {
     const i = +which, s = S.stores[i];
     if (!s) return;
     pts.push([s.lat, s.lon]);
-    (R && R.trips ? R.trips : []).filter(t => t.si === i).forEach(t => t.stops.forEach(x => pts.push([x.del.lat, x.del.lon])));
+    viagensVisiveis().filter(t => t.si === i).forEach(t => t.stops.forEach(x => pts.push([x.del.lat, x.del.lon])));
   }
   if (!pts.length) return;
   if (pts.length === 1) map.setView(pts[0], 11); else map.fitBounds(L.latLngBounds(pts), { padding: [34, 34], maxZoom: 14 });
 }
+const reenquadrar = () => { const b = $('#mapbar [data-fit][aria-pressed=true]'); fitTo(b ? b.dataset.fit : 'all'); };
 function setPick(on) {
+  if (on === true && !$('#novaEntrega').hidden) { reabrirNova = true; fecharLado('novaEntrega', { semFoco: true }); }
   pickMode = on;
   $('#mapMsg').hidden = !on;
-  $('#mapMsg').textContent = on === 'toll' ? 'Toque no mapa no local da praça de pedágio' : 'Toque no mapa no local da entrega';
+  $('#mapMsg').innerHTML = `<span>${on === 'toll' ? 'Toque no mapa no local da praça de pedágio' : 'Toque no mapa no local da entrega'}</span><button type="button" data-cancelpick>Cancelar</button>`;
+  if (!on && reabrirNova) { reabrirNova = false; abrirLado('novaEntrega'); }
   $('#btnPick').textContent = on === true ? 'Cancelar marcação no mapa' : 'Marcar o local no mapa';
   $('#tPick').textContent = on === 'toll' ? 'Cancelar marcação no mapa' : 'Marcar a praça no mapa';
   if (map) map.getContainer().style.cursor = on ? 'crosshair' : '';
@@ -3339,7 +3747,9 @@ function showTab(name) {
   girarAbas(name);
   $$('.tab').forEach(t => { const sel = t.dataset.tab === name; t.setAttribute('aria-selected', String(sel)); t.tabIndex = sel ? 0 : -1; });
   ['entregas', 'rotas', 'lojas', 'relatorios', 'agenda'].forEach(n => { $('#tab-' + n).hidden = n !== name; });
+  const mudou = document.body.dataset.tab !== name;
   document.body.dataset.tab = name;
+  if (mudou) renderMap();
   if (name === 'relatorios') { renderReports(); renderComprovacoes(true); }
   if (name === 'agenda') renderAgenda();
   try { if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name); } catch (e) {}
@@ -3411,7 +3821,247 @@ function resolveSeller(txt) {
 }
 const avisoVendedor = r => { if (!r.ok) toast(`"${r.seller}" não está cadastrado na equipe. Escolha um nome da lista para a venda ficar registrada.`); };
 function renderSellers() { const dl = $('#sellerList'); if (dl) dl.innerHTML = sellerNames().map(n => `<option value="${esc(n)}">`).join(''); }
-function renderAll() { renderDrivers(); renderSellers(); renderSigns(); renderList(); renderRoutes(); renderMap(); renderNet(); if (!$('#tab-relatorios').hidden) renderReports(); if (!$('#tab-agenda').hidden) renderAgenda(); }
+// ================= aba Entregas: dia, modo (quadro/lista) e painéis
+const KEY_VISTA = 'rotas-maxpower-vista';
+const VISTA = { dia: null, modo: (() => { try { return localStorage.getItem(KEY_VISTA) === 'lista' ? 'lista' : 'quadro'; } catch (e) { return 'quadro'; } })(), aberta: null, busca: '', loja: '', sit: 'pendentes', detalhe: null };
+let painelVolta = null, reabrirNova = false;
+function abrirLado(id, did) {
+  const el = $('#' + id);
+  if (id === 'detalhe') { VISTA.detalhe = did; openEdit.add(did); renderDetalhe(); if (!VISTA.detalhe) return; }
+  if (el.hidden && !painelVolta) painelVolta = document.activeElement;
+  el.hidden = false; document.body.classList.add('com-lado');
+  requestAnimationFrame(() => el.classList.add('aberto'));
+  const f = id === 'novaEntrega' ? $('#fName') : el.querySelector('.pl-cab [data-fechar]');
+  if (f) f.focus({ preventScroll: true });
+}
+function fecharLado(id, { semFoco } = {}) {
+  const el = $('#' + id);
+  if (el.hidden) return;
+  el.hidden = true; el.classList.remove('aberto');
+  if (id === 'detalhe' && VISTA.detalhe) { openEdit.delete(VISTA.detalhe); VISTA.detalhe = null; }
+  if (!$$('.painel-lado').some(x => !x.hidden)) document.body.classList.remove('com-lado');
+  if (semFoco) return;
+  if (painelVolta && painelVolta.focus && document.contains(painelVolta)) painelVolta.focus({ preventScroll: true });
+  painelVolta = null;
+}
+let detalheVelho = false;
+function renderDetalhe() {
+  if (!VISTA.detalhe) return;
+  const d = S.deliveries.find(x => x.id === VISTA.detalhe);
+  if (!d) { fecharLado('detalhe'); return; }
+  $('#dtTit').textContent = d.kind === 'coleta' ? 'Coleta' : 'Entrega';
+  if ($('#detalheCorpo').contains(document.activeElement) && document.activeElement.matches('input, textarea, select')) { detalheVelho = true; return; }
+  detalheVelho = false;
+  $('#detalheCorpo').innerHTML = delHTML(d, true);
+}
+function renderDiaSel() {
+  const n = { hoje: G && G.hoje.n, amanha: G && G.amanha.n, proximos: G && new Set(G.proximos.flatMap(g => g.viagens.flatMap(v => v.paradas.map(p => p.s.del.id)))).size, semrota: G && G.semrota.n };
+  $$('#diaSel [data-dia]').forEach((b, i) => {
+    const sel = b.dataset.dia === VISTA.dia; b.setAttribute('aria-selected', String(sel)); b.tabIndex = sel ? 0 : -1;
+    b.querySelector('.n').textContent = G && n[b.dataset.dia] ? n[b.dataset.dia] : '';
+    if (sel) { $('#diaSel').style.setProperty('--i', i); $('#diaSel').style.setProperty('--vis', 1); }
+  });
+  $('#diaTit').innerHTML = tituloDia();
+}
+// ---- movimento discreto (some com "reduzir movimento" do aparelho)
+const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// número que conta do valor anterior até o novo e termina exatamente no valor
+function contar(el, valor, fmt = String, de = valor) {
+  if (semMovimento() || de === valor || !isFinite(de)) { el.textContent = fmt(valor); return; }
+  const t0 = performance.now(), dur = 400;
+  const passo = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(k < 1 ? Math.round(de + (valor - de) * e) : valor); if (k < 1) requestAnimationFrame(passo); };
+  el.textContent = fmt(de); requestAnimationFrame(passo);
+}
+function treme(el) { if (!el || semMovimento()) return; el.classList.remove('treme'); void el.offsetWidth; el.classList.add('treme'); el.addEventListener('animationend', () => el.classList.remove('treme'), { once: true }); }
+let entrarCartoes = false, kpiAntes = [];
+
+// ---- quadro de saídas: um cartão por viagem do dia escolhido
+let G = null;   // último agrupamento por dia (Dia.agrupar), usado pelo quadro, pela lista e pelo mapa
+function agruparDias() {
+  if (!R) { G = null; return; }
+  G = Dia.agrupar({ trips: R.trips || [], where: R.where || new Map(), pendentes: S.deliveries.filter(d => !d.done), skipped: R.skipped || [], noRoute: R.noRoute || [],
+    isoParada: (t, st) => isoDia(dataDe(t, st.start)), isoSaida: t => isoDia(dataDe(t, t.depart)), hojeISO: todayISO(),
+    motivoPadrao: S.stores.some(x => x.active && x.vehicles && x.vehicles.length) ? '' : 'Nenhuma loja ativa com veículo: cadastre em Lojas' });
+  if (!VISTA.dia) VISTA.dia = Dia.abrirEm(G);
+  // a viagem aberta pode sumir ou mudar num recálculo: fecha o cartão para o mapa voltar a mostrar o dia
+  if (VISTA.aberta && ![G.hoje, G.amanha, ...G.proximos].some(g => g.viagens.some(v => chaveViagem(v.t, g.iso) === VISTA.aberta))) VISTA.aberta = null;
+}
+const diaG = dia => !G ? null : dia === 'hoje' ? G.hoje : dia === 'amanha' ? G.amanha : null;
+const cidadeDe = d => nearestCity(d).replace(/ - [A-Z]{2}$/, '') || d.label || '';
+const dataLonga = iso => { const [y, m, d] = iso.split('-').map(Number), x = new Date(y, m - 1, d); return `${WDL[x.getDay()].replace('-feira', '')}, ${ddmm(x)}`; };
+const chaveViagem = (t, iso) => `${t.store.id}|${t.no}|${iso}`;
+function alertaParada(st) {
+  const a = [];
+  if (st.late > 60) a.push(`Chega ${fmtDur(st.late)} depois do horário do cliente`);
+  if (st.del.precision === 'city') a.push('Local aproximado: ajuste o pino');
+  return a.map(x => `<span class="alerta">${x}</span>`).join('');
+}
+const saiuDia = (t, iso) => { const x = isoDia(dataDe(t, t.depart)); return x === Dia.somaDia(iso, -1) ? 'ontem' : dataLonga(x); };
+function cartaoViagem(v, iso) {
+  const t = v.t, idx = R.trips.indexOf(t), c = Dia.carga(t), key = chaveViagem(t, iso), aberto = VISTA.aberta === key;
+  const paradas = v.paradas.map(p => {
+    const d = p.s.del, extra = [cidadeDe(d), motos(p.s.job ? p.s.job.qty : d.qty)];
+    if (motoTxt(d)) extra.push(esc(motoTxt(d)));
+    if (p.partes > 1) extra.push(`parte ${p.parte} de ${p.partes}`);
+    return `<li data-did="${esc(d.id)}" role="button" tabindex="0"><span class="num">${p.i + 1}</span><span class="p-txt"><b>${esc(d.name)}${kindTag(d)}</b><small>${extra.map(x => x === cidadeDe(d) ? esc(x) : x).join(' · ')}</small>${alertaParada(p.s)}</span><time>${hhmm(p.s.start)}</time></li>`;
+  }).join('');
+  return `<article class="viagem" style="--c:${esc(t.color)}">
+<button type="button" class="v-cab" data-abrir="${esc(key)}" aria-expanded="${aberto}"><span class="dot"></span><span class="v-tit"><b>${esc(t.veh.name)} · ${esc(t.store.name)}</b><small>Viagem ${t.no}${v.continua ? ` · continuação, saiu ${saiuDia(t, iso)}` : v.dias > 1 ? ` · ${v.dias} dias` : ''}${t.over ? ' · <span class="alerta">além da jornada</span>' : ''}</small></span><span class="v-hora">${v.continua ? `volta ${hhmm(t.back)}` : `${hhmm(t.depart)} → ${hhmm(t.back)}`}</span><span class="seta" aria-hidden="true"></span></button>
+<div class="v-carga"><div class="bar" role="img" aria-label="Carga: ${c.pico} de ${c.cap} motos"><i style="width:${c.pct}%"></i></div><div class="v-info"><small>${c.pico} de ${c.cap} motos · ${plural(v.paradas.length, 'parada', 'paradas')} · ${fmtKm(t.dist)}</small><button type="button" class="link" data-custos="${idx}">Custos e motorista →</button></div></div>
+<div class="paradas-wrap"${aberto ? '' : ' hidden'}><ol class="paradas">${paradas}</ol></div>
+</article>`;
+}
+function kpisDia(g) {
+  return `<div class="kpis q-kpis"><div class="kpi"><b data-conta="${g.motos}">${g.motos}</b><span>${g.motos === 1 ? 'moto sai' : 'motos saem'}</span></div><div class="kpi"><b data-conta="${g.veiculos}">${g.veiculos}</b><span>${g.veiculos === 1 ? 'veículo' : 'veículos'}</span></div><div class="kpi${g.atencao ? ' atencao' : ''}"><b data-conta="${g.atencao}">${g.atencao}</b><span>${g.atencao === 1 ? 'ponto de atenção' : 'pontos de atenção'}</span></div></div>`;
+}
+function concluidasHoje() {
+  const h = S.history.filter(x => x.date === todayISO());
+  return h.length ? `<details class="concluidas"><summary>Concluídas hoje (${h.length})</summary><ul>${h.map(x => `<li><b>${esc(x.name)}</b><small>${esc(x.label || '')}${x.kind === 'coleta' ? ' · coleta' : ''}</small></li>`).join('')}</ul></details>` : '';
+}
+// "Começar o plano amanhã" só faz sentido quando o plano começa hoje e há saídas hoje
+function vazioAmanha(pend) {
+  const podeAdiar = pend && G.hoje.n > 0 && inicioPlano() === todayISO();
+  const txt = !pend ? 'Não há entregas pendentes.' : podeAdiar ? 'O plano começa hoje: as entregas pendentes estão em Hoje.' : G.semrota.n && !G.hoje.n && !G.proximos.length ? 'As entregas pendentes estão em Sem rota.' : 'As entregas pendentes estão nos próximos dias.';
+  return `<div class="vazio"><p><b>Nada planejado para amanhã.</b> ${txt}</p>${podeAdiar ? '<button type="button" data-planoamanha>Começar o plano amanhã</button>' : ''}</div>`;
+}
+function vazioHoje(pend) {
+  if (pend && inicioPlano() > todayISO()) return `<div class="vazio"><p><b>Nada sai hoje.</b> O plano começa ${dataLonga(inicioPlano())}.</p><button type="button" data-planohoje>Começar o plano hoje</button></div>`;
+  const txt = !pend ? 'Não há entregas pendentes.' : G.semrota.n && !G.amanha.n && !G.proximos.length ? 'As entregas pendentes estão em Sem rota.' : 'As entregas pendentes estão nos próximos dias.';
+  return `<div class="vazio"><p><b>Nada sai hoje.</b> ${txt}</p></div>`;
+}
+function renderQuadro() {
+  const el = $('#quadro');
+  if (!R || !G) { el.innerHTML = '<div class="esqueleto"></div><div class="esqueleto"></div>'; return; }
+  const dia = VISTA.dia, pend = S.deliveries.some(d => !d.done);
+  if (dia === 'semrota') {
+    el.innerHTML = G.semrota.n ? `<ul class="semrota">${G.semrota.itens.map(x => `<li data-did="${esc(x.d.id)}" role="button" tabindex="0"><b>${esc(x.d.name)}${kindTag(x.d)}</b><small>${esc(x.d.label || x.d.addr || '')}</small><span class="alerta">${esc(x.motivo)}</span></li>`).join('')}</ul>`
+      : '<p class="vazio">Todas as entregas pendentes estão em alguma viagem.</p>';
+    animarQuadro(el); return;
+  }
+  if (dia === 'proximos') {
+    el.innerHTML = G.proximos.length ? G.proximos.map(g => `<section class="grupo-dia"><h3>${dataLonga(g.iso)}<small>${plural(g.n, 'entrega', 'entregas')} · ${plural(g.viagens.length, 'viagem', 'viagens')}</small></h3>${g.viagens.map(v => cartaoViagem(v, g.iso)).join('')}</section>`).join('')
+      : '<p class="vazio">Nada planejado para depois de amanhã.</p>';
+    animarQuadro(el); return;
+  }
+  const g = diaG(dia);
+  let html = kpisDia(g) + g.viagens.map(v => cartaoViagem(v, g.iso)).join('');
+  if (!g.viagens.length) {
+    html = dia === 'amanha'
+      ? vazioAmanha(pend)
+      : vazioHoje(pend);
+  }
+  if (dia === 'hoje') html += concluidasHoje();
+  el.innerHTML = html;
+  animarQuadro(el);
+}
+function animarQuadro(el) {
+  const kpis = $$('.kpi b[data-conta]', el);
+  kpis.forEach((b, i) => contar(b, +b.dataset.conta, String, kpiAntes[i] === undefined ? +b.dataset.conta : kpiAntes[i]));
+  kpiAntes = kpis.map(b => +b.dataset.conta);
+  if (entrarCartoes) $$('.viagem, .grupo-dia h3, .vazio, .semrota li', el).slice(0, 8).forEach((c, i) => { c.classList.add('entra'); c.style.setProperty('--ord', i); c.addEventListener('animationend', () => c.classList.remove('entra'), { once: true }); });
+  entrarCartoes = false;
+}
+function tituloDia() {
+  const d = VISTA.dia, g = diaG(d);
+  if (VISTA.modo === 'lista' && VISTA.busca.trim()) return 'Resultado da busca<small>em todos os dias</small>';
+  if (d === 'semrota') return 'Sem rota<small>entregas pendentes fora de qualquer viagem</small>';
+  if (d === 'proximos') return 'Próximos dias';
+  return g ? `${d === 'hoje' ? 'Hoje' : 'Amanhã'}, ${dataLonga(g.iso)}<small>quadro de saídas</small>` : 'Entregas';
+}
+function renderEntregas() {
+  $$('#vistaSel [data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === VISTA.modo)));
+  $('#quadro').hidden = VISTA.modo !== 'quadro'; $('#lista').hidden = VISTA.modo !== 'lista';
+  agruparDias(); renderDiaSel(); renderQuadro(); renderList(); renderDetalhe();
+}
+// ---- explicações: ícone "i" no alto do bloco; o texto aparece num balão ao passar o mouse, focar ou tocar
+// Marque a explicação com class="dica" (p ou small). Cada bloco junta as suas explicações num só ícone;
+// em chaves e opções o ícone fica ao lado do nome. Vale também para o que é desenhado depois (MutationObserver).
+let dicaN = 0, dicaAtual = null, dicaTocada = false;
+const ICONE_DICA = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.05" fill="currentColor"/></svg>';
+function novoBotaoDica(titulo) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'dica-btn'; b.innerHTML = ICONE_DICA;
+  b.setAttribute('aria-label', titulo ? `O que é: ${titulo}` : 'Explicação'); b.setAttribute('aria-expanded', 'false');
+  const c = document.createElement('div'); c.className = 'dica-conteudo'; c.hidden = true; c.id = 'dicaC' + (++dicaN);
+  b.dataset.dica = c.id;
+  return [b, c];
+}
+function montarDicas(raiz = document) {
+  for (const el of $$('.dica', raiz)) {
+    if (el.closest('.dica-conteudo')) continue;
+    const linha = el.closest('label.switch, label.radio');
+    let botao, conteudo;
+    if (linha) {
+      // ao lado do nome da chave/opção
+      // nome e ícone na mesma linha (o texto da chave é uma coluna)
+      const txt = el.parentElement, nome = txt.firstChild && txt.firstChild.nodeType === 3 ? txt.firstChild : null;
+      [botao, conteudo] = novoBotaoDica(nome && nome.textContent.trim());
+      if (nome) { const sp = document.createElement('span'); sp.className = 'dica-nome'; nome.replaceWith(sp); sp.append(nome, botao); }
+      else el.before(botao);
+      linha.after(conteudo);
+    } else {
+      const bloco = el.closest('section.card, .fuels, details, .plan, .pl-caixa') || el.parentElement;
+      const ancora = $$('h2, h3, b.small, summary', bloco).find(h => h.closest('section.card, .fuels, details, .plan, .pl-caixa') === bloco) || null;
+      const ja = $$('.dica-btn[data-bloco]', bloco).find(x => x.closest('section.card, .fuels, details, .plan, .pl-caixa') === bloco || (x.parentElement === bloco && bloco.classList.contains('dica-canto')));
+      if (ja) { botao = ja; conteudo = document.getElementById(ja.dataset.dica); }
+      else {
+        [botao, conteudo] = novoBotaoDica(ancora && ancora.textContent.trim());
+        botao.dataset.bloco = '1';
+        if (!ancora) { bloco.classList.add('dica-canto'); bloco.prepend(botao); }
+        else if (ancora.id) ancora.after(botao);          // título que o app reescreve (ex.: Agenda): o ícone fica ao lado
+        else ancora.append(botao);
+        bloco.append(conteudo);
+      }
+    }
+    el.classList.remove('dica', 'hint'); el.classList.add('dica-p');
+    const p = document.createElement('p'); p.innerHTML = el.innerHTML; conteudo.append(p); el.remove();
+  }
+}
+function mostrarDica(b) {
+  const bal = $('#dicaBalao'), c = document.getElementById(b.dataset.dica);
+  if (!c) return;
+  if (dicaAtual && dicaAtual !== b) esconderDica();
+  bal.innerHTML = c.innerHTML; dicaAtual = b;
+  b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-describedby', 'dicaBalao');
+  const r = b.getBoundingClientRect(), w = Math.min(320, innerWidth - 16);
+  bal.style.width = w + 'px';
+  const left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+  bal.style.left = left + 'px'; bal.style.setProperty('--seta', (r.left + r.width / 2 - left) + 'px');
+  const h = bal.offsetHeight, embaixo = r.bottom + 10 + h <= innerHeight - 8 || r.top - 10 - h < 8;
+  bal.style.top = (embaixo ? r.bottom + 10 : r.top - 10 - h) + 'px';
+  bal.dataset.lado = embaixo ? 'baixo' : 'cima';
+  bal.classList.add('mostra');
+}
+function esconderDica() {
+  if (!dicaAtual) return;
+  dicaAtual.setAttribute('aria-expanded', 'false'); dicaAtual.removeAttribute('aria-describedby');
+  dicaAtual = null; dicaTocada = false; $('#dicaBalao').classList.remove('mostra');
+}
+function ligarDicas() {
+  const bal = document.createElement('div'); bal.id = 'dicaBalao'; bal.className = 'dica-balao'; bal.setAttribute('role', 'tooltip'); document.body.append(bal);
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.dica-btn');
+    if (b) {
+      e.preventDefault(); e.stopPropagation();   // não liga a chave nem abre o resumo onde o ícone está
+      if (dicaAtual === b && dicaTocada) esconderDica(); else { mostrarDica(b); dicaTocada = true; }
+      return;
+    }
+    if (dicaAtual && !e.target.closest('#dicaBalao')) esconderDica();
+  }, true);
+  document.addEventListener('mouseover', e => { const b = e.target.closest('.dica-btn'); if (b && mouse.matches && !dicaTocada) mostrarDica(b); });
+  document.addEventListener('mouseout', e => { const b = e.target.closest('.dica-btn'); if (b && b === dicaAtual && !dicaTocada && !b.contains(e.relatedTarget)) esconderDica(); });
+  document.addEventListener('focusin', e => { const b = e.target.closest('.dica-btn'); if (b && b.matches(':focus-visible')) mostrarDica(b); });
+  document.addEventListener('focusout', e => { if (e.target === dicaAtual && !dicaTocada) esconderDica(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && dicaAtual) { e.stopImmediatePropagation(); esconderDica(); } }, true);
+  addEventListener('scroll', () => { if (dicaAtual) esconderDica(); }, true);
+  addEventListener('resize', esconderDica);
+  montarDicas();
+  let pendente = false;
+  new MutationObserver(() => { if (pendente) return; pendente = true; requestAnimationFrame(() => { pendente = false; if (document.querySelector('.dica')) montarDicas(); }); })
+    .observe(document.body, { childList: true, subtree: true });
+}
+function renderAll() { renderDrivers(); renderSellers(); renderSigns(); renderEntregas(); renderRoutes(); renderMap(); renderNet(); if (!$('#tab-relatorios').hidden) renderReports(); if (!$('#tab-agenda').hidden) renderAgenda(); }
 
 // ================= histórico e relatórios
 function record(d, data = todayISO()) {
@@ -3443,7 +4093,7 @@ function despesaHTML(V) {
   };
   const fichas = V.slice().sort((a, b) => b.date.localeCompare(a.date)).map(fichaHTML).join('');
   return `<section class="card"><h2>Despesas das viagens</h2><div class="kpis"><div class="kpi"><span>Viagens</span><b>${V.length}</b><small>${fmtR(total / V.length)} em média</small></div><div class="kpi"><span>Combustível</span><b>${fmtR(tot(p => p.abastecimento))}</b><small>${fmtN(tot(p => p.litros), 0)} litros</small></div><div class="kpi"><span>Pedágio</span><b>${fmtR(tot(p => p.pedagio))}</b></div><div class="kpi"><span>Hospedagem</span><b>${fmtR(tot(p => p.itens.hosp.total))}</b><small>${tot(p => p.itens.hosp.q)} noite(s)</small></div><div class="kpi"><span>Refeições</span><b>${fmtR(tot(p => p.refeicoes))}</b><small>café, almoço e jantar</small></div><div class="kpi"><span>Água</span><b>${fmtR(tot(p => p.itens.agua.total))}</b></div><div class="kpi save"><span>Total da despesa</span><b>${fmtR(total)}</b><small>no período</small></div></div></section>
-<section class="card"><h2>Planejamento de cada viagem</h2><p class="hint">Toque numa viagem para ver a ficha com o mapa do trajeto.</p><div class="fichas">${fichas}</div></section>
+<section class="card"><h2>Planejamento de cada viagem</h2><p class="hint dica">Toque numa viagem para ver a ficha com o mapa do trajeto.</p><div class="fichas">${fichas}</div></section>
 ${grupo('motorista', tripDriver)}${grupo('loja', r => r.storeName)}${grupo('veículo', r => r.vehName)}`;
 }
 // Ficha "Planejamento de rota" de uma viagem concluída, no formato da planilha da empresa
@@ -3877,7 +4527,7 @@ function renderSigns() {
     const ts = storeTrips(i), nDel = new Set(ts.flatMap(t => t.stops.map(x => x.del.id))).size;
     const days = ts.length ? Math.max(...ts.map(t => t.day + t.span - 1)) : 0, cost = ts.reduce((a, t) => a + t.cost, 0), time = ts.reduce((a, t) => a + t.time, 0), dist = ts.reduce((a, t) => a + t.dist, 0);
     const sub = !s.active ? 'Loja desativada' : !s.vehicles.length ? 'Sem veículo: cadastre em Lojas' : ts.length ? `${plural(nDel, 'parada', 'paradas')} · ${plural(ts.length, 'viagem', 'viagens')} · ${plural(days, 'dia', 'dias')} · ${fmtR(cost)}` : 'Sem entregas agora';
-    return `<div class="sign${s.active ? '' : ' off'}"><button type="button" class="sign-in" data-sign="${i}" aria-label="Ver rotas de ${esc(s.name)}">${ARROW}<span><span class="sign-name">${esc(s.name)}</span><span class="sign-sub">${sub}</span></span><span class="sign-num">${ts.length ? fmtDur(time) : '—'}<small>${ts.length ? fmtKm(dist) : ''}</small></span></button></div>`;
+    return `<div class="sign${s.active ? '' : ' off'}" style="--c:${esc(storeColor(i))}"><button type="button" class="sign-in" data-sign="${i}" aria-label="Ver rotas de ${esc(s.name)}">${ARROW}<span><span class="sign-name">${esc(s.name)}</span><span class="sign-sub">${sub}</span></span><span class="sign-num">${ts.length ? fmtDur(time) : '—'}<small>${ts.length ? fmtKm(dist) : ''}</small></span></button></div>`;
   }).join('');
   const cur = ($('#mapbar [aria-pressed=true]') || {}).dataset;
   $('#mapbar').innerHTML = `<button type="button" data-fit="all" aria-pressed="${!cur || cur.fit === 'all'}">Tudo</button>` + S.stores.map((s, i) => s.active ? `<button type="button" data-fit="${i}" aria-pressed="${!!cur && cur.fit === String(i)}">${esc(s.name.split(' ')[0])}</button>` : '').join('');
@@ -3887,12 +4537,8 @@ const openEdit = new Set();
 function storeOptions(sel) {
   return `<option value="auto"${sel === 'auto' ? ' selected' : ''}>Loja mais rápida (automático)</option>` + S.stores.map(s => `<option value="${esc(s.id)}"${sel === s.id ? ' selected' : ''}${s.active ? '' : ' disabled'}>${esc(s.name)}${s.active ? '' : ' (desativada)'}</option>`).join('');
 }
-function renderList() {
-  $('#btnClearSample').hidden = !S.deliveries.some(d => d.sample);
-  $('#sampleNote').hidden = !S.deliveries.some(d => d.sample);
-  const list = S.deliveries.slice().sort((a, b) => (a.done - b.done) || (a.created - b.created));
-  if (!list.length) { $('#delList').innerHTML = '<li class="empty">Nenhuma entrega. Digite o endereço ou cole o link de localização que o cliente mandou no WhatsApp.</li>'; return; }
-  $('#delList').innerHTML = list.map(d => {
+// linha de uma entrega (lista e painel de detalhes): mesmos data-a / data-f nos dois lugares
+function delHTML(d, aberto, linha) {
     const w = R && R.where ? R.where.get(d.id) : null;
     let badge = '–', color = '#7a8a80', eta = '';
     if (d.done) { badge = 'OK'; eta = d.viaMotorista ? 'Entregue pelo motorista, com fotos (conferir em Relatórios)' : 'Entregue'; }
@@ -3909,9 +4555,9 @@ function renderList() {
     if (parcial) flags.push(`${motos(parcial)} já entregue(s) em viagem concluída; falta(m) ${motos(d.qty - parcial)}`);
     if (R && R.far && R.far.includes(d)) flags.push('ponto longe de estrada: confira');
     if (R && R.noRoute && R.noRoute.includes(d)) flags.push('sem rota por estrada encontrada');
-    const open = openEdit.has(d.id);
+    const open = aberto || openEdit.has(d.id);
     return `<li class="del${d.done ? ' done' : ''}" data-id="${esc(d.id)}">
-<div class="del-main"><span class="badge" style="--c:${esc(color)}">${badge}</span><div class="del-txt"><b>${esc(d.name)}${kindTag(d)}</b><small>${esc(d.label || d.addr)} · ${motos(d.qty)}${motoTxt(d) ? ` · ${esc(motoTxt(d))}` : ''}${!d.done && freteTxt(d) ? ` · ${freteTxt(d)}` : ''}${d.store !== 'auto' ? ` · fixo em ${esc((S.stores.find(s => s.id === d.store) || {}).name || '')}` : ''}</small><small class="seller${d.seller ? '' : ' none'}">${d.seller ? `Vendedor: ${esc(d.seller)}` : 'Sem vendedor informado'}</small>${tags(d).length ? `<small class="tags">${tags(d).map(esc).join(' · ')}</small>` : ''}${eta ? `<small class="eta">${eta}</small>` : ''}${flags.map(f => `<small class="flag">${f}</small>`).join('')}</div><button type="button" class="icon" data-a="more" aria-expanded="${open}" aria-label="Editar ${esc(d.name)}">⋯</button></div>
+${linha ? linhaHTML(d, linha, open) : `<div class="del-main"><span class="badge" style="--c:${esc(color)}">${badge}</span><div class="del-txt"><b>${esc(d.name)}${kindTag(d)}</b><small>${esc(d.label || d.addr)} · ${motos(d.qty)}${motoTxt(d) ? ` · ${esc(motoTxt(d))}` : ''}${!d.done && freteTxt(d) ? ` · ${freteTxt(d)}` : ''}${d.store !== 'auto' ? ` · fixo em ${esc((S.stores.find(s => s.id === d.store) || {}).name || '')}` : ''}</small><small class="seller${d.seller ? '' : ' none'}">${d.seller ? `Vendedor: ${esc(d.seller)}` : 'Sem vendedor informado'}</small>${tags(d).length ? `<small class="tags">${tags(d).map(esc).join(' · ')}</small>` : ''}${eta ? `<small class="eta">${eta}</small>` : ''}${flags.map(f => `<small class="flag">${f}</small>`).join('')}</div><button type="button" class="icon" data-a="more" aria-expanded="${open}" aria-label="Editar ${esc(d.name)}">⋯</button></div>`}
 <div class="del-edit"${open ? '' : ' hidden'}>
 <label>Cliente<input data-f="name" value="${esc(d.name)}"></label>
 <div class="grid2"><label>Tipo<select data-f="kind"><option value="entrega"${d.kind !== 'coleta' ? ' selected' : ''}>Entrega</option><option value="coleta"${d.kind === 'coleta' ? ' selected' : ''}>Coleta (buscar moto)</option></select></label><label>Motos<input type="number" min="1" max="60" inputmode="numeric" data-f="qty" value="${d.qty}"></label></div>
@@ -3928,6 +4574,54 @@ function renderList() {
 <label>Observação<textarea data-f="note" maxlength="2000" rows="3">${esc(d.note)}</textarea></label>
 <div class="btnrow"><button type="button" data-a="map">Ver no mapa</button><button type="button" data-a="move">Mover pino</button>${d.viaMotorista ? '' : `<button type="button" data-a="done">${d.done ? 'Voltar para pendente' : d.kind === 'coleta' ? 'Marcar coletada' : 'Marcar entregue'}</button>`}<button type="button" data-a="del" class="danger">Excluir</button></div>
 </div></li>`;
+}
+// linha compacta da Lista: ponto da loja, cliente, cidade · motos · loja, horário à direita, alerta abaixo
+function linhaHTML(d, l, open) {
+  const info = [esc(cidadeDe(d)), motos(l.qty || d.qty)];
+  if (l.loja) info.push(esc(l.loja));
+  if (l.partes > 1) info.push(`parte ${l.parte} de ${l.partes}`);
+  return `<div class="del-main lin"><span class="dot" style="--c:${esc(l.cor)}"></span><div class="del-txt"><b>${esc(d.name)}${kindTag(d)}</b><small>${info.join(' · ')}</small>${l.alertas || ''}</div>${l.hora ? `<time>${l.hora}</time>` : ''}<button type="button" class="icon" data-a="more" aria-expanded="${open}" aria-label="Editar ${esc(d.name)}">⋯</button></div>`;
+}
+const nomeLoja = id => (S.stores.find(x => x.id === id) || {}).name || '';
+// itens da Lista: [{ d, iso, hora, ordem, cor, loja, lojaId, qty, parte, partes, alertas, alerta }]
+function itensLista() {
+  const out = [], busca = !!VISTA.busca.trim();
+  if (VISTA.sit === 'concluidas') {
+    for (const d of S.deliveries.filter(x => x.done)) {
+      const iso = S.history.filter(h => h.did === d.id).map(h => h.date).sort().pop() || '';
+      if (!busca && !(VISTA.dia === 'hoje' && iso === todayISO())) continue;
+      out.push({ d, iso, hora: '', ordem: 0, cor: 'var(--ok)', loja: nomeLoja(d.store), lojaId: d.store, qty: d.qty, parte: 1, partes: 1 });
+    }
+    return out.sort((x, y) => y.iso.localeCompare(x.iso));
+  }
+  const doDia = g => g.viagens.flatMap(v => v.paradas.map(p => {
+    const al = alertaParada(p.s);
+    return { d: p.s.del, iso: g.iso, hora: hhmm(p.s.start), ordem: p.s.start + v.t.k * 1e7, cor: v.t.color, loja: v.t.store.name, lojaId: v.t.store.id, qty: p.s.job ? p.s.job.qty : p.s.del.qty, parte: p.parte, partes: p.partes, alertas: al, alerta: !!al };
+  })).sort((x, y) => x.ordem - y.ordem);
+  const semRota = () => G.semrota.itens.map(x => ({ d: x.d, iso: '', hora: '', ordem: 0, cor: '#7a8a80', loja: nomeLoja(x.d.store), lojaId: x.d.store, qty: x.d.qty, parte: 1, partes: 1, alertas: `<span class="alerta">${esc(x.motivo)}</span>`, alerta: true }));
+  if (busca) return [...doDia(G.hoje), ...doDia(G.amanha), ...G.proximos.flatMap(doDia), ...semRota()];
+  if (VISTA.dia === 'semrota') return semRota();
+  if (VISTA.dia === 'proximos') return G.proximos.flatMap(doDia);
+  return doDia(diaG(VISTA.dia));
+}
+function renderList() {
+  $('#btnClearSample').hidden = !S.deliveries.some(d => d.sample);
+  $('#sampleNote').hidden = !S.deliveries.some(d => d.sample);
+  const list = S.deliveries.slice().sort((a, b) => (a.done - b.done) || (a.created - b.created));
+  if (!list.length) { $('#delList').innerHTML = '<li class="empty">Nenhuma entrega. Digite o endereço ou cole o link de localização que o cliente mandou no WhatsApp.</li>'; return; }
+  const sel = $('#listaLoja'), v = sel.value;
+  sel.innerHTML = '<option value="">Todas as lojas</option>' + S.stores.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+  sel.value = S.stores.some(x => x.id === v) ? v : ''; VISTA.loja = sel.value;
+  if (!R || !G) { $('#delList').innerHTML = '<li class="empty">Calculando…</li>'; return; }
+  const itens = Dia.filtrar(itensLista(), { busca: VISTA.busca, loja: VISTA.loja, sit: VISTA.sit }).map(x => ({ ...x, d: x.d }));
+  const lojaOk = itens.filter(x => !VISTA.loja || x.lojaId === VISTA.loja);
+  if (!lojaOk.length) { $('#delList').innerHTML = `<li class="empty">${VISTA.busca.trim() ? 'Nenhuma entrega encontrada com essa busca.' : 'Nenhuma entrega aqui com esses filtros.'}</li>`; return; }
+  const grupos = VISTA.busca.trim() || VISTA.dia === 'proximos' || VISTA.sit === 'concluidas';
+  let ultimo = null;
+  $('#delList').innerHTML = lojaOk.map(x => {
+    let cab = '';
+    if (grupos && x.iso !== ultimo) { ultimo = x.iso; cab = `<li class="lista-dia">${x.iso ? (x.iso === todayISO() ? 'Hoje' : x.iso === Dia.somaDia(todayISO(), 1) ? 'Amanhã' : dataLonga(x.iso)) : 'Sem rota'}</li>`; }
+    return cab + delHTML(x.d, false, x);
   }).join('');
 }
 const openPlan = new Set();   // blocos de planejamento abertos (pela composição da viagem)
@@ -3945,7 +4639,7 @@ function planHTML(t, idx) {
 <p class="plan-row"><span>Valor do abastecimento</span><b>${Despesa.reais(p.abastecimento)}</b></p>
 <div class="scroll"><table class="plan-tb"><thead><tr><th>Item</th><th>Qtd</th><th>Valor médio (R$)</th><th>Total</th></tr></thead><tbody>${it}</tbody></table></div>
 <p class="plan-total"><span>TOTAL DA DESPESA</span><b>${Despesa.reais(p.total)}</b></p>
-<p class="hint">Quantidades sugeridas: hospedagem e café por pernoite, jantar por pernoite e na volta após 19h, água por dia. O almoço é definido aqui. ${p.manual ? 'Valores em destaque foram ajustados à mão e valem enquanto a viagem tiver as mesmas entregas.' : ''}</p>
+<p class="hint dica">Quantidades sugeridas: hospedagem e café por pernoite, jantar por pernoite e na volta após 19h, água por dia. O almoço é definido aqui. ${p.manual ? 'Valores em destaque foram ajustados à mão e valem enquanto a viagem tiver as mesmas entregas.' : ''}</p>
 <div class="btnrow"><button type="button" data-plan="pdf">Baixar PDF</button><button type="button" data-plan="txt">Copiar planejamento</button><button type="button" data-plan="tsv">Copiar para planilha</button>${p.manual ? '<button type="button" data-plan="reset">Voltar ao sugerido</button>' : ''}<button type="button" data-plan="fim">Concluir viagem</button></div>
 </div></details>`;
 }
@@ -3972,8 +4666,8 @@ function renderRoutes() {
   // (o evento 'toggle' é assíncrono e pode chegar depois de um recálculo)
   el.querySelectorAll('details.plan').forEach(d => { if (d.open) openPlan.add(d.dataset.sig); else openPlan.delete(d.dataset.sig); });
   if (!R) { el.innerHTML = '<p class="empty">Calculando…</p>'; return; }
-  const warns = [];
-  if (R.mode === 'estimate') warns.push(`<b>Modo estimativa:</b> ${esc(netReason())} Os horários são aproximados pela distância; a ordem das paradas continua válida. <a href="#lojas" data-how="1">Como usar estradas reais</a>`);
+  const warns = [], modo = [];
+  if (R.mode === 'estimate') modo.push(`<b>Modo estimativa:</b> ${esc(netReason())} Os horários são aproximados pela distância; a ordem das paradas continua válida. <a href="#lojas" data-how="1">Como usar estradas reais</a>`);
   if (R.mode === 'mixed') warns.push('Alguns trechos foram estimados porque o servidor não encontrou rota por estrada.');
   if (R.skipped && R.skipped.length) warns.push(`${plural(R.skipped.length, 'entrega fixada', 'entregas fixadas')} em loja desativada ficou fora da rota.`);
   const lateStops = R.trips.flatMap(t => t.stops.filter(s => s.late > 60).map(s => `${esc(s.del.name)} (${fmtDur(s.late)})`));
@@ -3988,7 +4682,9 @@ function renderRoutes() {
   const falta = R.trips.filter(t => t.plan && t.plan.faltam.length);
   if (falta.length) warns.push(`Planejamento de rota com itens a definir (${[...new Set(falta.flatMap(t => t.plan.faltam))].join(', ')}) em ${plural(falta.length, 'viagem', 'viagens')}: ${falta.map(t => `${esc(t.store.name)} viagem ${t.no}`).join(', ')}. O custo usa o que já está preenchido.`);
   for (const t of R.trips) if (t.over) warns.push(`A viagem ${t.no} de ${esc(t.store.name)} leva ${fmtDur(t.time)}, ${fmtDur(t.extra)} além da jornada. Avalie pernoite, sair mais cedo ou aumentar a jornada em Lojas.`);
-  const W = warns.length ? `<ul class="warns">${warns.map(w => `<li>${w}</li>`).join('')}</ul>` : '';
+  // modo estimativa fica sempre à vista; os demais avisos ficam numa linha que abre
+  const atencao = warns.length ? `<li class="atencao-li"><details class="atencao"><summary>${plural(warns.length, 'ponto de atenção', 'pontos de atenção')}</summary><ul>${warns.map(w => `<li>${w}</li>`).join('')}</ul></details></li>` : '';
+  const W = modo.length || warns.length ? `<ul class="warns">${modo.map(w => `<li>${w}</li>`).join('')}${atencao}</ul>` : '';
   if (R.empty) { el.innerHTML = W + '<p class="empty">Sem entregas pendentes. Adicione na aba Entregas.</p>'; return; }
   const sv = R.base.total - R.total, ot = R.base.overtime - R.overtime;
   const save = sv > 60 ? `<b>${fmtDur(sv)}</b><small>${Math.round(sv / R.base.total * 100)}% menos que atender na ordem dos pedidos</small>`
@@ -4026,7 +4722,7 @@ function vehCard(s, v, k) {
 function fuelBox(s) {
   const usados = Object.keys(FUELS).filter(k => s.vehicles.some(v => v.fuel === k)), outros = Object.keys(FUELS).filter(k => !usados.includes(k));
   const campo = k => `<label>${FUELS[k].n} (R$/${FUELS[k].u})<input type="text" inputmode="decimal" data-fp="${k}" value="${fmtN(s.fuels[k])}"></label>`;
-  return `<div class="fuels"><b class="small">Combustível na região da loja</b><p class="hint">Vale para os veículos sem posto habitual preenchido.</p><div class="grid3">${usados.map(campo).join('')}</div>${outros.length ? `<details><summary>Preço de outros combustíveis</summary><div class="grid3">${outros.map(campo).join('')}</div></details>` : ''}</div>`;
+  return `<div class="fuels"><b class="small">Combustível na região da loja</b><p class="hint dica">Vale para os veículos sem posto habitual preenchido.</p><div class="grid3">${usados.map(campo).join('')}</div>${outros.length ? `<details><summary>Preço de outros combustíveis</summary><div class="grid3">${outros.map(campo).join('')}</div></details>` : ''}</div>`;
 }
 const podeLoja = () => MODO !== 'nuvem' || ['admin', 'gestao'].includes(NV.eu && NV.eu.papel);
 function renderStores() {
@@ -4039,7 +4735,7 @@ function renderStores() {
 ${fuelBox(s)}
 <div class="grid2x"><label>Saída<input type="time" data-s="start" value="${esc(s.start)}"></label><label>Jornada (h)<input type="text" inputmode="decimal" data-s="shift" value="${s.shift}"></label><label>Min. por parada<input type="number" min="0" max="240" inputmode="numeric" data-s="service" value="${s.service}"></label><label>Carga (min)<input type="number" min="0" max="240" inputmode="numeric" data-s="load" value="${s.load}"></label></div>
 <label class="switch"><input type="checkbox" data-s="night"${s.night ? ' checked' : ''}>Permitir pernoite em viagens longas</label>
-<div class="fuels"><b class="small">Despesas de viagem (valores médios padrão)</b><p class="hint">Entram no planejamento de cada viagem e podem ser ajustados nela.</p><div class="grid3">${Despesa.ITENS.map(({ k, n }) => `<label>${n} (R$${k === 'hosp' ? '/noite' : k === 'agua' ? '/dia' : ''})<input type="text" inputmode="decimal" data-s="${k}" value="${fmtN(s[k])}"></label>`).join('')}</div></div>
+<div class="fuels"><b class="small">Despesas de viagem (valores médios padrão)</b><p class="hint dica">Entram no planejamento de cada viagem e podem ser ajustados nela.</p><div class="grid3">${Despesa.ITENS.map(({ k, n }) => `<label>${n} (R$${k === 'hosp' ? '/noite' : k === 'agua' ? '/dia' : ''})<input type="text" inputmode="decimal" data-s="${k}" value="${fmtN(s[k])}"></label>`).join('')}</div></div>
 ${!s.vehicles.length ? '<p class="flag">Sem veículo cadastrado: esta loja fica fora do cálculo das rotas até você adicionar um.</p>' : ''}${S.stores.length > 1 && podeLoja() && !(MODO === 'nuvem' && Nuvem.ehDb(s.id) && !s.active) ? `<button type="button" class="danger" data-sa="remove">${MODO === 'nuvem' && Nuvem.ehDb(s.id) ? 'Desativar esta loja' : 'Remover esta loja'}</button>` : ''}</section>`).join('') +
     `<div class="btnrow">${podeLoja() ? '<button type="button" id="btnAddStore">Adicionar loja</button>' : ''}<button type="button" id="btnStoreDrag" aria-pressed="${storeDrag}">${storeDrag ? 'Concluir ajuste no mapa' : 'Ajustar lojas arrastando no mapa'}</button></div>`;
   $('#fStore').innerHTML = storeOptions($('#fStore').value || 'auto');
@@ -4073,7 +4769,7 @@ async function doFind() {
   box.innerHTML = '<p class="small">Buscando…</p>';
   try {
     const res = await geocode(q);
-    if (!res.length) { box.innerHTML = '<p class="err">Não encontrei. Tente “rua, número, cidade”, cole o link de localização do WhatsApp ou marque no mapa.</p>'; return; }
+    if (!res.length) { treme($('#fAddr')); box.innerHTML = '<p class="err">Não encontrei. Tente “rua, número, cidade”, cole o link de localização do WhatsApp ou marque no mapa.</p>'; return; }
     res.forEach(r => { r.q = q; });
     if (res.length === 1 && res[0].precision === 'exact') { box.innerHTML = ''; setPending(res[0]); if (map) map.setView([res[0].lat, res[0].lon], 15); return; }
     box._res = res;
@@ -4172,22 +4868,61 @@ function bind() {
     d.valor = valorOk(parseDec($('#fValor').value)); d.entrada = d.valor == null ? null : valorOk(parseDec($('#fEntrada').value));
     if (d.entrada != null && d.entrada > d.valor) d.entrada = d.valor;
     d.pagoAntes = $('#fPago').checked;
-    S.deliveries.push(d); save(); resetForm();
+    S.deliveries.push(d); save(); resetForm(); fecharLado('novaEntrega');
     toast('Entrega adicionada. Recalculando rotas…');
     requestOptimize(0);
   });
   $('#btnBulk').addEventListener('click', doBulk);
+  $('#btnNova').addEventListener('click', () => abrirLado('novaEntrega'));
+  $$('.painel-lado').forEach(pl => pl.addEventListener('click', e => { if (e.target.closest('[data-fechar]')) fecharLado(pl.id); }));
+  $('#mapMsg').addEventListener('click', e => { if (e.target.closest('[data-cancelpick]')) setPick(false); });
+  $('#detalheCorpo').addEventListener('focusout', () => setTimeout(() => { if (detalheVelho && !$('#detalheCorpo').contains(document.activeElement)) renderDetalhe(); }, 0));
+  $('#diaSel').addEventListener('keydown', e => {
+    const bs = $$('#diaSel [data-dia]'), i = bs.indexOf(document.activeElement);
+    if (i < 0) return;
+    const j = e.key === 'ArrowRight' ? (i + 1) % bs.length : e.key === 'ArrowLeft' ? (i - 1 + bs.length) % bs.length : e.key === 'Home' ? 0 : e.key === 'End' ? bs.length - 1 : -1;
+    if (j < 0) return;
+    e.preventDefault(); bs[j].click(); bs[j].focus();
+  });
+  $('#diaSel').addEventListener('click', e => { const b = e.target.closest('[data-dia]'); if (!b) return; VISTA.dia = b.dataset.dia; VISTA.aberta = null; focoMapa = null; entrarCartoes = true; renderEntregas(); renderMap(); reenquadrar(); });
+  const abrirParada = e => { const li = e.target.closest('[data-did]'); if (li && !e.target.closest('a,button:not([data-did])')) abrirLado('detalhe', li.dataset.did); };
+  $('#quadro').addEventListener('click', e => {
+    const ab = e.target.closest('[data-abrir]');
+    if (ab) { VISTA.aberta = VISTA.aberta === ab.dataset.abrir ? null : ab.dataset.abrir; renderQuadro(); renderMap(); reenquadrar(); return; }
+    const cu = e.target.closest('[data-custos]');
+    if (cu) {
+      showTab('rotas');
+      const alvo = $(`#routesView [data-watrip="${cu.dataset.custos}"]`);
+      if (alvo) setTimeout(() => alvo.closest('.trip').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+      return;
+    }
+    if (e.target.closest('[data-planohoje]')) { S.settings.date = ''; VISTA.dia = 'hoje'; save(); requestOptimize(0); toast('O plano agora começa hoje. Recalculando…'); return; }
+    if (e.target.closest('[data-planoamanha]')) { S.settings.date = Dia.somaDia(todayISO(), 1); VISTA.dia = 'amanha'; save(); requestOptimize(0); toast('O plano agora começa amanhã. Recalculando…'); return; }
+    abrirParada(e);
+  });
+  $('#quadro').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-did]')) { e.preventDefault(); abrirParada(e); } });
+  $('#listaBusca').addEventListener('input', e => { VISTA.busca = e.target.value; renderList(); $('#diaTit').innerHTML = tituloDia(); });
+  $('#listaLoja').addEventListener('change', e => { VISTA.loja = e.target.value; renderList(); });
+  $('#listaSit').addEventListener('change', e => { VISTA.sit = e.target.value; renderList(); });
+  $('#vistaSel').addEventListener('click', e => {
+    const b = e.target.closest('[data-vista]'); if (!b) return;
+    VISTA.modo = b.dataset.vista; try { localStorage.setItem(KEY_VISTA, VISTA.modo); } catch (x) {}
+    renderEntregas();
+  });
   $('#btnClearSample').addEventListener('click', () => { S.deliveries = S.deliveries.filter(d => !d.sample); S.sample = false; save(); fitted = false; requestOptimize(0); toast('Exemplo removido'); });
-  $('#delList').addEventListener('click', e => {
+  // edição de uma entrega: a mesma na lista e no painel de detalhes
+  const ligarEdicao = el => {
+  el.addEventListener('click', e => {
     const li = e.target.closest('.del');
     if (!li) return;
     const d = S.deliveries.find(x => x.id === li.dataset.id);
     if (!d) return;
     const a = e.target.closest('[data-a]');
-    if (!a) return;
+    if (!a) { if (el.id === 'delList' && e.target.closest('.del-main')) abrirLado('detalhe', d.id); return; }
     const act = a.dataset.a;
+    if (el.id === 'detalheCorpo' && (act === 'map' || act === 'move')) fecharLado('detalhe');
     if (act === 'more') { openEdit.has(d.id) ? openEdit.delete(d.id) : openEdit.add(d.id); const ed = li.querySelector('.del-edit'); ed.hidden = !openEdit.has(d.id); a.setAttribute('aria-expanded', String(!ed.hidden)); }
-    else if (act === 'map') { if (map) { map.setView([d.lat, d.lon], 14); $('.mapwrap').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+    else if (act === 'map') { if (map) { focoMapa = d.id; renderMap(); map.setView([d.lat, d.lon], 14); $('.mapwrap').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
     else if (act === 'move') startMove(d.id);
     else if (act === 'done') {
       d.done = !d.done;
@@ -4196,7 +4931,7 @@ function bind() {
     }
     else if (act === 'del') twoStep(a, 'Toque de novo para excluir', () => { S.deliveries = S.deliveries.filter(x => x !== d); openEdit.delete(d.id); save(); requestOptimize(0); toast('Entrega excluída'); });
   });
-  $('#delList').addEventListener('change', e => {
+  el.addEventListener('change', e => {
     const f = e.target.dataset.f, li = e.target.closest('.del');
     if (!f || !li) return;
     const d = S.deliveries.find(x => x.id === li.dataset.id);
@@ -4212,7 +4947,7 @@ function bind() {
     else if (f === 'modelo' || f === 'cor') d[f] = v.trim().slice(0, f === 'cor' ? 40 : 80);
     else if (f === 'valor' || f === 'entrada') {
       const x = v.trim() === '' ? null : valorOk(parseDec(v));
-      if (v.trim() !== '' && x == null) { toast('Valor inválido: use números, ex.: 12.500,00'); renderList(); return; }
+      if (v.trim() !== '' && x == null) { toast('Valor inválido: use números, ex.: 12.500,00'); renderAll(); return; }
       d[f] = x;
       if (d.valor == null) d.entrada = null;
       else if (d.entrada != null && d.entrada > d.valor) { d.entrada = d.valor; toast('A entrada não pode ser maior que o valor: ajustada para o valor total'); }
@@ -4222,6 +4957,8 @@ function bind() {
     save();
     if (['qty', 'store', 'date', 'urgent', 'from', 'to', 'kind'].includes(f)) requestOptimize(0); else renderAll();
   });
+  };
+  ligarEdicao($('#delList')); ligarEdicao($('#detalheCorpo'));
   $('#routesView').addEventListener('click', e => {
     const c = e.target.closest('[data-copytrip]');
     if (c && R && R.trips[+c.dataset.copytrip]) copy(tripText(R.trips[+c.dataset.copytrip]), 'Roteiro copiado');
@@ -4419,7 +5156,13 @@ function bind() {
   $('#repCsv').addEventListener('click', () => copy(repCsv(), 'Relatório copiado: cole no Excel ou Google Planilhas'));
   $('#repPdf').addEventListener('click', () => abrirPDF(pdfRelatorio(), `Relatório de entregas ${todayISO()}`));
   $('#pdfView').addEventListener('click', e => { const b = e.target.closest('[data-pdf]'); if (!b) return; if (b.dataset.pdf === 'imprimir') salvarPDF(); else fecharPDF(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#pdfView').hidden) fecharPDF(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('#pdfView').hidden) { fecharPDF(); return; }
+    if (pickMode) { setPick(false); return; }
+    const ab = $$('.painel-lado').filter(x => !x.hidden).pop();
+    if (ab) fecharLado(ab.id);
+  });
   $('#repWipe').addEventListener('click', e => twoStep(e.currentTarget, 'Toque de novo para apagar o histórico', () => { S.history = []; S.tripReg = S.tripReg.filter(r => r.status !== 'concluida'); save(); renderReports(); toast('Histórico apagado'); }));
   $('#btnRetry').addEventListener('click', () => { NET.road = null; NET.roadFail = 0; NET.geo = null; NET.geoFail = 0; requestOptimize(0); toast('Testando conexão…'); });
   $('#btnBackup').addEventListener('click', () => copy(backup(), 'Backup copiado'));
@@ -4861,7 +5604,7 @@ $('#btnImportar').addEventListener('click', e => twoStep(e.currentTarget, 'Toque
   finally { b.disabled = false; b.textContent = 'Enviar ao sistema os dados que estavam só neste aparelho'; aplicarModo(); }
 }));
 
-renderStores(); syncSettings(); bind();
+renderStores(); syncSettings(); ligarDicas(); bind();
 // aplicativo instalável (PWA): só fora do visualizador do Claude e em endereço https/localhost
 if (!IN_FRAME && /^https?:$/.test(location.protocol)) { const ml = document.createElement('link'); ml.rel = 'manifest'; ml.href = 'manifest.webmanifest'; document.head.appendChild(ml); }
 if (!IN_FRAME && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
