@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: o navegador só aceita o que a página precisa. connect-src aceita https: porque o servidor
      de rotas próprio (OSRM) é configurável na aba Lojas. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-tYyaRtpTSiPnqOl6pUZvoXRSshO3BAPQq6GdVlgSFIg=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-tuPnuzQtBWEMY89VwD/twsbC0cjGkAkgUpXAhv9Tesg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-nu1XqkzZtvesShb68reijtL/2g75EHnXNXXfVVqEZaw=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-e0exqcnknQT/GuT8yKDqd4nvdBJjX88EdlQmNE79s/Q='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -990,6 +990,7 @@ body.com-equipe .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 .senha-box{display:flex;align-items:stretch;gap:6px;margin-top:4px}
 .senha-box input{flex:1 1 auto;min-width:0;margin-top:0}
 .senha-box .ver-senha{flex:0 0 auto;width:auto;min-width:84px;min-height:44px;padding:0 12px;font-size:14px}
+.lg-lembrar{margin:2px 0 4px;font-weight:500}
 </style>
 </head>
 <body>
@@ -1004,6 +1005,7 @@ body.com-equipe .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
     <p class="hint">Use o e-mail e a senha cadastrados pela gestão da empresa.</p>
     <label>E-mail<input id="lgEmail" type="email" autocomplete="username" inputmode="email" required></label>
     <label>Senha<span class="senha-box"><input id="lgSenha" type="password" autocomplete="current-password" required><button type="button" class="ver-senha" data-ver="lgSenha" aria-controls="lgSenha" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></span></label>
+    <label class="chk2 lg-lembrar"><input type="checkbox" id="lgLembrar" checked>Lembrar de mim neste aparelho</label>
     <p id="lgErro" class="err" role="alert"></p>
     <button type="submit" class="primary" id="lgBtn">Entrar</button>
     <button type="button" class="link lg-troca" id="lgCodigo">Sou entregador terceirizado: entrar com código</button>
@@ -1582,6 +1584,19 @@ function paraEstado(db) {
 }
 
 // ---------------------------------------------------------------- erros
+// "Lembrar de mim": marcado (padrão), a sessão do login fica no aparelho (localStorage) e continua depois de
+// fechar o navegador ou o app instalado; desmarcado, fica só até fechar (sessionStorage).
+const CHAVE_LEMBRAR = 'rotas-maxpower-lembrar';
+function lembrado(local) { try { return local.getItem(CHAVE_LEMBRAR) !== '0'; } catch (e) { return true; } }
+function lembrarDeMim(local, sim) { try { local.setItem(CHAVE_LEMBRAR, sim ? '1' : '0'); } catch (e) {} }
+function sessaoGuardada(local, aba) {
+  const onde = () => (lembrado(local) ? [local, aba] : [aba, local]);
+  return {
+    getItem: k => { try { return onde()[0].getItem(k); } catch (e) { return null; } },
+    setItem: (k, v) => { const [a, b] = onde(); try { a.setItem(k, v); } catch (e) {} try { b.removeItem(k); } catch (e) {} },
+    removeItem: k => { for (const s of [local, aba]) try { s.removeItem(k); } catch (e) {} },
+  };
+}
 // Regra de senha do projeto no Supabase (Authentication → Policies): minúscula, maiúscula, número e símbolo.
 // Devolve '' se a senha serve, ou a explicação do que falta.
 function senhaFraca(s) {
@@ -2336,7 +2351,7 @@ function criarNuvem(opts) {
   return { aoVivo, pararAoVivo, sessao, entrar, entrarComCodigo, terceiros, terceiroCriar, terceiroNovoCodigo, terceiroAlterar, terceiroVeiculoSalvar, terceiroVeiculoRemover, sair, identificar, empresaAtual, escolherEmpresa, empresaCriar, equipe, equipeCriar, equipeNovaSenha, equipeAlterar, trocarMinhaSenha, conferirConexao, carregar, minhasVendas, minhasRotas, rastrear, enviarFoto, concluirEntrega, linksFotos, comprovacoes, conferir, limparFotosVencidas, doCache, ligar, agendar, sincronizar, pendentes, importarHistorico, get eu() { return eu; }, get base() { return base; }, set base(b) { base = b; } };
 }
 
-const api = { CONFIG, criarNuvem, senhaFraca, linhas, soBanco, diferencas, pendencias, paraEstado, classificar, ehDb };
+const api = { CONFIG, criarNuvem, senhaFraca, sessaoGuardada, lembrado, lembrarDeMim, linhas, soBanco, diferencas, pendencias, paraEstado, classificar, ehDb };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 else raiz.Nuvem = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3415,7 +3430,7 @@ let saveT = 0;
 // Com o banco, a cópia antiga do aparelho (KEY) não é tocada: fica para o botão de importação.
 const NV_EV = {};  // avisos da nuvem (preenchidos no fim do arquivo)
 const NV = window.Nuvem && window.supabase ? Nuvem.criarNuvem({
-  cliente: supabase.createClient(Nuvem.CONFIG.url, Nuvem.CONFIG.chave),
+  cliente: supabase.createClient(Nuvem.CONFIG.url, Nuvem.CONFIG.chave, { auth: { storage: Nuvem.sessaoGuardada(localStorage, sessionStorage) } }),
   armazenamento: localStorage, cidadeDe: d => nearestCity(d), eventos: NV_EV
 }) : null;
 const KEY_MODO = 'rotas-maxpower-modo', KEY_ORS = 'rotas-maxpower-orskey', KEY_IMPORT = 'rotas-maxpower-importado', KEY_IMPORT_ETAPA = 'rotas-maxpower-importando';
@@ -5837,7 +5852,7 @@ function telaAcesso(qual, tit, txt, opc = {}) {
   $('#acessoMsg').hidden = qual !== 'msg';
   if (qual === 'codigo') { $('#cdTxt').textContent = txt || 'Digite o código de 12 números que a logística enviou para você.'; setTimeout(() => $('#cdCodigo').focus(), 50); }
   if (qual === 'msg') { $('#amTit').textContent = tit; $('#amTxt').textContent = txt || ''; $('#amTentar').hidden = !opc.tentar; $('#amSair').hidden = !opc.sair; }
-  if (qual === 'login') setTimeout(() => $('#lgEmail').focus(), 50);
+  if (qual === 'login') { prepararLogin(); setTimeout(() => ($('#lgEmail').value ? $('#lgSenha') : $('#lgEmail')).focus(), 50); }
 }
 // quem pode mudar o quê (o banco confere de novo; aqui só evita a tela aceitar o que vai ser recusado)
 const papel = () => (MODO === 'nuvem' && NV && NV.eu ? NV.eu.papel : 'admin');
@@ -6133,11 +6148,25 @@ async function iniciarAcesso() {
   try { sessao = await NV.sessao(); } catch (e) {}
   if (sessao) await abrirSessao(sessao); else telaAcesso('login');
 }
+// "Lembrar de mim": marcado, o login continua depois de fechar (site e app instalado) e o e-mail já vem preenchido
+const KEY_EMAIL = 'rotas-maxpower-email';
+function prepararLogin() {
+  const sim = Nuvem.lembrado(localStorage);
+  $('#lgLembrar').checked = sim;
+  if (sim && !$('#lgEmail').value) { try { $('#lgEmail').value = localStorage.getItem(KEY_EMAIL) || ''; } catch (x) {} }
+}
+$('#lgLembrar').addEventListener('change', e => {
+  Nuvem.lembrarDeMim(localStorage, e.target.checked);
+  if (!e.target.checked) try { localStorage.removeItem(KEY_EMAIL); } catch (x) {}
+});
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const b = $('#lgBtn'); b.disabled = true; $('#lgErro').textContent = '';
+  const lembrar = $('#lgLembrar').checked, email = $('#lgEmail').value.trim();
+  Nuvem.lembrarDeMim(localStorage, lembrar);   // antes de entrar: a sessão nasce no lugar certo
   try {
-    const s = await NV.entrar($('#lgEmail').value.trim(), $('#lgSenha').value);
+    const s = await NV.entrar(email, $('#lgSenha').value);
+    try { if (lembrar) localStorage.setItem(KEY_EMAIL, email); else localStorage.removeItem(KEY_EMAIL); } catch (x) {}
     $('#lgSenha').value = '';
     await abrirSessao(s);
   } catch (err) { $('#lgErro').textContent = err.message; }
@@ -6151,6 +6180,7 @@ $('#codigoForm').addEventListener('submit', async e => {
   e.preventDefault();
   const b = $('#cdBtn'); b.disabled = true; $('#cdErro').textContent = '';
   try {
+    Nuvem.lembrarDeMim(localStorage, true);   // o terceirizado continua conectado no celular dele
     const s = await NV.entrarComCodigo($('#cdCodigo').value);
     $('#cdCodigo').value = '';
     await abrirSessao(s);
