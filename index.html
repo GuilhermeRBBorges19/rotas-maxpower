@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: o navegador só aceita o que a página precisa. connect-src aceita https: porque o servidor
      de rotas próprio (OSRM) é configurável na aba Lojas. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-uWHc7Pge3jiKWU177kWNP24vJiJt9KNf27vVj+SbiBE=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-0VFzv5WPJnLkPSil0YdyOd8GwZRcNQU/1+OxOI1wKBQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-sXiPoPdKGQ99u9w/txP8KzVRFqazI6MtL3Rnzi6cjvM=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-AQZGGx2ZFgmgHOq7bI4hcjTU/PVtjvH05KGlgQ3MoJM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -927,6 +927,21 @@ label.switch .dica-btn,label.radio .dica-btn{margin-left:4px;vertical-align:-3px
 .dica-balao p{margin:0}.dica-balao p+p{margin-top:6px}
 .dica-balao b{font-weight:600}
 .dica-nome{display:inline-flex;align-items:center;gap:2px}
+
+/* ===== Entregadores terceirizados (aba Lojas) e entrada por código ===== */
+.lg-troca{margin-top:6px;justify-self:center}
+.terc-lista{display:grid;gap:10px}
+.terc{border:1px solid var(--line);border-left:5px solid var(--sign);border-radius:10px;padding:10px 12px;display:grid;gap:6px;background:var(--surface)}
+.terc.off{border-left-color:var(--line);opacity:.8}
+.terc header{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.terc-acoes{display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+.terc-acoes label{display:grid;gap:2px;font-size:13px;color:var(--muted)}
+.terc-novo summary{cursor:pointer;font-weight:600;color:var(--orange);padding:6px 0}
+.terc-novo form{display:grid;gap:10px;margin-top:8px}
+.terc-codigo{border:2px solid var(--orange);border-radius:12px;padding:12px 14px;background:var(--surface2);display:grid;gap:6px}
+.terc-codigo p{margin:0}
+.terc-num{font:700 30px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.06em;color:var(--ink);user-select:all}
+#cdCodigo{font:600 22px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-align:center}
 </style>
 </head>
 <body>
@@ -943,6 +958,15 @@ label.switch .dica-btn,label.radio .dica-btn{margin-left:4px;vertical-align:-3px
     <label>Senha<input id="lgSenha" type="password" autocomplete="current-password" required></label>
     <p id="lgErro" class="err" role="alert"></p>
     <button type="submit" class="primary" id="lgBtn">Entrar</button>
+    <button type="button" class="link lg-troca" id="lgCodigo">Sou entregador terceirizado: entrar com código</button>
+  </form>
+  <form id="codigoForm" class="acesso-box" hidden>
+    <h2>Entregador terceirizado</h2>
+    <p class="hint" id="cdTxt">Digite o código de 12 números que a logística enviou para você.</p>
+    <label>Código de acesso<input id="cdCodigo" inputmode="numeric" autocomplete="one-time-code" maxlength="14" placeholder="0000 0000 0000" required></label>
+    <p id="cdErro" class="err" role="alert"></p>
+    <button type="submit" class="primary" id="cdBtn">Entrar</button>
+    <button type="button" class="link lg-troca" id="cdVoltar">Entrar com e-mail e senha</button>
   </form>
   <div id="acessoMsg" class="acesso-box" hidden>
     <h2 id="amTit">Carregando…</h2>
@@ -1036,6 +1060,24 @@ label.switch .dica-btn,label.radio .dica-btn{margin-left:4px;vertical-align:-3px
 
     <div id="tab-lojas" role="tabpanel" class="panel" style="padding:0" hidden>
       <div id="storesView" style="display:grid;gap:14px"></div>
+      <section class="card" id="tercCard" hidden>
+        <h2>Entregadores terceirizados</h2>
+        <p class="hint dica">Para uma empresa de fora fazer uma viagem. O entregador entra no sistema com um código de 12 números, sem e-mail, e vê só as viagens liberadas para ele. O código aparece uma única vez: copie ou envie pelo WhatsApp. Se ele perder, gere um novo: o anterior para de funcionar na hora e o celular que estava conectado sai. O veículo dele fica cadastrado, mas não entra no cálculo automático das rotas da loja.</p>
+        <div id="tercCodigo" class="terc-codigo" hidden aria-live="polite"></div>
+        <div id="tercLista" class="terc-lista"></div>
+        <details id="tercNovo" class="terc-novo">
+          <summary>+ Cadastrar entregador terceirizado</summary>
+          <form id="tercForm">
+            <div class="grid2"><label>Nome do entregador<input id="tfNome" maxlength="80" required autocomplete="off"></label><label>Empresa (transportadora)<input id="tfEmp" maxlength="80" autocomplete="off"></label></div>
+            <div class="grid2"><label>Telefone (WhatsApp)<input id="tfTel" type="tel" inputmode="tel" maxlength="30" autocomplete="off"></label><label>Loja<select id="tfLoja" required></select></label></div>
+            <label>Acesso vale até<input id="tfAte" type="date" required></label>
+            <div class="grid2"><label>Veículo<input id="tfVei" maxlength="60" required placeholder="Ex.: Fiorino branca" autocomplete="off"></label><label>Placa<input id="tfPlaca" maxlength="8" placeholder="ABC1D23" autocomplete="off"></label></div>
+            <div class="grid2"><label>Capacidade (motos)<input id="tfCap" type="number" min="1" max="60" value="2" inputmode="numeric"></label><label>Consumo (km/l)<input id="tfKml" type="number" min="1" max="40" step="0.5" value="10" inputmode="decimal"></label></div>
+            <p id="tfErro" class="err" role="alert"></p>
+            <button type="submit" class="primary" id="tfBtn">Cadastrar e gerar código</button>
+          </form>
+        </details>
+      </section>
       <section class="card">
         <h2>Prioridade</h2>
         <label class="radio"><input type="radio" name="obj" value="total"><span>Menor tempo total<small class="dica">Cada entrega sai da loja de onde se chega mais rápido. Economiza combustível e horas de motorista.</small></span></label>
@@ -1355,7 +1397,8 @@ function paraEstado(db) {
       id: String(l.id), name: l.nome, lat: +l.lat, lon: +l.lon, addr: l.endereco, active: !!l.ativa,
       start: hhmm(l.abertura), shift: n(l.jornada_h), service: n(l.servico_min), load: n(l.carga_min), night: !!l.pernoite,
       fuels: Object.fromEntries(Object.entries(c.precos_combustivel || {}).map(([k, v]) => [k, n(v)])), hosp: n(c.hospedagem), cafe: n(c.cafe), almoco: n(c.almoco), jantar: n(c.jantar), agua: n(c.agua),
-      vehicles: db.veiculos.filter(v => String(v.loja_id) === String(l.id) && v.ativo !== false).sort((a, b) => a.id - b.id)
+      vehicles: db.veiculos.filter(v => String(v.loja_id) === String(l.id) && v.ativo !== false && !v.terceirizado)   // veículo de terceirizado fica fora do cálculo da loja
+        .sort((a, b) => a.id - b.id)
         .map(v => ({ id: String(v.id), name: v.nome, cap: n(v.capacidade), kml: n(v.km_por_litro), fuel: v.combustivel || 'diesel_s10', price: v.preco_combustivel == null ? null : n(v.preco_combustivel), driver: v.motorista_padrao || '' }))
     };
   });
@@ -1432,13 +1475,14 @@ function paraEstado(db) {
     if (r.status === 'concluida') r.plan = planoOk(pl.plan);
     return [r];
   } catch (e) { return []; } });   // viagem com plano estragado fica de fora; o resto abre normal
-  const sellers = (db.membros || []).filter(m => m.ativo !== false).map(m => ({ id: String(m.id), nome: m.nome, papel: m.papel }));
+  const sellers = (db.membros || []).filter(m => m.ativo !== false).map(m => ({ id: String(m.id), nome: m.nome, papel: m.papel, ...(m.terceirizado ? { terceirizado: true, empresa: m.empresa_terceira || '', ate: m.acesso_ate || '' } : {}) }));
   return { v: 1, sample: false, stores, settings, deliveries, history, tripAdj, tripReg, sellers };
 }
 
 // ---------------------------------------------------------------- erros
 class ErroDefinitivo extends Error { constructor(msg, codigo) { super(msg); this.codigo = codigo; } }
 // Erro do banco (permissão, regra) não adianta repetir; erro de rede, sim.
+function hojeBahia() { return new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); }   // Bahia: UTC-3, sem horário de verão
 function classificar(error, contexto) {
   if (!error) return null;
   const cod = error.code || '';
@@ -1489,6 +1533,60 @@ function criarNuvem(opts) {
     }
     return data.session;
   }
+  // Entregador terceirizado: sessão anônima (sozinha não enxerga nada) + código que a liga ao cadastro.
+  // Se a sessão anônima já existe (tentativa anterior), reaproveita, para não criar outra.
+  async function entrarComCodigo(codigo) {
+    const dig = String(codigo || '').replace(/\D/g, '');
+    if (dig.length !== 12) throw new Error('O código tem 12 números.');
+    let s = await sessao();
+    if (s && !(s.user && s.user.is_anonymous)) { try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} s = null; }
+    if (!s) {
+      const { data, error } = await sb.auth.signInAnonymously();
+      if (error) throw new Error(/fetch|network/i.test(error.message) ? 'Sem conexão. Verifique a internet e tente de novo.'
+        : /anonymous.*disabled|not enabled/i.test(error.message) ? 'A entrada por código ainda não foi ligada no servidor. Avise a logística.'
+        : /rate|too many/i.test(error.message) ? 'Muitas tentativas. Espere alguns minutos e tente de novo.'
+        : 'Não foi possível entrar: ' + error.message);
+      s = data.session;
+    }
+    const { data, error } = await sb.rpc('terceiro_entrar', { p_codigo: dig });
+    if (error) throw classificar(error, 'entrar com código');
+    const r = data || {};
+    if (!r.ok) throw new Error(r.erro === 'bloqueado' ? 'Muitas tentativas erradas. Espere 10 minutos e tente de novo.'
+      : r.erro === 'vencido' ? 'O prazo deste código acabou. Peça à logística para estender.'
+      : r.erro === 'inativo' ? 'Este acesso foi desativado. Fale com a logística.'
+      : r.erro === 'tente_de_novo' ? 'Não foi possível conferir agora. Tente de novo.'
+      : 'Código incorreto. Confira os 12 números.');
+    return s;
+  }
+  // Operação: entregadores terceirizados (admin, gestão e logística; o banco confere a loja)
+  const erroTerc = (error, ctx) => (error && ['22023', '42501'].includes(error.code) && error.message) ? new ErroDefinitivo(error.message + '.', error.code) : classificar(error, ctx);
+  async function terceiros() {
+    const q = async (p, ctx) => { const { data, error } = await p; if (error) throw classificar(error, ctx); return data || []; };
+    const [mem, vei] = await Promise.all([
+      q(sb.from('membros').select('id,nome,loja_id,ativo,empresa_terceira,telefone,acesso_ate,user_id,criado_em').eq('terceirizado', true).order('id', { ascending: false }), 'entregadores terceirizados'),
+      q(sb.from('veiculos').select('id,membro_id,nome,placa,capacidade,km_por_litro').eq('terceirizado', true), 'veículos dos terceirizados')
+    ]);
+    const vs = new Map(vei.map(v => [String(v.membro_id), v]));
+    return mem.map(m => ({ id: String(m.id), nome: m.nome, loja: String(m.loja_id), ativo: m.ativo !== false, empresa: m.empresa_terceira || '', telefone: m.telefone || '',
+      ate: m.acesso_ate || '', conectado: !!m.user_id, vencido: !!(m.acesso_ate && m.acesso_ate < hojeBahia()), veiculo: vs.get(String(m.id)) || null }));
+  }
+  async function terceiroCriar(d) {
+    const { data, error } = await sb.rpc('terceiro_criar', { p_nome: d.nome, p_empresa: d.empresa || null, p_telefone: d.telefone || null, p_loja: +d.loja, p_ate: d.ate || null,
+      p_veiculo: d.veiculo, p_placa: d.placa || null, p_capacidade: Math.max(1, Math.round(+d.cap || 1)), p_km_l: +d.kml || 9 });
+    if (error) throw erroTerc(error, 'cadastro do entregador');
+    return data;
+  }
+  async function terceiroNovoCodigo(id) {
+    const { data, error } = await sb.rpc('terceiro_novo_codigo', { p_membro: +id });
+    if (error) throw erroTerc(error, 'novo código');
+    return data;
+  }
+  async function terceiroAlterar(id, ativo, ate) {
+    const { data, error } = await sb.rpc('terceiro_alterar', { p_membro: +id, p_ativo: ativo, p_ate: ate || null });
+    if (error) throw erroTerc(error, 'acesso do entregador');
+    return data;
+  }
+
   // Sair apaga a cópia local (aparelho compartilhado não guarda dados de clientes - LGPD).
   // Com alterações ainda não enviadas, só sai se `descartar` for verdadeiro.
   async function sair(descartar) {
@@ -1503,7 +1601,7 @@ function criarNuvem(opts) {
 
   // Quem sou eu no sistema (empresa, perfil, nível de acesso)
   async function identificar(userId) {
-    const { data, error } = await sb.from('membros').select('id,empresa_id,nome,papel,escopo,ativo').eq('user_id', userId).maybeSingle();
+    const { data, error } = await sb.from('membros').select('id,empresa_id,nome,papel,escopo,ativo,terceirizado,acesso_ate').eq('user_id', userId).maybeSingle();
     if (error) {
       const e = classificar(error, 'identificar usuário');
       if (e.rede && armazenamento) {           // sem internet: usa o perfil guardado da última vez (até 3 dias)
@@ -1511,7 +1609,7 @@ function criarNuvem(opts) {
       }
       throw e;
     }
-    if (!data || !data.ativo) {
+    if (!data || !data.ativo || (data.acesso_ate && data.acesso_ate < hojeBahia())) {
       // acesso retirado: a cópia dos dados da empresa sai deste aparelho (LGPD)
       if (armazenamento) try { armazenamento.removeItem(`rotas-maxpower-nuvem:${userId}`); } catch (x) {}
       return null;
@@ -1548,7 +1646,7 @@ function criarNuvem(opts) {
       todas(() => sb.from('viagens').select('*').gte('data', desde.toISOString().slice(0, 10)), 'planejamento das viagens'),
       todas(() => sb.from('viagem_ajustes').select('*'), 'ajustes das viagens'),
       // nomes da equipe, para saber quem vendeu (a regra do banco limita: o comercial vê só o próprio time)
-      q(sb.from('membros').select('id,nome,papel,ativo'), 'equipe')
+      q(sb.from('membros').select('id,nome,papel,ativo,terceirizado,empresa_terceira,acesso_ate'), 'equipe')
     ]);
     const pedidos = new Map([...abertos, ...concluidosHoje].map(p => [String(p.id), p]));
     const faltam = resultados.map(r => String(r.pedido_id)).filter(id => !pedidos.has(id));
@@ -2037,7 +2135,7 @@ function criarNuvem(opts) {
     return k;
   }
 
-  return { aoVivo, pararAoVivo, sessao, entrar, sair, identificar, conferirConexao, carregar, minhasVendas, minhasRotas, rastrear, enviarFoto, concluirEntrega, linksFotos, comprovacoes, conferir, limparFotosVencidas, doCache, ligar, agendar, sincronizar, pendentes, importarHistorico, get eu() { return eu; }, get base() { return base; }, set base(b) { base = b; } };
+  return { aoVivo, pararAoVivo, sessao, entrar, entrarComCodigo, terceiros, terceiroCriar, terceiroNovoCodigo, terceiroAlterar, sair, identificar, conferirConexao, carregar, minhasVendas, minhasRotas, rastrear, enviarFoto, concluirEntrega, linksFotos, comprovacoes, conferir, limparFotosVencidas, doCache, ligar, agendar, sincronizar, pendentes, importarHistorico, get eu() { return eu; }, get base() { return base; }, set base(b) { base = b; } };
 }
 
 const api = { CONFIG, criarNuvem, linhas, soBanco, diferencas, pendencias, paraEstado, classificar, ehDb };
@@ -3110,7 +3208,7 @@ function fix(s) {
   })).filter(d => isFinite(d.lat) && isFinite(d.lon) && inBR(d.lat, d.lon));
   for (const d of o.deliveries) { if (d.valor == null) d.entrada = null; else if (d.entrada != null && d.entrada > d.valor) d.entrada = d.valor; }
   o.settings.motRestante = !!o.settings.motRestante;
-  o.sellers = Array.isArray(s.sellers) ? s.sellers.filter(m => m && m.nome).map(m => ({ id: String(m.id), nome: String(m.nome), papel: String(m.papel || '') })) : [];
+  o.sellers = Array.isArray(s.sellers) ? s.sellers.filter(m => m && m.nome).map(m => ({ id: String(m.id), nome: String(m.nome), papel: String(m.papel || ''), ...(m.terceirizado ? { terceirizado: true, empresa: String(m.empresa || ''), ate: String(m.ate || '').slice(0, 10) } : {}) })) : [];
   return o;
 }
 function loadState() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.v === 1 && Array.isArray(s.deliveries)) return fix(s); } catch (e) {} return null; }
@@ -3429,10 +3527,10 @@ function desliberar(id) {
 }
 function liberarHTML(t, idx) {
   if (MODO !== 'nuvem' || !NV || !NV.eu || !NV.eu.operacao) return '';
-  const r = regLib(t), mot = S.sellers.filter(m => m.papel === 'motorista').sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const r = regLib(t), mot = S.sellers.filter(m => m.papel === 'motorista' && !(m.terceirizado && m.ate && m.ate < todayISO())).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   if (r) return `<div class="liberar ok"><p>Liberada para <b>${esc(r.motoristaNome || 'o motorista')}</b>, que vê esta rota no celular, com Google Maps e Waze.</p><button type="button" data-deslib="${esc(r.id)}">Cancelar liberação</button></div>`;
   if (!mot.length) return `<div class="liberar"><p>Para o motorista ver a rota no celular, a gestão cadastra o login dele com o perfil Motorista.</p></div>`;
-  return `<div class="liberar"><label>Motorista<select data-libsel="${idx}"><option value="">Escolha</option>${mot.map(m => `<option value="${esc(m.id)}">${esc(m.nome)}</option>`).join('')}</select></label><button type="button" class="primary" data-lib="${idx}">Liberar para o motorista</button></div>`;
+  return `<div class="liberar"><label>Motorista<select data-libsel="${idx}"><option value="">Escolha</option>${mot.map(m => `<option value="${esc(m.id)}">${esc(m.nome)}${m.terceirizado ? ` (terceirizado${m.empresa ? ' · ' + esc(m.empresa) : ''})` : ''}</option>`).join('')}</select></label><button type="button" class="primary" data-lib="${idx}">Liberar para o motorista</button></div>`;
 }
 function fecharRegistro(r) { r.status = 'concluida'; r.date = todayISO(); r.plan = Despesa.calcular(r.base, r.dados); }
 function desfazerParada(d) {
@@ -3752,6 +3850,7 @@ function showTab(name) {
   if (mudou) renderMap();
   if (name === 'relatorios') { renderReports(); renderComprovacoes(true); }
   if (name === 'agenda') renderAgenda();
+  if (name === 'lojas') renderTerceiros(true);
   try { if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name); } catch (e) {}
 }
 function renderDrivers() {
@@ -4370,6 +4469,94 @@ async function mostrarFotos(botao, fotos) {
 }
 
 // conferência (operação): aba Relatórios
+// ================= entregadores terceirizados (aba Lojas; admin, gestão e logística)
+// O código de 12 números aparece só aqui, uma vez, logo depois de gerado; o banco guarda só a impressão dele.
+let tercDados = null;
+const dataCurta = iso => iso ? String(iso).slice(0, 10).split('-').reverse().join('/') : '';
+const somaDias = n => { const d = new Date(); d.setDate(d.getDate() + n); return isoDia(d); };
+const codigoBonito = c => String(c).replace(/(\d{4})(?=\d)/g, '$1 ');
+async function renderTerceiros(recarregar) {
+  const card = $('#tercCard');
+  const pode = MODO === 'nuvem' && NV && NV.eu && NV.eu.operacao;
+  card.hidden = !pode;
+  if (!pode) return;
+  const lojas = S.stores.filter(s => s.active !== false), sel = $('#tfLoja');
+  if (sel.options.length !== lojas.length) sel.innerHTML = lojas.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+  const ate = $('#tfAte'); ate.min = todayISO(); ate.max = somaDias(90); if (!ate.value) ate.value = somaDias(7);
+  const box = $('#tercLista');
+  if (recarregar || !tercDados) {
+    if (!tercDados) box.innerHTML = '<p class="hint">Buscando os entregadores terceirizados…</p>';
+    try { tercDados = await NV.terceiros(); } catch (e) { box.innerHTML = `<p class="flag">${esc(e.message || 'Sem conexão com o sistema.')}</p>`; return; }
+  }
+  const nomeLoja = id => (S.stores.find(s => s.id === id) || {}).name || '';
+  box.innerHTML = tercDados.length ? tercDados.map(t => {
+    const sit = !t.ativo ? ['pill-conf', 'Desativado'] : t.vencido ? ['pill-conf', `Venceu em ${dataCurta(t.ate)}`] : [t.conectado ? 'pill-ok' : '', t.conectado ? 'Conectado' : 'Ainda não entrou'];
+    const v = t.veiculo;
+    return `<article class="terc${t.ativo && !t.vencido ? '' : ' off'}" data-terc="${esc(t.id)}">
+<header><b>${esc(t.nome)}</b><span class="pill ${sit[0]}">${esc(sit[1])}</span></header>
+<p class="comp-info">${esc([t.empresa, nomeLoja(t.loja), t.telefone].filter(Boolean).join(' · '))}</p>
+<p class="comp-info">${v ? `Veículo: ${esc(v.nome)}${v.placa ? ' · placa ' + esc(v.placa) : ''} · ${plural(+v.capacidade || 1, 'moto', 'motos')}` : 'Sem veículo'}${t.ativo && !t.vencido && t.ate ? ` · acesso até ${dataCurta(t.ate)}` : ''}</p>
+<div class="terc-acoes">
+  <button type="button" data-tcod="${esc(t.id)}"${t.ativo ? '' : ' disabled'}>Gerar novo código</button>
+  <label>Acesso até<input type="date" data-tate="${esc(t.id)}" min="${todayISO()}" max="${somaDias(90)}" value="${esc(t.ate && t.ate >= todayISO() ? t.ate : somaDias(7))}"></label>
+  <button type="button" data-tprazo="${esc(t.id)}">${t.ativo ? 'Salvar prazo' : 'Reativar'}</button>
+  ${t.ativo ? `<button type="button" class="danger" data-tdesat="${esc(t.id)}">Desativar</button>` : ''}
+</div></article>`;
+  }).join('') : '<p class="hint">Nenhum entregador terceirizado cadastrado.</p>';
+}
+function mostrarCodigo(nome, tel, codigo, ate) {
+  const url = location.origin + location.pathname;
+  const msg = `Olá, ${nome}! Seu acesso às entregas${NV.eu.empresa ? ' da ' + NV.eu.empresa : ''}:\n1) Abra ${url}\n2) Toque em "Sou entregador terceirizado: entrar com código"\n3) Digite o código ${codigoBonito(codigo)}\n\nVale até ${dataCurta(ate)}. Não passe este código para ninguém.`;
+  const fone = phoneDigits(tel || '');
+  const box = $('#tercCodigo');
+  box.innerHTML = `<p>Código de acesso de <b>${esc(nome)}</b></p>
+<p class="terc-num" aria-label="Código ${esc(codigo.split('').join(' '))}">${esc(codigoBonito(codigo))}</p>
+<p class="hint">Anote ou envie agora: este código não aparece de novo. Se ele se perder, gere um novo.</p>
+<div class="btnrow"><button type="button" data-tcopiar="${esc(codigo)}">Copiar código</button><a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/${fone.length >= 10 ? fone : ''}?text=${encodeURIComponent(msg)}">Enviar pelo WhatsApp</a><button type="button" data-tfechar>Já enviei</button></div>`;
+  box.hidden = false;
+  box.scrollIntoView({ behavior: semMovimento() ? 'auto' : 'smooth', block: 'center' });
+}
+$('#tercForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = $('#tfBtn'); b.disabled = true; $('#tfErro').textContent = '';
+  const d = { nome: $('#tfNome').value.trim(), empresa: $('#tfEmp').value.trim(), telefone: $('#tfTel').value.trim(), loja: $('#tfLoja').value, ate: $('#tfAte').value,
+    veiculo: $('#tfVei').value.trim(), placa: $('#tfPlaca').value.trim(), cap: $('#tfCap').value, kml: $('#tfKml').value };
+  try {
+    const r = await NV.terceiroCriar(d);
+    e.target.reset(); $('#tfAte').value = ''; $('#tercNovo').open = false;
+    mostrarCodigo(d.nome, d.telefone, r.codigo, r.acesso_ate);
+    await renderTerceiros(true); await recarregarEquipe();
+  } catch (err) { $('#tfErro').textContent = err.message || 'Não foi possível cadastrar.'; }
+  finally { b.disabled = false; }
+});
+$('#tercCard').addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.tcopiar) { copy(codigoBonito(t.dataset.tcopiar), 'Código copiado'); return; }
+  if ('tfechar' in t.dataset) { $('#tercCodigo').hidden = true; $('#tercCodigo').innerHTML = ''; return; }
+  const item = id => (tercDados || []).find(x => x.id === id) || {};
+  const agir = async (fn, ok) => { t.disabled = true; try { const r = await fn(); if (ok) toast(ok); await renderTerceiros(true); await recarregarEquipe(); return r; } catch (err) { toast(err.message || 'Não foi possível salvar'); } finally { t.disabled = false; } };
+  if (t.dataset.tcod) {
+    const x = item(t.dataset.tcod);
+    twoStep(t, x.conectado ? 'Toque de novo: o celular dele sai na hora' : 'Toque de novo para gerar', async () => {
+      const r = await agir(() => NV.terceiroNovoCodigo(x.id), 'Código novo gerado: o anterior não vale mais');
+      if (r && r.codigo) mostrarCodigo(x.nome, x.telefone, r.codigo, x.ate && x.ate >= todayISO() ? x.ate : '');
+    });
+    return;
+  }
+  if (t.dataset.tprazo) {
+    const x = item(t.dataset.tprazo), ate = ($(`[data-tate="${CSS.escape(x.id)}"]`) || {}).value;
+    if (!ate) { toast('Escolha a data'); return; }
+    await agir(() => NV.terceiroAlterar(x.id, true, ate), x.ativo ? `Acesso de ${x.nome} até ${dataCurta(ate)}` : `${x.nome} reativado até ${dataCurta(ate)}`);
+    return;
+  }
+  if (t.dataset.tdesat) {
+    const x = item(t.dataset.tdesat);
+    twoStep(t, 'Toque de novo para desativar', () => agir(() => NV.terceiroAlterar(x.id, false, null), `${x.nome} desativado`));
+  }
+});
+// a lista de motoristas de "Liberar para o motorista" vem da equipe: relê depois de mexer num terceirizado
+async function recarregarEquipe() { try { if (!NV.pendentes()) { S = await NV.carregar(fixN); renderAll(); } } catch (e) {} }
+
 let compFiltro = 'conferir', compDados = null;
 async function renderComprovacoes(recarregar) {
   const card = $('#compCard');
@@ -5238,7 +5425,9 @@ function chip() {
 function telaAcesso(qual, tit, txt, opc = {}) {
   $('#acesso').hidden = !qual;
   $('#loginForm').hidden = qual !== 'login';
+  $('#codigoForm').hidden = qual !== 'codigo';
   $('#acessoMsg').hidden = qual !== 'msg';
+  if (qual === 'codigo') { $('#cdTxt').textContent = txt || 'Digite o código de 12 números que a logística enviou para você.'; setTimeout(() => $('#cdCodigo').focus(), 50); }
   if (qual === 'msg') { $('#amTit').textContent = tit; $('#amTxt').textContent = txt || ''; $('#amTentar').hidden = !opc.tentar; $('#amSair').hidden = !opc.sair; }
   if (qual === 'login') setTimeout(() => $('#lgEmail').focus(), 50);
 }
@@ -5284,6 +5473,8 @@ async function abrirSessao(sessao) {
   try { eu = await NV.identificar(sessao.user.id); }
   catch (e) { telaAcesso('msg', 'Sem conexão com o sistema', 'Verifique a internet e tente de novo.', { tentar: true, sair: true }); return; }
   uidSessao = sessao.user.id;
+  // entregador terceirizado cujo código foi trocado, venceu ou foi desativado: volta para a tela do código
+  if (!eu && sessao.user.is_anonymous) { limparAparelho(sessao.user.id); telaAcesso('codigo', '', 'O acesso deste aparelho terminou (código trocado, prazo vencido ou acesso desativado). Digite o código atual.'); return; }
   if (!eu) { limparAparelho(sessao.user.id); telaAcesso('msg', 'Acesso não liberado', 'Seu login existe, mas não está ativo no cadastro da empresa. Fale com a gestão.', { sair: true }); return; }
   if (['vendedor', 'gestor_comercial'].includes(eu.papel)) { telaVendas(); NV.aoVivo(['pedidos', 'entrega_conclusao'], novidadesDoPainel); return; }
   if (eu.papel === 'motorista') { telaMotorista(); enviarFila(); NV.aoVivo(['viagens', 'viagem_paradas', 'pedidos'], novidadesDoPainel); return; }
@@ -5436,7 +5627,7 @@ ${fe.length ? `<section class="pn-sec"><h2>Concluídas nos últimos 60 dias</h2>
 // ---- motorista: rotas liberadas pela logística, com Google Maps e Waze em cada parada
 async function telaMotorista() {
   telaAtual = telaMotorista;
-  const eu = NV.eu, topo = topoPainel('Minhas rotas', `${eu.nome}, Motorista`, true);
+  const eu = NV.eu, topo = topoPainel('Minhas rotas', eu.terceirizado ? `${eu.nome}, entregador terceirizado${eu.acesso_ate ? ` · acesso até ${dataCurta(eu.acesso_ate)}` : ''}` : `${eu.nome}, Motorista`, true);
   abrirPainel(topo + '<div class="pn-body"><p class="pn-carregando">Buscando suas rotas…</p></div>');
   let V;
   try { V = await NV.minhasRotas(); } catch (e) { abrirPainel(topo + `<div class="pn-body">${erroPainel(e.message || 'Sem conexão com o sistema.')}</div>`); return; }
@@ -5535,6 +5726,20 @@ $('#loginForm').addEventListener('submit', async e => {
     $('#lgSenha').value = '';
     await abrirSessao(s);
   } catch (err) { $('#lgErro').textContent = err.message; }
+  finally { b.disabled = false; }
+});
+// entregador terceirizado: entra com o código de 12 números (agrupado de 4 em 4 enquanto digita)
+$('#lgCodigo').addEventListener('click', () => telaAcesso('codigo'));
+$('#cdVoltar').addEventListener('click', () => telaAcesso('login'));
+$('#cdCodigo').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 12); e.target.value = d.replace(/(\d{4})(?=\d)/g, '$1 '); });
+$('#codigoForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = $('#cdBtn'); b.disabled = true; $('#cdErro').textContent = '';
+  try {
+    const s = await NV.entrarComCodigo($('#cdCodigo').value);
+    $('#cdCodigo').value = '';
+    await abrirSessao(s);
+  } catch (err) { $('#cdErro').textContent = err.message; treme($('#cdCodigo')); }
   finally { b.disabled = false; }
 });
 $('#amTentar').addEventListener('click', () => iniciarAcesso());
