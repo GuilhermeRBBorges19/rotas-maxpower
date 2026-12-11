@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: o navegador só aceita o que a página precisa. connect-src aceita https: porque o servidor
      de rotas próprio (OSRM) é configurável na aba Lojas. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-sXiPoPdKGQ99u9w/txP8KzVRFqazI6MtL3Rnzi6cjvM=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-AQZGGx2ZFgmgHOq7bI4hcjTU/PVtjvH05KGlgQ3MoJM='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-1/K+Tyb7xbWwOd0A8WJB4GeH8npVa4KMXF/XypkFXdQ=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-0OSDzeDFaxSqQ3BG5dwwmXIGUzCVJFvvOELBylJfY4E='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -942,6 +942,11 @@ label.switch .dica-btn,label.radio .dica-btn{margin-left:4px;vertical-align:-3px
 .terc-codigo p{margin:0}
 .terc-num{font:700 30px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.06em;color:var(--ink);user-select:all}
 #cdCodigo{font:600 22px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-align:center}
+.terc-veis{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.terc-veis>li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);font-size:14px}
+.terc-vbtn{display:flex;gap:6px}.terc-vbtn button{min-height:38px;padding:6px 12px;font-size:14px}
+.terc-vform{display:grid;gap:8px;width:100%}
+.terc-vadd{justify-self:start}
 </style>
 </head>
 <body>
@@ -1179,6 +1184,7 @@ label.switch .dica-btn,label.radio .dica-btn{margin-left:4px;vertical-align:-3px
       <form id="addForm" class="form-passos" autocomplete="off">
         <h3 class="passo-tit"><span>1</span>Cliente e local</h3>
         <label>Cliente<input id="fName" placeholder="Nome do cliente"></label>
+        <div class="grid2"><label>WhatsApp do cliente<input id="fPhone" type="tel" inputmode="tel" maxlength="30" placeholder="(73) 99999-9999" required aria-required="true"></label><label>Telefone reserva <small>opcional</small><input id="fPhone2" type="tel" inputmode="tel" maxlength="30" placeholder="Outro número para contato"></label></div>
         <label>Endereço, cidade ou link de localização
           <span class="row"><input id="fAddr" placeholder="Rua, nº, bairro, cidade — ou cole o link do WhatsApp"><button type="button" id="btnFind">Buscar</button></span>
         </label>
@@ -1205,11 +1211,10 @@ label.switch .dica-btn,label.radio .dica-btn{margin-left:4px;vertical-align:-3px
             <p class="hint dica">O restante é calculado sozinho. O cliente não vê nada disso no rastreio. O motorista vê o modelo e a cor; o restante a receber, só se a logística liberar (aba Lojas).</p>
           </div>
         </details>
-        <details><summary class="small" style="cursor:pointer;min-height:32px;display:flex;align-items:center">Mais opções: data, horário do cliente, urgência, telefone</summary>
+        <details><summary class="small" style="cursor:pointer;min-height:32px;display:flex;align-items:center">Mais opções: data, horário do cliente, urgência</summary>
           <div style="display:grid;gap:10px;margin-top:8px">
             <div class="grid2"><label>Data marcada<input id="fWhen" type="date"></label><label class="chk2"><input id="fUrgent" type="checkbox">Urgente (sai no 1º dia, 1ª viagem)</label></div>
             <div class="grid2"><label>Cliente a partir de<input id="fFrom" type="time"></label><label>Cliente até<input id="fTo" type="time"></label></div>
-            <label>WhatsApp do cliente<input id="fPhone" inputmode="tel" placeholder="(73) 99999-9999"></label>
             <label>Observação<textarea id="fNote" rows="3" maxlength="2000" placeholder="Ex.: só tem em estoque em Feira&#10;receber após 14h"></textarea></label>
           </div>
         </details>
@@ -1310,7 +1315,7 @@ function linhas(S, cidadeDe) {
     if (d.sample) continue;                    // exemplo nunca vai para o banco
     const h = hist.get(String(d.id));
     L.pedidos[d.id] = {
-      cliente: d.cid ? String(d.cid) : null, nome: d.name, telefone: d.phone || null,
+      cliente: d.cid ? String(d.cid) : null, nome: d.name, telefone: d.phone || null, telefone_reserva: d.phone2 || null,
       loja: d.store && d.store !== 'auto' ? String(d.store) : null,
       tipo: d.kind === 'coleta' ? 'coleta' : 'entrega',
       endereco: d.label || d.addr || '', cidade: (cidadeDe && cidadeDe(d)) || '',
@@ -1423,7 +1428,7 @@ function paraEstado(db) {
       const c = cli.get(String(p.cliente_id)) || {};
       return {
         id: String(p.id), cid: p.cliente_id != null ? String(p.cliente_id) : '', codigo: p.codigo_rastreio || '', st: p.status,
-        name: c.nome || 'Entrega', phone: c.telefone || '', addr: p.endereco || '', label: p.endereco || p.cidade || '',
+        name: c.nome || 'Entrega', phone: c.telefone || '', phone2: c.telefone_reserva || '', addr: p.endereco || '', label: p.endereco || p.cidade || '',
         lat: +p.lat, lon: +p.lon, qty: n(p.quantidade) || 1, store: p.loja_id != null ? String(p.loja_id) : 'auto',
         kind: p.tipo === 'coleta' ? 'coleta' : 'entrega', note: p.observacao || '',
         from: hhmm(p.janela_de), to: hhmm(p.janela_ate), date: p.data_marcada || '', urgent: !!p.urgente,
@@ -1564,11 +1569,12 @@ function criarNuvem(opts) {
     const q = async (p, ctx) => { const { data, error } = await p; if (error) throw classificar(error, ctx); return data || []; };
     const [mem, vei] = await Promise.all([
       q(sb.from('membros').select('id,nome,loja_id,ativo,empresa_terceira,telefone,acesso_ate,user_id,criado_em').eq('terceirizado', true).order('id', { ascending: false }), 'entregadores terceirizados'),
-      q(sb.from('veiculos').select('id,membro_id,nome,placa,capacidade,km_por_litro').eq('terceirizado', true), 'veículos dos terceirizados')
+      q(sb.from('veiculos').select('id,membro_id,nome,placa,capacidade,km_por_litro').eq('terceirizado', true).order('id'), 'veículos dos terceirizados')
     ]);
-    const vs = new Map(vei.map(v => [String(v.membro_id), v]));
+    const vs = new Map();
+    for (const v of vei) { const k = String(v.membro_id); if (!vs.has(k)) vs.set(k, []); vs.get(k).push({ id: String(v.id), nome: v.nome, placa: v.placa || '', cap: +v.capacidade || 1, kml: +v.km_por_litro || 9 }); }
     return mem.map(m => ({ id: String(m.id), nome: m.nome, loja: String(m.loja_id), ativo: m.ativo !== false, empresa: m.empresa_terceira || '', telefone: m.telefone || '',
-      ate: m.acesso_ate || '', conectado: !!m.user_id, vencido: !!(m.acesso_ate && m.acesso_ate < hojeBahia()), veiculo: vs.get(String(m.id)) || null }));
+      ate: m.acesso_ate || '', conectado: !!m.user_id, vencido: !!(m.acesso_ate && m.acesso_ate < hojeBahia()), veiculos: vs.get(String(m.id)) || [] }));
   }
   async function terceiroCriar(d) {
     const { data, error } = await sb.rpc('terceiro_criar', { p_nome: d.nome, p_empresa: d.empresa || null, p_telefone: d.telefone || null, p_loja: +d.loja, p_ate: d.ate || null,
@@ -1580,6 +1586,17 @@ function criarNuvem(opts) {
     const { data, error } = await sb.rpc('terceiro_novo_codigo', { p_membro: +id });
     if (error) throw erroTerc(error, 'novo código');
     return data;
+  }
+  // veículo do terceirizado: sem `veiculo` adiciona, com `veiculo` edita
+  async function terceiroVeiculoSalvar(membro, veiculo, d) {
+    const { data, error } = await sb.rpc('terceiro_veiculo_salvar', { p_membro: +membro, p_veiculo: veiculo ? +veiculo : null, p_nome: d.nome, p_placa: d.placa || null,
+      p_capacidade: Math.max(1, Math.round(+d.cap || 1)), p_km_l: +d.kml || 9 });
+    if (error) throw erroTerc(error, 'veículo do entregador');
+    return data;
+  }
+  async function terceiroVeiculoRemover(veiculo) {
+    const { error } = await sb.rpc('terceiro_veiculo_remover', { p_veiculo: +veiculo });
+    if (error) throw erroTerc(error, 'veículo do entregador');
   }
   async function terceiroAlterar(id, ativo, ate) {
     const { data, error } = await sb.rpc('terceiro_alterar', { p_membro: +id, p_ativo: ativo, p_ate: ate || null });
@@ -1665,7 +1682,7 @@ function criarNuvem(opts) {
     for (let i = 0; i < pids.length; i += 150) vendas.push(...await q(sb.from('pedido_venda').select('pedido_id,valor,entrada').in('pedido_id', pids.slice(i, i + 150)), 'dados da venda'));
     const ids = [...new Set([...pedidos.values()].map(p => p.cliente_id).filter(x => x != null))];
     const clientes = [];
-    for (let i = 0; i < ids.length; i += 150) clientes.push(...await q(sb.from('clientes').select('id,nome,telefone').in('id', ids.slice(i, i + 150)), 'clientes'));
+    for (let i = 0; i < ids.length; i += 150) clientes.push(...await q(sb.from('clientes').select('id,nome,telefone,telefone_reserva').in('id', ids.slice(i, i + 150)), 'clientes'));
     return {
       lojas, custos, veiculos, pedagios, config_rotas: cr[0], config_frete: cf[0], integracoes: ig[0],
       pedidos: [...pedidos.values()], vendas, conclusoes, clientes, resultados, viagens, paradas, ajustes, membros, listarConcluidos: new Set(concluidosHoje.map(p => String(p.id)))
@@ -1853,7 +1870,7 @@ function criarNuvem(opts) {
           const { data, error } = await sb.from('clientes').select('id').eq('id', cid).maybeSingle();
           if (!error && !data) cid = null;
         }
-        if (!cid) { const c = await inserir('clientes', { nome: p.nome, telefone: p.telefone }, 'cliente ' + p.nome); cid = c.id; criado = true; if (d) d.cid = String(cid); }
+        if (!cid) { const c = await inserir('clientes', { nome: p.nome, telefone: p.telefone, telefone_reserva: p.telefone_reserva || null }, 'cliente ' + p.nome); cid = c.id; criado = true; if (d) d.cid = String(cid); }
         let r;
         try { r = await inserir('pedidos', { ...linhaPedido(p), cliente_id: cid }, 'entrega de ' + p.nome); }
         catch (e) {
@@ -1869,7 +1886,7 @@ function criarNuvem(opts) {
     A = linhas(S, cidadeDe); D = diferencas(base, A);
     for (const id of D.pedidos.alterados) await op(async () => {
       const p = A.pedidos[id], b = base.pedidos[id];
-      if (p.cliente && (p.nome !== b.nome || p.telefone !== b.telefone)) await alterar('clientes', 'id', +p.cliente, mudou({ nome: p.nome, telefone: p.telefone }, { nome: b.nome, telefone: b.telefone }), 'cliente ' + p.nome);
+      if (p.cliente && (p.nome !== b.nome || p.telefone !== b.telefone || (p.telefone_reserva || null) !== (b.telefone_reserva || null))) await alterar('clientes', 'id', +p.cliente, mudou({ nome: p.nome, telefone: p.telefone, telefone_reserva: p.telefone_reserva || null }, { nome: b.nome, telefone: b.telefone, telefone_reserva: b.telefone_reserva || null }), 'cliente ' + p.nome);
       const m = mudou(linhaPedido(p), linhaPedido(b)), st = m.status;
       delete m.status;
       if (!vazio(m)) await alterar('pedidos', 'id', +id, m, 'entrega de ' + p.nome);
@@ -2011,7 +2028,7 @@ function criarNuvem(opts) {
       q(sb.from('membros').select('id,nome'), 'equipe')
     ]);
     const peds = [...abertos, ...concluidos], ids = [...new Set(peds.map(p => p.cliente_id).filter(x => x != null))], cli = new Map();
-    for (let i = 0; i < ids.length; i += 150) for (const c of await q(sb.from('clientes').select('id,nome,telefone').in('id', ids.slice(i, i + 150)), 'clientes')) cli.set(c.id, c);
+    for (let i = 0; i < ids.length; i += 150) for (const c of await q(sb.from('clientes').select('id,nome,telefone,telefone_reserva').in('id', ids.slice(i, i + 150)), 'clientes')) cli.set(c.id, c);
     const vendas = new Map(), vids = peds.map(p => p.id), conc = new Map(), fotos = new Map();
     for (let i = 0; i < vids.length; i += 150) {
       for (const c of await q(sb.from('entrega_conclusao').select('pedido_id,concluido_em,recebido,recebido_em').in('pedido_id', vids.slice(i, i + 150)), 'comprovação')) conc.set(c.pedido_id, c);
@@ -2033,7 +2050,7 @@ function criarNuvem(opts) {
     const pids = [...new Set(paradas.map(x => x.pedido_id))], peds = new Map(), cli = new Map();
     for (let i = 0; i < pids.length; i += 150) for (const p of await q(sb.from('pedidos').select('id,cliente_id,tipo,endereco,cidade,lat,lon,quantidade,janela_de,janela_ate,observacao,modelo,cor,status,previsao_chegada,urgente,pago_antecipado').in('id', pids.slice(i, i + 150)), 'entregas')) peds.set(p.id, p);
     const cids = [...new Set([...peds.values()].map(p => p.cliente_id).filter(x => x != null))];
-    for (let i = 0; i < cids.length; i += 150) for (const c of await q(sb.from('clientes').select('id,nome,telefone').in('id', cids.slice(i, i + 150)), 'clientes')) cli.set(c.id, c);
+    for (let i = 0; i < cids.length; i += 150) for (const c of await q(sb.from('clientes').select('id,nome,telefone,telefone_reserva').in('id', cids.slice(i, i + 150)), 'clientes')) cli.set(c.id, c);
     // restante a receber: o banco só devolve quando a logística liberou para o motorista
     let rest = new Map();
     try { rest = new Map((await q(sb.rpc('restantes_motorista'), 'restante a receber')).map(r => [String(r.pedido_id), +r.restante])); } catch (e) { /* sem a informação, a rota abre igual */ }
@@ -2135,7 +2152,7 @@ function criarNuvem(opts) {
     return k;
   }
 
-  return { aoVivo, pararAoVivo, sessao, entrar, entrarComCodigo, terceiros, terceiroCriar, terceiroNovoCodigo, terceiroAlterar, sair, identificar, conferirConexao, carregar, minhasVendas, minhasRotas, rastrear, enviarFoto, concluirEntrega, linksFotos, comprovacoes, conferir, limparFotosVencidas, doCache, ligar, agendar, sincronizar, pendentes, importarHistorico, get eu() { return eu; }, get base() { return base; }, set base(b) { base = b; } };
+  return { aoVivo, pararAoVivo, sessao, entrar, entrarComCodigo, terceiros, terceiroCriar, terceiroNovoCodigo, terceiroAlterar, terceiroVeiculoSalvar, terceiroVeiculoRemover, sair, identificar, conferirConexao, carregar, minhasVendas, minhasRotas, rastrear, enviarFoto, concluirEntrega, linksFotos, comprovacoes, conferir, limparFotosVencidas, doCache, ligar, agendar, sincronizar, pendentes, importarHistorico, get eu() { return eu; }, get base() { return base; }, set base(b) { base = b; } };
 }
 
 const api = { CONFIG, criarNuvem, linhas, soBanco, diferencas, pendencias, paraEstado, classificar, ehDb };
@@ -3195,7 +3212,7 @@ function fix(s) {
   o.deliveries = (s.deliveries || []).filter(d => d && typeof d === 'object').map(d => ({
     id: String(d.id || uid()), name: String(d.name || 'Entrega'), addr: String(d.addr || ''), label: String(d.label || d.addr || ''),
     lat: +d.lat, lon: +d.lon, qty: clamp(parseInt(d.qty, 10) || 1, 1, 60), store: ids.has(d.store) ? d.store : 'auto', kind: d.kind === 'coleta' ? 'coleta' : 'entrega',
-    phone: String(d.phone || ''), note: String(d.note || '').slice(0, 2000), done: !!d.done,
+    phone: String(d.phone || ''), phone2: String(d.phone2 || '').slice(0, 30), note: String(d.note || '').slice(0, 2000), done: !!d.done,
     from: /^\d{2}:\d{2}$/.test(d.from || '') ? d.from : '', to: /^\d{2}:\d{2}$/.test(d.to || '') ? d.to : '', date: /^\d{4}-\d{2}-\d{2}$/.test(d.date || '') ? d.date : '', urgent: !!d.urgent, precision: d.precision || 'exact', created: +d.created || Date.now(), sample: !!d.sample,
     cid: String(d.cid || ''), codigo: String(d.codigo || ''), st: String(d.st || ''),  // vindos do banco
     seller: String(d.seller || '').slice(0, 80), sellerId: String(d.sellerId || ''),   // quem vendeu (no banco: membro da equipe)
@@ -3802,7 +3819,7 @@ function tripText(t) {
     L1.push(`${i + 1}) ${hhmm(s.start)}${outroDia(t, s.start) ? ` (${rotuloDe(t, s.start)})` : ''} — ${s.del.kind === 'coleta' ? 'COLETAR: ' : ''}${s.del.name} (${motos(s.job.qty)})${s.del.urgent ? ' URGENTE' : ''}`);
     if (winTxt(s.del)) L1.push(`   Horário do cliente: ${winTxt(s.del)}${s.wait > 60 ? ` (chega ${hhmm(s.arrive)} e espera)` : ''}`);
     if (s.del.label) L1.push(`   ${s.del.label}`);
-    if (s.del.phone) L1.push(`   Tel: ${s.del.phone}`);
+    if (s.del.phone || s.del.phone2) L1.push(`   Tel: ${[s.del.phone, s.del.phone2 ? s.del.phone2 + ' (reserva)' : ''].filter(Boolean).join(' · ')}`);
     if (motoTxt(s.del)) L1.push(`   Moto: ${motoTxt(s.del)}`);
     if (S.settings.motRestante && s.del.kind !== 'coleta' && restanteDe(s.del) > 0) L1.push(`   Receber na entrega: ${Despesa.reais(restanteDe(s.del))}`);
     if (s.del.note) L1.push(`   Obs: ${s.del.note.replace(/\s*\n\s*/g, '\n        ')}`);
@@ -4491,11 +4508,12 @@ async function renderTerceiros(recarregar) {
   const nomeLoja = id => (S.stores.find(s => s.id === id) || {}).name || '';
   box.innerHTML = tercDados.length ? tercDados.map(t => {
     const sit = !t.ativo ? ['pill-conf', 'Desativado'] : t.vencido ? ['pill-conf', `Venceu em ${dataCurta(t.ate)}`] : [t.conectado ? 'pill-ok' : '', t.conectado ? 'Conectado' : 'Ainda não entrou'];
-    const v = t.veiculo;
     return `<article class="terc${t.ativo && !t.vencido ? '' : ' off'}" data-terc="${esc(t.id)}">
 <header><b>${esc(t.nome)}</b><span class="pill ${sit[0]}">${esc(sit[1])}</span></header>
 <p class="comp-info">${esc([t.empresa, nomeLoja(t.loja), t.telefone].filter(Boolean).join(' · '))}</p>
-<p class="comp-info">${v ? `Veículo: ${esc(v.nome)}${v.placa ? ' · placa ' + esc(v.placa) : ''} · ${plural(+v.capacidade || 1, 'moto', 'motos')}` : 'Sem veículo'}${t.ativo && !t.vencido && t.ate ? ` · acesso até ${dataCurta(t.ate)}` : ''}</p>
+${t.ativo && !t.vencido && t.ate ? `<p class="comp-info">Acesso até ${dataCurta(t.ate)}</p>` : ''}
+<ul class="terc-veis" aria-label="Veículos de ${esc(t.nome)}">${t.veiculos.map(v => `<li><span>${esc(v.nome)}${v.placa ? ' · placa ' + esc(v.placa) : ''} · ${plural(v.cap, 'moto', 'motos')} · ${esc(String(v.kml).replace('.', ','))} km/l</span><span class="terc-vbtn"><button type="button" data-tvedit="${esc(t.id)}:${esc(v.id)}">Editar</button>${t.veiculos.length > 1 ? `<button type="button" class="danger" data-tvrem="${esc(v.id)}">Remover</button>` : ''}</span></li>`).join('') || '<li class="hint">Sem veículo cadastrado.</li>'}</ul>
+<button type="button" class="link terc-vadd" data-tvadd="${esc(t.id)}">+ Adicionar veículo</button>
 <div class="terc-acoes">
   <button type="button" data-tcod="${esc(t.id)}"${t.ativo ? '' : ' disabled'}>Gerar novo código</button>
   <label>Acesso até<input type="date" data-tate="${esc(t.id)}" min="${todayISO()}" max="${somaDias(90)}" value="${esc(t.ate && t.ate >= todayISO() ? t.ate : somaDias(7))}"></label>
@@ -4503,6 +4521,14 @@ async function renderTerceiros(recarregar) {
   ${t.ativo ? `<button type="button" class="danger" data-tdesat="${esc(t.id)}">Desativar</button>` : ''}
 </div></article>`;
   }).join('') : '<p class="hint">Nenhum entregador terceirizado cadastrado.</p>';
+}
+// formulário de veículo do terceirizado (adicionar: sem v; editar: com v)
+function formVeiculo(tid, v) {
+  return `<form class="terc-vform" data-tvform="${esc(tid)}:${v ? esc(v.id) : ''}">
+<div class="grid2"><label>Veículo<input name="nome" maxlength="60" required autocomplete="off" placeholder="Ex.: Strada prata" value="${esc(v ? v.nome : '')}"></label><label>Placa<input name="placa" maxlength="8" autocomplete="off" placeholder="ABC1D23" value="${esc(v ? v.placa : '')}"></label></div>
+<div class="grid2"><label>Capacidade (motos)<input name="cap" type="number" min="1" max="60" inputmode="numeric" value="${v ? v.cap : 2}"></label><label>Consumo (km/l)<input name="kml" type="number" min="1" max="40" step="0.5" inputmode="decimal" value="${v ? v.kml : 10}"></label></div>
+<p class="err" role="alert"></p>
+<div class="btnrow"><button type="submit" class="primary">Salvar veículo</button><button type="button" data-tvcancel>Cancelar</button></div></form>`;
 }
 function mostrarCodigo(nome, tel, codigo, ate) {
   const url = location.origin + location.pathname;
@@ -4533,6 +4559,29 @@ $('#tercCard').addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.tcopiar) { copy(codigoBonito(t.dataset.tcopiar), 'Código copiado'); return; }
   if ('tfechar' in t.dataset) { $('#tercCodigo').hidden = true; $('#tercCodigo').innerHTML = ''; return; }
+  // veículos do terceirizado
+  if (t.dataset.tvedit) {
+    const [tid, vid] = t.dataset.tvedit.split(':'), x = (tercDados || []).find(y => y.id === tid), v = x && x.veiculos.find(y => y.id === vid);
+    if (!v) return;
+    const li = t.closest('li'); li.innerHTML = formVeiculo(tid, v); li.querySelector('input').focus();
+    return;
+  }
+  if (t.dataset.tvadd) {
+    const art = t.closest('[data-terc]');
+    if (art.querySelector('form[data-tvform$=":"]')) return;
+    art.querySelector('.terc-veis').insertAdjacentHTML('beforeend', `<li>${formVeiculo(t.dataset.tvadd)}</li>`);
+    t.hidden = true; art.querySelector('form[data-tvform$=":"] input').focus();
+    return;
+  }
+  if ('tvcancel' in t.dataset) { renderTerceiros(false); return; }
+  if (t.dataset.tvrem) {
+    twoStep(t, 'Toque de novo para remover', async () => {
+      t.disabled = true;
+      try { await NV.terceiroVeiculoRemover(t.dataset.tvrem); toast('Veículo removido'); await renderTerceiros(true); }
+      catch (err) { toast(err.message || 'Não foi possível remover'); t.disabled = false; }
+    });
+    return;
+  }
   const item = id => (tercDados || []).find(x => x.id === id) || {};
   const agir = async (fn, ok) => { t.disabled = true; try { const r = await fn(); if (ok) toast(ok); await renderTerceiros(true); await recarregarEquipe(); return r; } catch (err) { toast(err.message || 'Não foi possível salvar'); } finally { t.disabled = false; } };
   if (t.dataset.tcod) {
@@ -4553,6 +4602,16 @@ $('#tercCard').addEventListener('click', async e => {
     const x = item(t.dataset.tdesat);
     twoStep(t, 'Toque de novo para desativar', () => agir(() => NV.terceiroAlterar(x.id, false, null), `${x.nome} desativado`));
   }
+});
+$('#tercCard').addEventListener('submit', async e => {
+  const f = e.target.closest('form[data-tvform]'); if (!f) return;   // o cadastro (#tercForm) tem o próprio tratamento
+  e.preventDefault();
+  const [tid, vid] = f.dataset.tvform.split(':'), b = f.querySelector('[type=submit]'), err = f.querySelector('.err');
+  b.disabled = true; err.textContent = '';
+  try {
+    await NV.terceiroVeiculoSalvar(tid, vid || null, { nome: f.nome.value.trim(), placa: f.placa.value.trim(), cap: f.cap.value, kml: f.kml.value });
+    toast(vid ? 'Veículo atualizado' : 'Veículo adicionado'); await renderTerceiros(true);
+  } catch (x) { err.textContent = x.message || 'Não foi possível salvar.'; b.disabled = false; }
 });
 // a lista de motoristas de "Liberar para o motorista" vem da equipe: relê depois de mexer num terceirizado
 async function recarregarEquipe() { try { if (!NV.pendentes()) { S = await NV.carregar(fixN); renderAll(); } } catch (e) {} }
@@ -4736,6 +4795,7 @@ function delHTML(d, aberto, linha) {
     else if (!R) eta = 'Calculando…';
     const flags = [];
     if (d.precision === 'city') flags.push('local aproximado (centro da cidade): ajuste o pino');
+    if (!d.done && !String(d.phone || '').replace(/\D/g, '')) flags.push('falta o WhatsApp do cliente');
     if (!d.done && isPast(d.date)) flags.push('a data marcada já passou: entrou no primeiro dia');
     if (!d.done && S.settings.skipSunday && ehDomingo(d.date)) flags.push('data marcada num domingo: com "Pular domingo" ligado, vai na segunda');
     const parcial = entreguesDe(d);
@@ -4749,7 +4809,7 @@ ${linha ? linhaHTML(d, linha, open) : `<div class="del-main"><span class="badge"
 <label>Cliente<input data-f="name" value="${esc(d.name)}"></label>
 <div class="grid2"><label>Tipo<select data-f="kind"><option value="entrega"${d.kind !== 'coleta' ? ' selected' : ''}>Entrega</option><option value="coleta"${d.kind === 'coleta' ? ' selected' : ''}>Coleta (buscar moto)</option></select></label><label>Motos<input type="number" min="1" max="60" inputmode="numeric" data-f="qty" value="${d.qty}"></label></div>
 <div class="grid2"><label>Loja<select data-f="store">${storeOptions(d.store)}</select></label><label>Vendedor<input data-f="seller" list="sellerList" value="${esc(d.seller)}" placeholder="quem vendeu" autocomplete="off"></label></div>
-<label>WhatsApp do cliente<input data-f="phone" inputmode="tel" value="${esc(d.phone)}" placeholder="(73) 99999-9999"></label>
+<div class="grid2"><label>WhatsApp do cliente<input data-f="phone" type="tel" inputmode="tel" maxlength="30" value="${esc(d.phone)}" placeholder="(73) 99999-9999"></label><label>Telefone reserva <small>opcional</small><input data-f="phone2" type="tel" inputmode="tel" maxlength="30" value="${esc(d.phone2 || '')}" placeholder="Outro número"></label></div>
 <div class="grid2"><label>Data marcada<input type="date" data-f="date" value="${esc(d.date)}"></label><label class="chk2"><input type="checkbox" data-f="urgent"${d.urgent ? ' checked' : ''}>Urgente</label></div>
 <label class="chk2"><input type="checkbox" data-f="gratis"${d.gratis ? ' checked' : ''}>Frete grátis (o cliente não paga frete; o custo continua na viagem)</label>
 <div class="grid2"><label>Cliente a partir de<input type="time" data-f="from" value="${esc(d.from)}"></label><label>Cliente até<input type="time" data-f="to" value="${esc(d.to)}"></label></div>
@@ -4973,7 +5033,7 @@ function restanteForm() {
   $('#fEntradaHint').hidden = !(v != null && e > v);
 }
 function resetForm() {
-  ['fName', 'fAddr', 'fPhone', 'fNote', 'fFrom', 'fTo', 'fWhen', 'fSeller', 'fModelo', 'fCor', 'fValor', 'fEntrada'].forEach(id => { $('#' + id).value = ''; });
+  ['fName', 'fAddr', 'fPhone', 'fPhone2', 'fNote', 'fFrom', 'fTo', 'fWhen', 'fSeller', 'fModelo', 'fCor', 'fValor', 'fEntrada'].forEach(id => { $('#' + id).value = ''; });
   restanteForm();
   $('#fUrgent').checked = false; $('#fPago').checked = false;
   $('input[name=fKind][value=entrega]').checked = true;
@@ -5005,8 +5065,8 @@ async function doBulk() {
   btn.disabled = false;
 }
 function csv() {
-  const rows = [['Loja', 'Data', 'Veículo', 'Viagem', 'Ordem', 'Chegada', 'Tipo', 'Horário do cliente', 'Urgente', 'Custo da viagem (R$)', 'Pedágio (R$)', 'Custo da parada (R$)', 'Frete sugerido (R$)', 'Cliente', 'Endereço', 'Motos', 'Telefone', 'Observação', 'Latitude', 'Longitude']];
-  for (const t of (R && R.trips) || []) t.stops.forEach((s, i) => rows.push([t.store.name, rotuloDe(t, s.start), t.veh.name, t.no, i + 1, hhmm(s.start), s.del.kind, winTxt(s.del), s.del.urgent ? 'sim' : '', dec(t.cost), dec(t.plan ? t.plan.pedagio : 0), dec(s.share), s.del.gratis ? 'grátis' : dec(s.freight), s.del.name, s.del.label, s.job.qty, s.del.phone, s.del.note, s.del.lat.toFixed(6), s.del.lon.toFixed(6)]));
+  const rows = [['Loja', 'Data', 'Veículo', 'Viagem', 'Ordem', 'Chegada', 'Tipo', 'Horário do cliente', 'Urgente', 'Custo da viagem (R$)', 'Pedágio (R$)', 'Custo da parada (R$)', 'Frete sugerido (R$)', 'Cliente', 'Endereço', 'Motos', 'Telefone', 'Telefone reserva', 'Observação', 'Latitude', 'Longitude']];
+  for (const t of (R && R.trips) || []) t.stops.forEach((s, i) => rows.push([t.store.name, rotuloDe(t, s.start), t.veh.name, t.no, i + 1, hhmm(s.start), s.del.kind, winTxt(s.del), s.del.urgent ? 'sim' : '', dec(t.cost), dec(t.plan ? t.plan.pedagio : 0), dec(s.share), s.del.gratis ? 'grátis' : dec(s.freight), s.del.name, s.del.label, s.job.qty, s.del.phone, s.del.phone2 || '', s.del.note, s.del.lat.toFixed(6), s.del.lon.toFixed(6)]));
   return tabela(rows);
 }
 const backup = () => JSON.stringify({ ...S, settings: { ...S.settings, orsKey: '' } });
@@ -5045,10 +5105,11 @@ function bind() {
   $$('[data-step]').forEach(b => b.addEventListener('click', () => { const q = $('#fQty'); q.value = clamp((parseInt(q.value, 10) || 1) + +b.dataset.step, 1, 60); }));
   $('#addForm').addEventListener('submit', e => {
     e.preventDefault();
+    if (!$('#fPhone').value.replace(/\D/g, '')) { toast('Informe o WhatsApp do cliente'); $('#fPhone').focus(); treme($('#fPhone')); return; }
     if (!pending) { doFind(); return; }
     const digitado = $('#fAddr').value.trim(), soCoord = !digitado || !!parseCoords(digitado) && digitado.replace(/[-\d.,;\s°'"NSWOEL]/gi, '').length < 3;
     const generico = /^(Ponto exato|Marcado no mapa) · /.test(pending.label);
-    const d = { id: uid(), name: $('#fName').value.trim() || `Entrega ${S.deliveries.length + 1}`, addr: digitado, label: generico && !soCoord && !/^https?:/i.test(digitado) ? `${digitado} · ${pending.label.replace(/^Ponto exato · /, 'localização exata, ')}` : pending.label.replace(/^Ponto exato · /, 'Localização exata · '), lat: pending.lat, lon: pending.lon, qty: clamp(parseInt($('#fQty').value, 10) || 1, 1, 60), store: $('#fStore').value, phone: $('#fPhone').value.trim(), note: $('#fNote').value.trim(), from: $('#fFrom').value, to: $('#fTo').value, date: $('#fWhen').value, urgent: $('#fUrgent').checked, done: false, precision: pending.precision, created: Date.now(), sample: false };
+    const d = { id: uid(), name: $('#fName').value.trim() || `Entrega ${S.deliveries.length + 1}`, addr: digitado, label: generico && !soCoord && !/^https?:/i.test(digitado) ? `${digitado} · ${pending.label.replace(/^Ponto exato · /, 'localização exata, ')}` : pending.label.replace(/^Ponto exato · /, 'Localização exata · '), lat: pending.lat, lon: pending.lon, qty: clamp(parseInt($('#fQty').value, 10) || 1, 1, 60), store: $('#fStore').value, phone: $('#fPhone').value.trim().slice(0, 30), phone2: $('#fPhone2').value.trim().slice(0, 30), note: $('#fNote').value.trim(), from: $('#fFrom').value, to: $('#fTo').value, date: $('#fWhen').value, urgent: $('#fUrgent').checked, done: false, precision: pending.precision, created: Date.now(), sample: false };
     const rv = resolveSeller($('#fSeller').value); d.seller = rv.seller; d.sellerId = rv.sellerId; avisoVendedor(rv);
     d.kind = ($('input[name=fKind]:checked') || {}).value === 'coleta' ? 'coleta' : 'entrega';
     d.note = d.note.slice(0, 2000); d.modelo = $('#fModelo').value.trim().slice(0, 80); d.cor = $('#fCor').value.trim().slice(0, 40);
@@ -5140,6 +5201,8 @@ function bind() {
       else if (d.entrada != null && d.entrada > d.valor) { d.entrada = d.valor; toast('A entrada não pode ser maior que o valor: ajustada para o valor total'); }
     }
     else if (f === 'note') d.note = v.trim().slice(0, 2000);
+    else if (f === 'phone') { if (!v.replace(/\D/g, '')) { toast('O WhatsApp do cliente é obrigatório'); renderAll(); return; } d.phone = v.trim().slice(0, 30); }
+    else if (f === 'phone2') d.phone2 = v.trim().slice(0, 30);
     else d[f] = v.trim();
     save();
     if (['qty', 'store', 'date', 'urgent', 'from', 'to', 'kind'].includes(f)) requestOptimize(0); else renderAll();
@@ -5646,7 +5709,7 @@ async function telaMotorista() {
 <header><b>${esc(dataBR(v.data))}</b><span>Sai de ${esc(v.loja ? v.loja.nome : 'loja')}${v.km ? `, ${fmtN(+v.km, 0)} km` : ''}</span>${v.cidades ? `<small>${esc(v.cidades)}</small>` : ''}</header>
 ${links.length ? `<div class="btnrow">${links.map((u, k) => `<a class="btn primary" href="${u}" target="_blank" rel="noopener">Rota completa no Google Maps${links.length > 1 ? ` (${k + 1}/${links.length})` : ''}</a>`).join('')}</div>` : ''}
 <ol class="par-mot">${v.paradas.map(x => {
-  const p = x.pedido, c = x.cliente || {}, feito = ['entregue', 'cancelado'].includes(p.status), alvo = { lat: +p.lat, lon: +p.lon }, tel = String(c.telefone || '').replace(/[^\d+]/g, '');
+  const p = x.pedido, c = x.cliente || {}, feito = ['entregue', 'cancelado'].includes(p.status), alvo = { lat: +p.lat, lon: +p.lon }, tel = String(c.telefone || '').replace(/[^\d+]/g, ''), tel2 = String(c.telefone_reserva || '').replace(/[^\d+]/g, '');
   const jan = p.janela_de || p.janela_ate ? `${p.janela_de ? 'das ' + p.janela_de.slice(0, 5) : ''}${p.janela_ate ? ' até ' + p.janela_ate.slice(0, 5) : ''}`.trim() : '';
   return `<li class="${feito ? 'feita' : ''}"><span class="num">${x.ordem}</span><div class="par-txt">
 <b>${esc(c.nome || 'Cliente')}${p.tipo === 'coleta' ? ' <span class="col">coleta</span>' : ''}${p.urgente ? ' <span class="urg">urgente</span>' : ''}</b>
@@ -5654,7 +5717,7 @@ ${links.length ? `<div class="btnrow">${links.map((u, k) => `<a class="btn prima
 ${p.modelo || p.cor ? `<small>Moto: ${esc([p.modelo, p.cor].filter(Boolean).join(', '))}</small>` : ''}${x.restante != null && +x.restante > 0 && p.tipo !== 'coleta' ? `<small class="receber">Receber na entrega: <b>${Despesa.reais(+x.restante)}</b></small>` : ''}
 <small>${motos(p.quantidade || 1)}${x.previsao ? `, chegada prevista ${esc(quando(x.previsao, true))}` : ''}${jan ? `, cliente recebe ${esc(jan)}` : ''}${feito ? `, ${esc(sitTxt(p.status, p.tipo).toLowerCase())}` : ''}</small>
 ${p.observacao ? `<small class="obs">${esc(p.observacao)}</small>` : ''}
-${feito ? '' : `<span class="stop-act"><a class="btn" href="${navURL(alvo)}" target="_blank" rel="noopener" aria-label="Ir até ${esc(c.nome || 'o cliente')} no Google Maps">Google Maps</a><a class="btn" href="${wazeURL(alvo)}" target="_blank" rel="noopener" aria-label="Ir até ${esc(c.nome || 'o cliente')} no Waze">Waze</a>${tel ? `<a class="btn" href="tel:${esc(tel)}">Ligar</a>` : ''}</span>`}
+${feito ? '' : `<span class="stop-act"><a class="btn" href="${navURL(alvo)}" target="_blank" rel="noopener" aria-label="Ir até ${esc(c.nome || 'o cliente')} no Google Maps">Google Maps</a><a class="btn" href="${wazeURL(alvo)}" target="_blank" rel="noopener" aria-label="Ir até ${esc(c.nome || 'o cliente')} no Waze">Waze</a>${tel ? `<a class="btn" href="tel:${esc(tel)}">Ligar</a>` : ''}${tel2 ? `<a class="btn" href="tel:${esc(tel2)}" aria-label="Ligar para o telefone reserva">Ligar (reserva)</a>` : ''}</span>`}
 ${acao(p, feito)}
 </div></li>`;
 }).join('')}${loja ? `<li class="ret"><span class="num">↩</span><div class="par-txt"><b>Volta à loja</b><small>${esc(v.loja.nome)}</small><span class="stop-act"><a class="btn" href="${navURL(loja)}" target="_blank" rel="noopener">Google Maps</a><a class="btn" href="${wazeURL(loja)}" target="_blank" rel="noopener">Waze</a></span></div></li>` : ''}</ol>
