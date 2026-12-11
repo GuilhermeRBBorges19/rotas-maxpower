@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: o navegador só aceita o que a página precisa. connect-src aceita https: porque o servidor
      de rotas próprio (OSRM) é configurável na aba Lojas. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-bMef/jmuUjmTL2ovGduQPRpdO+p2dHxBpvgbjVlUuw0=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-zGvJkXQIV3F7NfxJbD0t8ckgXGhVn/yBoQ6aCY33pkk='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-tYyaRtpTSiPnqOl6pUZvoXRSshO3BAPQq6GdVlgSFIg=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-tuPnuzQtBWEMY89VwD/twsbC0cjGkAkgUpXAhv9Tesg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1126,7 +1126,7 @@ body.com-equipe .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
             <fieldset class="eq-modo"><legend>Senha</legend>
               <label class="radio"><input type="radio" name="eqModo" value="gerar" checked><span>Gerar uma senha provisória</span></label>
               <label class="radio"><input type="radio" name="eqModo" value="digitar"><span>Digitar a senha</span></label>
-              <label id="eqSenhaBox" hidden>Senha (mínimo 8 caracteres)<span class="senha-box"><input id="eqSenhaTxt" type="password" autocomplete="new-password" maxlength="72"><button type="button" class="ver-senha" data-ver="eqSenhaTxt" aria-controls="eqSenhaTxt" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></span></label>
+              <label id="eqSenhaBox" hidden>Senha (8 ou mais, com maiúscula, minúscula, número e símbolo)<span class="senha-box"><input id="eqSenhaTxt" type="password" autocomplete="new-password" maxlength="72"><button type="button" class="ver-senha" data-ver="eqSenhaTxt" aria-controls="eqSenhaTxt" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></span></label>
             </fieldset>
             <p id="eqErro" class="err" role="alert"></p>
             <button type="submit" class="primary" id="eqBtn">Cadastrar</button>
@@ -1333,7 +1333,7 @@ body.com-equipe .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
   <div id="ctEmpresas"></div>
   <form id="ctForm" class="conta-senha" novalidate>
     <b>Trocar minha senha</b>
-    <label>Senha nova (mínimo 8 caracteres)<span class="senha-box"><input id="ctSenha" type="password" autocomplete="new-password"><button type="button" class="ver-senha" data-ver="ctSenha" aria-controls="ctSenha" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></span></label>
+    <label>Senha nova (8 ou mais, com maiúscula, minúscula, número e símbolo)<span class="senha-box"><input id="ctSenha" type="password" autocomplete="new-password"><button type="button" class="ver-senha" data-ver="ctSenha" aria-controls="ctSenha" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></span></label>
     <label>Repita a senha nova<span class="senha-box"><input id="ctSenha2" type="password" autocomplete="new-password"><button type="button" class="ver-senha" data-ver="ctSenha2" aria-controls="ctSenha2" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></span></label>
     <p id="ctErro" class="err" role="alert"></p>
     <button type="submit" id="ctSenhaBtn" class="primary">Trocar senha</button>
@@ -1582,6 +1582,13 @@ function paraEstado(db) {
 }
 
 // ---------------------------------------------------------------- erros
+// Regra de senha do projeto no Supabase (Authentication → Policies): minúscula, maiúscula, número e símbolo.
+// Devolve '' se a senha serve, ou a explicação do que falta.
+function senhaFraca(s) {
+  s = String(s || '');
+  const ok = s.length >= 8 && s.length <= 72 && /[a-z]/.test(s) && /[A-Z]/.test(s) && /[0-9]/.test(s) && /[^A-Za-z0-9]/.test(s);
+  return ok ? '' : 'A senha precisa ter pelo menos 8 caracteres, com letra minúscula, letra maiúscula, número e símbolo (como ! @ # $).';
+}
 class ErroDefinitivo extends Error { constructor(msg, codigo) { super(msg); this.codigo = codigo; } }
 // Erro do banco (permissão, regra) não adianta repetir; erro de rede, sim.
 function hojeBahia() { return new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); }   // Bahia: UTC-3, sem horário de verão
@@ -1719,6 +1726,7 @@ function criarNuvem(opts) {
   }
   const numOuNulo = v => v === '' || v == null ? null : +v;
   async function equipeCriar(d) {
+    if (d.senha && senhaFraca(d.senha)) throw new ErroDefinitivo(senhaFraca(d.senha));
     return chamarEquipe({ acao: 'criar', nome: d.nome, email: d.email, papel: d.papel, escopo: d.escopo, loja: d.escopo === 'loja' ? numOuNulo(d.loja) : null,
       gestor: numOuNulo(d.gestor), senha: d.senha ? String(d.senha) : null }, 'cadastro na equipe');
   }
@@ -1734,7 +1742,7 @@ function criarNuvem(opts) {
     if (!data || !data.length) throw new ErroDefinitivo('Seu acesso não permite alterar esse cadastro.');
   }
   async function trocarMinhaSenha(nova) {
-    if (String(nova || '').length < 8) throw new ErroDefinitivo('A senha precisa ter pelo menos 8 caracteres.');
+    if (senhaFraca(nova)) throw new ErroDefinitivo(senhaFraca(nova));
     const { error } = await sb.auth.updateUser({ password: String(nova) });
     if (error) throw new ErroDefinitivo(/different|same/i.test(error.message || '') ? 'A senha nova precisa ser diferente da atual.' : 'Não deu para trocar a senha agora. Tente de novo.');
   }
@@ -2328,7 +2336,7 @@ function criarNuvem(opts) {
   return { aoVivo, pararAoVivo, sessao, entrar, entrarComCodigo, terceiros, terceiroCriar, terceiroNovoCodigo, terceiroAlterar, terceiroVeiculoSalvar, terceiroVeiculoRemover, sair, identificar, empresaAtual, escolherEmpresa, empresaCriar, equipe, equipeCriar, equipeNovaSenha, equipeAlterar, trocarMinhaSenha, conferirConexao, carregar, minhasVendas, minhasRotas, rastrear, enviarFoto, concluirEntrega, linksFotos, comprovacoes, conferir, limparFotosVencidas, doCache, ligar, agendar, sincronizar, pendentes, importarHistorico, get eu() { return eu; }, get base() { return base; }, set base(b) { base = b; } };
 }
 
-const api = { CONFIG, criarNuvem, linhas, soBanco, diferencas, pendencias, paraEstado, classificar, ehDb };
+const api = { CONFIG, criarNuvem, senhaFraca, linhas, soBanco, diferencas, pendencias, paraEstado, classificar, ehDb };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 else raiz.Nuvem = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -4876,7 +4884,7 @@ $('#eqForm').addEventListener('submit', async e => {
     gestor: papel === 'vendedor' ? $('#eqGestor').value : '', senha: digitar ? $('#eqSenhaTxt').value : '' };
   if (d.nome.length < 2) { err.textContent = 'Informe o nome.'; return; }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { err.textContent = 'Informe um e-mail válido.'; return; }
-  if (digitar && d.senha.length < 8) { err.textContent = 'A senha precisa ter pelo menos 8 caracteres.'; return; }
+  if (digitar && Nuvem.senhaFraca(d.senha)) { err.textContent = Nuvem.senhaFraca(d.senha); return; }
   b.disabled = true;
   try {
     const r = await NV.equipeCriar(d);
@@ -6195,7 +6203,7 @@ $('#ctForm').addEventListener('submit', async e => {
   e.preventDefault();
   const a = $('#ctSenha').value, b2 = $('#ctSenha2').value, err = $('#ctErro'), bt = $('#ctSenhaBtn');
   err.textContent = '';
-  if (a.length < 8) { err.textContent = 'A senha precisa ter pelo menos 8 caracteres.'; return; }
+  if (Nuvem.senhaFraca(a)) { err.textContent = Nuvem.senhaFraca(a); return; }
   if (a !== b2) { err.textContent = 'As senhas não conferem.'; return; }
   bt.disabled = true;
   try { await NV.trocarMinhaSenha(a); $('#conta').hidden = true; toast('Senha trocada'); }
