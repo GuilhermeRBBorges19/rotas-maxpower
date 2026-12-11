@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: o navegador só aceita o que a página precisa. connect-src aceita https: porque o servidor
      de rotas próprio (OSRM) é configurável na aba Lojas. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-bMef/jmuUjmTL2ovGduQPRpdO+p2dHxBpvgbjVlUuw0=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-+N9sR7SCalfWqYkCNkIrhazHsK/IsrkcUILbhGGVwD8='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-bMef/jmuUjmTL2ovGduQPRpdO+p2dHxBpvgbjVlUuw0=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-zGvJkXQIV3F7NfxJbD0t8ckgXGhVn/yBoQ6aCY33pkk='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -985,6 +985,11 @@ body.com-equipe .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 .eq-modo{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:grid;gap:6px}
 .eq-item .eq-acoes{display:flex;flex-wrap:wrap;gap:6px}
 .eq-item .eq-acoes button{flex:1 1 auto;width:auto;min-width:0}
+
+/* ===== Mostrar / ocultar senha (11/12/2026) ===== */
+.senha-box{display:flex;align-items:stretch;gap:6px;margin-top:4px}
+.senha-box input{flex:1 1 auto;min-width:0;margin-top:0}
+.senha-box .ver-senha{flex:0 0 auto;width:auto;min-width:84px;min-height:44px;padding:0 12px;font-size:14px}
 </style>
 </head>
 <body>
@@ -998,7 +1003,7 @@ body.com-equipe .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
     <h2>Entrar</h2>
     <p class="hint">Use o e-mail e a senha cadastrados pela gestão da empresa.</p>
     <label>E-mail<input id="lgEmail" type="email" autocomplete="username" inputmode="email" required></label>
-    <label>Senha<input id="lgSenha" type="password" autocomplete="current-password" required></label>
+    <label>Senha<span class="senha-box"><input id="lgSenha" type="password" autocomplete="current-password" required><button type="button" class="ver-senha" data-ver="lgSenha" aria-controls="lgSenha" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></span></label>
     <p id="lgErro" class="err" role="alert"></p>
     <button type="submit" class="primary" id="lgBtn">Entrar</button>
     <button type="button" class="link lg-troca" id="lgCodigo">Sou entregador terceirizado: entrar com código</button>
@@ -1121,7 +1126,7 @@ body.com-equipe .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
             <fieldset class="eq-modo"><legend>Senha</legend>
               <label class="radio"><input type="radio" name="eqModo" value="gerar" checked><span>Gerar uma senha provisória</span></label>
               <label class="radio"><input type="radio" name="eqModo" value="digitar"><span>Digitar a senha</span></label>
-              <label id="eqSenhaBox" hidden>Senha (mínimo 8 caracteres)<input id="eqSenhaTxt" type="text" autocomplete="off" maxlength="72"></label>
+              <label id="eqSenhaBox" hidden>Senha (mínimo 8 caracteres)<span class="senha-box"><input id="eqSenhaTxt" type="password" autocomplete="new-password" maxlength="72"><button type="button" class="ver-senha" data-ver="eqSenhaTxt" aria-controls="eqSenhaTxt" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></span></label>
             </fieldset>
             <p id="eqErro" class="err" role="alert"></p>
             <button type="submit" class="primary" id="eqBtn">Cadastrar</button>
@@ -1328,8 +1333,8 @@ body.com-equipe .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
   <div id="ctEmpresas"></div>
   <form id="ctForm" class="conta-senha" novalidate>
     <b>Trocar minha senha</b>
-    <label>Senha nova (mínimo 8 caracteres)<input id="ctSenha" type="password" autocomplete="new-password"></label>
-    <label>Repita a senha nova<input id="ctSenha2" type="password" autocomplete="new-password"></label>
+    <label>Senha nova (mínimo 8 caracteres)<span class="senha-box"><input id="ctSenha" type="password" autocomplete="new-password"><button type="button" class="ver-senha" data-ver="ctSenha" aria-controls="ctSenha" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></span></label>
+    <label>Repita a senha nova<span class="senha-box"><input id="ctSenha2" type="password" autocomplete="new-password"><button type="button" class="ver-senha" data-ver="ctSenha2" aria-controls="ctSenha2" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></span></label>
     <p id="ctErro" class="err" role="alert"></p>
     <button type="submit" id="ctSenhaBtn" class="primary">Trocar senha</button>
   </form>
@@ -6161,9 +6166,23 @@ function abrirConta() {
         : `<button type="button" class="conta-emp" data-conta-emp="${esc(e.id)}">${esc(e.nome)}</button>`).join('')}</div>`
     : (eu.empresa ? `<p class="hint">Empresa: <b>${esc(eu.empresa)}</b></p>` : '');
   $('#ctErro').textContent = ''; $('#ctSenha').value = ''; $('#ctSenha2').value = '';
+  $$('#conta [data-ver]').forEach(b => verSenha(b, false));   // reabre sempre com a senha oculta
   $('#ctForm').hidden = !!eu.terceirizado;   // terceirizado entra com código, não tem senha
   $('#conta').hidden = false;
 }
+// Mostrar / ocultar senha (login, Minha conta, Equipe)
+function verSenha(b, mostrar) {
+  const i = document.getElementById(b.dataset.ver); if (!i) return;
+  i.type = mostrar ? 'text' : 'password';
+  b.setAttribute('aria-pressed', String(mostrar));
+  b.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+  b.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ver]'); if (!b) return;
+  e.preventDefault();
+  verSenha(b, b.getAttribute('aria-pressed') !== 'true');
+});
 $('#ctFechar').addEventListener('click', () => { $('#conta').hidden = true; });
 $('#conta').addEventListener('click', async e => {
   const b = e.target.closest('[data-conta-emp]'); if (!b) return;
