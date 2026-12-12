@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: o navegador só aceita o que a página precisa. connect-src aceita https: porque o servidor
      de rotas próprio (OSRM) é configurável na aba Lojas. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-nu1XqkzZtvesShb68reijtL/2g75EHnXNXXfVVqEZaw=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-e0exqcnknQT/GuT8yKDqd4nvdBJjX88EdlQmNE79s/Q='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-Y7XOaqb3xHVJKpktoUIK3999WnCuLCiCKX/KunUXDuQ=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-efJfnPzKY/HzDc5nJ2wWkSiKYd2oF9fm8/jZCPbdSY8=' 'sha256-K3UtwQb400La8rp7HyPZW3z3uzZp0T0qNUqQfZeJukY='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -991,6 +991,33 @@ body.com-equipe .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
 .senha-box input{flex:1 1 auto;min-width:0;margin-top:0}
 .senha-box .ver-senha{flex:0 0 auto;width:auto;min-width:84px;min-height:44px;padding:0 12px;font-size:14px}
 .lg-lembrar{margin:2px 0 4px;font-weight:500}
+
+/* integração com o CRM (11/12/2026): "A revisar" na aba Entregas e viagem em preparo */
+.revisar{margin:0 16px 12px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--warn-ink);border-radius:var(--r-card);background:var(--surface)}
+.revisar h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.revisar h3 .n{color:var(--muted);font-weight:500;margin-left:4px}
+.revisar .hint{margin:0 0 8px;color:var(--muted);font-size:12.5px}
+.liberar.preparo ul{margin:4px 0 8px;padding-left:18px;font-size:13px}
+.liberar.preparo button[disabled]{opacity:.5;cursor:not-allowed}
+
+/* aba Integrações (11/12/2026): só o admin da plataforma */
+body.com-integracoes .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+body.com-integracoes.com-equipe .tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+#t-integracoes{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7H6a5 5 0 0 0 0 10h3'/%3E%3Cpath d='M15 7h3a5 5 0 0 1 0 10h-3'/%3E%3Cpath d='M8 12h8'/%3E%3C/svg%3E")}
+#crmCorpo{display:grid;gap:12px}
+#crmCorpo h3{margin:4px 0 0;font-size:15px}
+.crm-token{display:block;font-size:14px;word-break:break-all;padding:8px;border-radius:8px;background:var(--surface);border:1px solid var(--line);user-select:all}
+.crm-cont{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.crm-cont>*{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--surface);display:grid;gap:2px;text-align:left;font:inherit;color:inherit}
+.crm-cont span{color:var(--muted);font-size:12.5px}.crm-cont b{font-size:20px}
+.crm-tabwrap{overflow-x:auto}
+.crm-tab{width:100%;border-collapse:collapse;font-size:13px}
+.crm-tab th,.crm-tab td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.crm-tab th{color:var(--muted);font-weight:600}
+.revisar .semrota li{cursor:default}
+.rev-busca{display:flex;gap:6px;margin-top:4px}
+.rev-busca input{flex:1;min-width:0}
+.revisar .btnrow{margin-top:4px}
 </style>
 </head>
 <body>
@@ -1044,6 +1071,7 @@ body.com-equipe .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
       <button class="tab" role="tab" id="t-rotas" aria-selected="false" data-tab="rotas" type="button">Rotas</button>
       <button class="tab" role="tab" id="t-lojas" aria-selected="false" data-tab="lojas" type="button">Lojas</button>
       <button class="tab" role="tab" id="t-relatorios" aria-selected="false" data-tab="relatorios" type="button">Relatórios</button>
+      <button class="tab" role="tab" id="t-integracoes" aria-selected="false" data-tab="integracoes" type="button" hidden>Integrações</button>
       <button class="tab" role="tab" id="t-agenda" aria-selected="false" data-tab="agenda" type="button">Agenda</button>
       <button class="tab" role="tab" id="t-equipe" aria-selected="false" data-tab="equipe" type="button" hidden>Equipe</button>
     </nav>
@@ -1069,6 +1097,7 @@ body.com-equipe .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
         </div>
         <div class="listhead"><p id="sampleNote" class="sample-note" hidden>Exemplo para testar: clientes fictícios nas cidades atendidas.</p><button type="button" id="btnClearSample" hidden>Limpar exemplo</button></div>
       </div>
+      <section id="revisarBox" class="revisar" aria-label="A revisar" hidden></section>
       <div id="quadro" class="quadro" aria-live="polite"></div>
       <div id="lista" class="lista" hidden>
         <div class="lista-filtros">
@@ -1108,6 +1137,15 @@ body.com-equipe .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
         <div id="agGrade" class="ag-grade" role="grid" aria-labelledby="agTit"></div>
       </section>
       <section class="card" id="agDia" hidden></section>
+    </div>
+
+    <div id="tab-integracoes" role="tabpanel" class="panel" style="padding:0" hidden>
+      <section class="card" id="crmCard">
+        <h2>Integrações</h2>
+        <p class="hint">Pedidos que entram sozinhos do CRM nesta empresa.</p>
+        <div id="crmChave" class="terc-codigo" hidden aria-live="polite"></div>
+        <div id="crmCorpo"></div>
+      </section>
     </div>
 
     <div id="tab-equipe" role="tabpanel" class="panel" style="padding:0" hidden>
@@ -1536,9 +1574,17 @@ function paraEstado(db) {
         sellerId: p.vendedor_id != null ? String(p.vendedor_id) : '', seller: vend(p),
         prev: p.previsao_chegada ? new Date(p.previsao_chegada).toISOString() : '', frete: p.frete_sugerido != null ? +p.frete_sugerido : 0,
         gratis: !!p.frete_gratis, modelo: p.modelo || '', cor: p.cor || '',
-        valor: venda.has(String(p.id)) ? +venda.get(String(p.id)).valor : null, entrada: venda.has(String(p.id)) ? +venda.get(String(p.id)).entrada : null
+        valor: venda.has(String(p.id)) ? +venda.get(String(p.id)).valor : null, entrada: venda.has(String(p.id)) ? +venda.get(String(p.id)).entrada : null,
+        // integração com o CRM: só leitura (a tela nunca grava estes campos; o banco recusa)
+        crm: p.origem === 'crm', liberado: p.liberado !== false, preparo: p.preparo || '', revisar: p.revisar || '', venda: p.numero_venda || ''
       };
     });
+  // "A revisar": pedidos em aberto com pendência para a logística (vindos do CRM) ou sem ponto no mapa
+  const revisar = db.pedidos.filter(p => ABERTOS.includes(p.status) && (p.revisar || p.lat == null || p.lon == null))
+    .sort((a, b) => a.id - b.id).map(p => ({
+      id: String(p.id), nome: (cli.get(String(p.cliente_id)) || {}).nome || 'Entrega', cidade: p.cidade || '', endereco: p.endereco || '', venda: p.numero_venda || '',
+      revisar: p.revisar || 'Endereço não encontrado no mapa', semMapa: p.lat == null || p.lon == null
+    }));
   const history = db.resultados.slice().sort((a, b) => String(a.registrado_em).localeCompare(String(b.registrado_em)) || a.pedido_id - b.pedido_id).map(r => {
     const p = ped.get(String(r.pedido_id)) || {}, c = cli.get(String(p.cliente_id)) || {};
     return {
@@ -1580,7 +1626,7 @@ function paraEstado(db) {
     return [r];
   } catch (e) { return []; } });   // viagem com plano estragado fica de fora; o resto abre normal
   const sellers = (db.membros || []).filter(m => m.ativo !== false).map(m => ({ id: String(m.id), nome: m.nome, papel: m.papel, ...(m.terceirizado ? { terceirizado: true, empresa: m.empresa_terceira || '', ate: m.acesso_ate || '' } : {}) }));
-  return { v: 1, sample: false, stores, settings, deliveries, history, tripAdj, tripReg, sellers };
+  return { v: 1, sample: false, stores, settings, deliveries, history, tripAdj, tripReg, sellers, revisar };
 }
 
 // ---------------------------------------------------------------- erros
@@ -1613,6 +1659,8 @@ function classificar(error, contexto) {
   if (!cod || /fetch|network|Failed|timeout/i.test(error.message || '')) return Object.assign(new Error('Sem conexão com o banco'), { rede: true });
   if (cod === 'PGRST301' || cod === 'PGRST303' || /jwt/i.test(error.message || '')) return Object.assign(new Error('Sua sessão expirou. Entre de novo.'), { sessao: true });
   if (cod === 'P0001' && error.message) return new ErroDefinitivo(error.message + '.', cod);
+  // trava da integração com o CRM: a mensagem do banco já diz o que fazer
+  if (cod === '23514' && /^Entrega em preparo no CRM/.test(error.message || '')) return new ErroDefinitivo(error.message + '.', cod);
   const msg = cod === '42501' ? 'Seu acesso não permite essa alteração'
     : cod === '23503' ? 'Esse item ainda está em uso e não pode ser removido'
     : cod === '23514' || cod === '23502' ? 'Algum valor está fora do permitido'
@@ -1827,6 +1875,63 @@ function criarNuvem(opts) {
     const { data, error } = await sb.rpc('empresa_criar', { p_nome: d.nome, p_prefixo: d.prefixo });
     if (error) throw erroTerc(error, 'cadastro da empresa');
     return data;
+  }
+
+  // ---- integração com o CRM (aba Integrações, só o admin da plataforma). A chave aparece uma vez:
+  // no banco fica só o hash. A carga recebida nunca vem para a tela (LGPD).
+  async function integracoesListar() {
+    const { data, error } = await sb.from('integracoes_crm').select('id,nome,tipo,ativo,criado_em,url_retorno').order('id');
+    if (error) throw classificar(error, 'integrações');
+    return (data || []).map(i => ({ id: String(i.id), nome: i.nome || 'CRM', ativo: !!i.ativo, criado: i.criado_em || '', retorno: i.url_retorno || '' }));
+  }
+  async function integracaoCriar(nome) {
+    const { data, error } = await sb.rpc('crm_integracao_criar', { p_nome: String(nome || 'CRM Maxpower').slice(0, 80) });
+    if (error) throw erroTerc(error, 'conectar o CRM');
+    return { id: String(data.id), token: String(data.token) };
+  }
+  async function integracaoNovaChave(id) {
+    const { data, error } = await sb.rpc('crm_integracao_nova_chave', { p_id: +id });
+    if (error) throw erroTerc(error, 'nova chave');
+    return String(data.token);
+  }
+  async function integracaoLigar(id, ativo) {
+    const { error } = await sb.rpc('crm_integracao_ligar', { p_id: +id, p_ativo: !!ativo });
+    if (error) throw erroTerc(error, ativo ? 'ligar a integração' : 'desligar a integração');
+  }
+  async function recebidosListar(status) {
+    const { data, error } = await sb.rpc('crm_recebidos', { p_limite: 50, p_status: status || null });
+    if (error) throw erroTerc(error, 'recebimentos do CRM');
+    return (data || []).map(r => ({ em: r.recebido_em, status: r.status, erro: r.erro || '', pedido: r.pedido_id != null ? String(r.pedido_id) : '', venda: r.numero_venda || '', integracao: r.integracao || '' }));
+  }
+  // caminho de volta: endereço de retorno e segredo de assinatura (aparece uma vez), avisos enviados
+  async function integracaoRetorno(id, url) {
+    const { data, error } = await sb.rpc('crm_integracao_retorno', { p_id: +id, p_url: url || null });
+    if (error) throw (error.code === '23514' ? new ErroDefinitivo('O endereço de retorno precisa começar com https://.', error.code) : erroTerc(error, 'endereço de retorno'));
+    return data && data.segredo ? String(data.segredo) : null;
+  }
+  async function integracaoNovoSegredo(id) {
+    const { data, error } = await sb.rpc('crm_integracao_novo_segredo', { p_id: +id });
+    if (error) throw erroTerc(error, 'novo segredo');
+    return String(data.segredo);
+  }
+  async function enviosListar() {
+    const { data, error } = await sb.rpc('crm_envios', { p_limite: 50, p_status: null });
+    if (error) throw erroTerc(error, 'avisos enviados');
+    return (data || []).map(e => ({ id: String(e.id), em: e.criado_em, integracao: e.integracao || '', evento: e.evento, status: e.status, tentativas: +e.tentativas || 0, erro: e.erro || '', venda: e.numero_venda || '' }));
+  }
+  async function envioReenviar(id) {
+    const { error } = await sb.rpc('crm_envio_reenviar', { p_id: +id });
+    if (error) throw erroTerc(error, 'reenviar o aviso');
+  }
+  const urlEntradaCrm = CONFIG.url + '/functions/v1/entrada-crm';
+  // "A revisar": a logística acha o ponto do pedido sem mapa ou dá a revisão por conferida.
+  // O CRM reenviando a mesma venda (mesmo endereço) mantém o ponto escolhido aqui.
+  async function revisarResolver(id, ponto) {
+    const row = { revisar: null };
+    if (ponto) Object.assign(row, { lat: +ponto.lat, lon: +ponto.lon, precisao: ponto.precision === 'city' ? 'city' : 'exact' });
+    const { data, error } = await sb.from('pedidos').update(row).eq('id', +id).select('id');
+    if (error) throw classificar(error, 'revisão do pedido');
+    if (!data || !data.length) throw new ErroDefinitivo('Sem permissão para alterar este pedido.', '42501');
   }
 
   async function conferirConexao() {
@@ -2348,7 +2453,7 @@ function criarNuvem(opts) {
     return k;
   }
 
-  return { aoVivo, pararAoVivo, sessao, entrar, entrarComCodigo, terceiros, terceiroCriar, terceiroNovoCodigo, terceiroAlterar, terceiroVeiculoSalvar, terceiroVeiculoRemover, sair, identificar, empresaAtual, escolherEmpresa, empresaCriar, equipe, equipeCriar, equipeNovaSenha, equipeAlterar, trocarMinhaSenha, conferirConexao, carregar, minhasVendas, minhasRotas, rastrear, enviarFoto, concluirEntrega, linksFotos, comprovacoes, conferir, limparFotosVencidas, doCache, ligar, agendar, sincronizar, pendentes, importarHistorico, get eu() { return eu; }, get base() { return base; }, set base(b) { base = b; } };
+  return { aoVivo, pararAoVivo, sessao, entrar, entrarComCodigo, terceiros, terceiroCriar, terceiroNovoCodigo, terceiroAlterar, terceiroVeiculoSalvar, terceiroVeiculoRemover, sair, identificar, empresaAtual, escolherEmpresa, empresaCriar, equipe, equipeCriar, equipeNovaSenha, equipeAlterar, trocarMinhaSenha, conferirConexao, carregar, minhasVendas, minhasRotas, rastrear, enviarFoto, concluirEntrega, linksFotos, comprovacoes, conferir, limparFotosVencidas, integracoesListar, integracaoCriar, integracaoNovaChave, integracaoLigar, recebidosListar, integracaoRetorno, integracaoNovoSegredo, enviosListar, envioReenviar, urlEntradaCrm, revisarResolver, doCache, ligar, agendar, sincronizar, pendentes, importarHistorico, get eu() { return eu; }, get base() { return base; }, set base(b) { base = b; } };
 }
 
 const api = { CONFIG, criarNuvem, senhaFraca, sessaoGuardada, lembrado, lembrarDeMim, linhas, soBanco, diferencas, pendencias, paraEstado, classificar, ehDb };
@@ -3417,10 +3522,14 @@ function fix(s) {
     // dados da venda: modelo e cor (o motorista vê); valor e entrada (o restante é calculado)
     modelo: String(d.modelo || '').slice(0, 80), cor: String(d.cor || '').slice(0, 40), valor: valorOk(d.valor), entrada: valorOk(d.entrada),
     pagoAntes: !!d.pagoAntes,   // a logística informa que o cliente já pagou: o motorista não precisa de comprovante
-    viaMotorista: typeof d.viaMotorista === 'string' ? d.viaMotorista : ''   // concluída pelo motorista (com fotos), quando
+    viaMotorista: typeof d.viaMotorista === 'string' ? d.viaMotorista : '',   // concluída pelo motorista (com fotos), quando
+    // integração com o CRM (só leitura): em preparo até o CRM liberar a saída
+    crm: !!d.crm, liberado: d.liberado !== false, preparo: String(d.preparo || '').slice(0, 300), revisar: String(d.revisar || '').slice(0, 300), venda: String(d.venda || '').slice(0, 40)
   })).filter(d => isFinite(d.lat) && isFinite(d.lon) && inBR(d.lat, d.lon));
   for (const d of o.deliveries) { if (d.valor == null) d.entrada = null; else if (d.entrada != null && d.entrada > d.valor) d.entrada = d.valor; }
   o.settings.motRestante = !!o.settings.motRestante;
+  // "A revisar": pedidos com pendência para a logística (vindos do CRM) ou sem ponto no mapa
+  o.revisar = Array.isArray(s.revisar) ? s.revisar.filter(r => r && r.id).map(r => ({ id: String(r.id), nome: String(r.nome || 'Entrega').slice(0, 120), cidade: String(r.cidade || '').slice(0, 120), endereco: String(r.endereco || '').slice(0, 300), venda: String(r.venda || '').slice(0, 40), revisar: String(r.revisar || '').slice(0, 300), semMapa: !!r.semMapa })) : [];
   o.sellers = Array.isArray(s.sellers) ? s.sellers.filter(m => m && m.nome).map(m => ({ id: String(m.id), nome: String(m.nome), papel: String(m.papel || ''), ...(m.terceirizado ? { terceirizado: true, empresa: String(m.empresa || ''), ate: String(m.ate || '').slice(0, 10) } : {}) })) : [];
   return o;
 }
@@ -3738,9 +3847,17 @@ function desliberar(id) {
   if (!r.done.length) S.tripReg = S.tripReg.filter(x => x !== r);
   save(); requestOptimize(0); toast('Liberação cancelada');
 }
+// viagem com moto ainda em preparo no CRM não pode ser liberada (o banco também recusa)
+function podeLiberar(t) {
+  const faltam = [...new Set(t.stops.map(x => x.del))].filter(d => d.crm && d.liberado === false)
+    .map(d => `${d.name}${d.venda ? ` (venda ${d.venda})` : ''}: ${d.preparo || 'em preparo'}`);
+  return { ok: !faltam.length, faltam };
+}
 function liberarHTML(t, idx) {
   if (MODO !== 'nuvem' || !NV || !NV.eu || !NV.eu.operacao) return '';
-  const r = regLib(t), mot = S.sellers.filter(m => m.papel === 'motorista' && !(m.terceirizado && m.ate && m.ate < todayISO())).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const r = regLib(t), pl = podeLiberar(t);
+  if (!r && !pl.ok) return `<div class="liberar preparo"><p><b>Em preparo no CRM:</b> a viagem só pode ser liberada ao motorista quando todas as motos estiverem aprovadas e o financeiro liberar.</p><ul>${pl.faltam.map(f => `<li>${esc(f)}</li>`).join('')}</ul><button type="button" class="primary" data-lib="${idx}" disabled>Liberar para o motorista</button></div>`;
+  const mot = S.sellers.filter(m => m.papel === 'motorista' && !(m.terceirizado && m.ate && m.ate < todayISO())).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   if (r) return `<div class="liberar ok"><p>Liberada para <b>${esc(r.motoristaNome || 'o motorista')}</b>, que vê esta rota no celular, com Google Maps e Waze.</p><button type="button" data-deslib="${esc(r.id)}">Cancelar liberação</button></div>`;
   if (!mot.length) return `<div class="liberar"><p>Para o motorista ver a rota no celular, a gestão cadastra o login dele com o perfil Motorista.</p></div>`;
   return `<div class="liberar"><label>Motorista<select data-libsel="${idx}"><option value="">Escolha</option>${mot.map(m => `<option value="${esc(m.id)}">${esc(m.nome)}${m.terceirizado ? ` (terceirizado${m.empresa ? ' · ' + esc(m.empresa) : ''})` : ''}</option>`).join('')}</select></label><button type="button" class="primary" data-lib="${idx}">Liberar para o motorista</button></div>`;
@@ -4055,10 +4172,12 @@ function netReason() {
   return `o servidor de rotas não respondeu${NET.roadErr ? ` (${NET.roadErr})` : ''}.`;
 }
 function showTab(name) {
-  girarAbas(name);
-  $$('.tab').forEach(t => { const sel = t.dataset.tab === name; t.setAttribute('aria-selected', String(sel)); t.tabIndex = sel ? 0 : -1; });
   if (name === 'equipe' && !podeEquipe()) name = 'entregas';
-  ['entregas', 'rotas', 'lojas', 'relatorios', 'agenda', 'equipe'].forEach(n => { $('#tab-' + n).hidden = n !== name; });
+  if (name === 'integracoes' && !podeIntegracoes()) name = 'entregas';
+  girarAbas(name);
+  if (name !== 'integracoes') crmMostrar = null;   // chave e segredo aparecem uma vez só
+  $$('.tab').forEach(t => { const sel = t.dataset.tab === name; t.setAttribute('aria-selected', String(sel)); t.tabIndex = sel ? 0 : -1; });
+  ['entregas', 'rotas', 'lojas', 'relatorios', 'integracoes', 'agenda', 'equipe'].forEach(n => { $('#tab-' + n).hidden = n !== name; });
   const mudou = document.body.dataset.tab !== name;
   document.body.dataset.tab = name;
   if (mudou) renderMap();
@@ -4066,6 +4185,7 @@ function showTab(name) {
   if (name === 'agenda') renderAgenda();
   if (name === 'lojas') renderTerceiros(true);
   if (name === 'equipe') renderEquipe(true);
+  if (name === 'integracoes') renderIntegracoes(true);
   try { if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name); } catch (e) {}
 }
 function renderDrivers() {
@@ -4076,7 +4196,7 @@ function renderDrivers() {
 // A aba aberta fica sempre no centro; as vizinhas aparecem dos lados e a lista não tem fim
 // (depois de Agenda vem Entregas). Setas, arrastar o dedo e as teclas ← → trocam de aba.
 const ABAS_BASE = ['entregas', 'rotas', 'lojas', 'relatorios', 'agenda'];
-let ABAS = ABAS_BASE.slice();   // + 'equipe' para admin e gestão (ligarAbaEquipe)
+let ABAS = ABAS_BASE.slice();   // + 'integracoes' (admin da plataforma) e 'equipe' (admin e gestão): ligarAbaEquipe
 let abaCentro = null;
 function centralizarAbas() {
   const nav = $('.tabs'), at = nav && nav.querySelector('[aria-selected=true]');
@@ -4209,6 +4329,8 @@ function alertaParada(st) {
   const a = [];
   if (st.late > 60) a.push(`Chega ${fmtDur(st.late)} depois do horário do cliente`);
   if (st.del.precision === 'city') a.push('Local aproximado: ajuste o pino');
+  if (st.del.crm && st.del.liberado === false) a.push(esc(`Em preparo: ${st.del.preparo || 'aguardando o CRM'}`));
+  if (st.del.revisar) a.push(esc(`A revisar: ${st.del.revisar}`));
   return a.map(x => `<span class="alerta">${x}</span>`).join('');
 }
 const saiuDia = (t, iso) => { const x = isoDia(dataDe(t, t.depart)); return x === Dia.somaDia(iso, -1) ? 'ontem' : dataLonga(x); };
@@ -4286,8 +4408,37 @@ function tituloDia() {
 function renderEntregas() {
   $$('#vistaSel [data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista === VISTA.modo)));
   $('#quadro').hidden = VISTA.modo !== 'quadro'; $('#lista').hidden = VISTA.modo !== 'lista';
-  agruparDias(); renderDiaSel(); renderQuadro(); renderList(); renderDetalhe();
+  agruparDias(); renderDiaSel(); renderQuadro(); renderList(); renderDetalhe(); renderRevisar();
 }
+function renderRevisar() {
+  const el = $('#revisarBox'); if (!el) return;
+  const L = (S.revisar || []);
+  el.hidden = !L.length;
+  const pode = !!(NV && NV.eu && NV.eu.operacao);
+  const acao = r => !pode ? '' : r.semMapa
+    ? `<div class="rev-busca"><input data-revend="${esc(r.id)}" value="${esc([r.endereco, r.cidade].filter(Boolean).join(', '))}" aria-label="Endereço de ${esc(r.nome)}" maxlength="300"><button type="button" data-revbusca="${esc(r.id)}">Achar no mapa</button></div>`
+    : `<div class="btnrow"><button type="button" data-revok="${esc(r.id)}">Conferido</button></div>`;
+  el.innerHTML = L.length ? `<h3>A revisar <span class="n">${L.length}</span></h3><p class="hint">Entregas vindas do CRM que a logística precisa conferir. As sem ponto no mapa ficam fora do cálculo até o endereço ser achado.</p><ul class="semrota">${L.map(r => `<li data-did="${esc(r.id)}"><b>${esc(r.nome)}${r.venda ? ` · venda ${esc(r.venda)}` : ''}</b><small>${esc(r.cidade)}</small><span class="alerta">${esc(r.revisar)}</span>${acao(r)}</li>`).join('')}</ul>` : '';
+}
+$('#revisarBox').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || !NV || !NV.eu || !NV.eu.operacao) return;
+  const id = b.dataset.revbusca || b.dataset.revok; if (!id) return;
+  b.disabled = true;
+  try {
+    if (b.dataset.revbusca) {
+      const q = ($(`[data-revend="${id}"]`) || {}).value || '';
+      let achou = [];
+      try { achou = await geocode(q); } catch (x) {}
+      if (!achou.length) { toast('Endereço não encontrado: tente rua, bairro e cidade'); return; }
+      await NV.revisarResolver(id, achou[0]);
+      toast(achou[0].precision === 'city' ? 'Ponto no centro da cidade: confira o pino na lista' : 'Ponto encontrado: a entrega entrou no cálculo');
+    } else { await NV.revisarResolver(id); toast('Revisão conferida'); }
+    S.revisar = (S.revisar || []).filter(x => x.id !== id);
+    if (!NV.pendentes()) { try { S = await NV.carregar(fixN); } catch (x) {} }
+    renderAll(); requestOptimize(0);
+  } catch (x) { toast(x.message || 'Não deu certo agora'); }
+  finally { b.disabled = false; }
+});
 // ---- explicações: ícone "i" no alto do bloco; o texto aparece num balão ao passar o mouse, focar ou tocar
 // Marque a explicação com class="dica" (p ou small). Cada bloco junta as suas explicações num só ícone;
 // em chaves e opções o ícone fica ao lado do nome. Vale também para o que é desenhado depois (MutationObserver).
@@ -4820,10 +4971,14 @@ async function recarregarEquipe() { try { if (!NV.pendentes()) { S = await NV.ca
 // (supabase/migrations/20261211180000_equipe.sql). Entregadores terceirizados continuam na aba Lojas.
 const podeEquipe = () => MODO === 'nuvem' && !!NV && !!NV.eu && ['admin', 'gestao'].includes(NV.eu.papel);
 function ligarAbaEquipe() {
-  const pode = podeEquipe();
+  const pode = podeEquipe(), integ = podeIntegracoes();
   $('#t-equipe').hidden = !pode;
-  ABAS = pode ? [...ABAS_BASE, 'equipe'] : ABAS_BASE.slice();
+  $('#t-integracoes').hidden = !integ;
+  ABAS = ABAS_BASE.slice();
+  if (integ) ABAS.splice(ABAS.indexOf('relatorios') + 1, 0, 'integracoes');   // logo depois de Relatórios
+  if (pode) ABAS.push('equipe');
   document.body.classList.toggle('com-equipe', pode);
+  document.body.classList.toggle('com-integracoes', integ);
 }
 const PAPEIS_EQUIPE = ['gestao', 'logistica', 'gestor_comercial', 'vendedor', 'motorista'];
 let eqFiltro = 'ativos', eqPessoas = [], eqEditando = null;
@@ -4952,6 +5107,77 @@ $('#tab-equipe').addEventListener('submit', async e => {
     await NV.equipeAlterar(f.dataset.eqform, { papel, escopo: loja ? 'loja' : 'geral', loja, gestor: papel === 'vendedor' ? f.elements.gestor.value : '' });
     eqEditando = null; toast('Cadastro atualizado'); await renderEquipe(true);
   } catch (x) { err.textContent = x.message || 'Não deu para salvar agora.'; }
+});
+// ================= aba Integrações: pedidos que entram sozinhos de outros sistemas e aviso de volta (só o admin da plataforma)
+// 11/12/2026: entrada do CRM. 12/12/2026: várias integrações por empresa e caminho de volta (endereço de retorno + segredo).
+// Chave e segredo aparecem uma vez (a chave fica só em hash; o segredo, fora do alcance da tela). A carga recebida nunca vem para a tela (LGPD).
+const podeIntegracoes = () => MODO === 'nuvem' && !!NV && !!NV.eu && !!NV.eu.plataforma;
+let crmMostrar = null, crmFiltro = '', crmLista = [], crmRecebidos = null, crmEnvios = [];
+const SIT_CRM = { ok: 'OK', erro: 'Erro', revisar: 'A revisar' };
+const EVT_CRM = { em_rota: 'Saiu para entrega', entregue: 'Entregue', falhou: 'Não entregue' };
+const ENV_CRM = { pendente: 'Na fila', enviado: 'Enviado', falhou: 'Falhou' };
+const dataHora = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${ddmm(d)} ${hhmm(d.getHours() * 3600 + d.getMinutes() * 60)}`; };
+function crmCaixa() {
+  const caixa = $('#crmChave'), m = crmMostrar;
+  caixa.hidden = !m;
+  caixa.innerHTML = !m ? '' : m.tipo === 'chave'
+    ? `<p><b>Chave da integração ${esc(m.nome)}</b></p><code class="crm-token">${esc(m.valor)}</code><p class="hint">Guarde agora: esta chave não aparece de novo. Ela vai no .env do CRM (ROTAS_TOKEN).</p><div class="btnrow"><button type="button" data-crm-copiar="mostrado">Copiar</button></div>`
+    : `<p><b>Segredo do retorno de ${esc(m.nome)}</b></p><code class="crm-token">${esc(m.valor)}</code><p class="hint">Guarde agora: este segredo não aparece de novo. Ele vai no .env do CRM (ROTAS_WEBHOOK_SECRET) e serve para o CRM conferir que o aviso veio do Rotas.</p><div class="btnrow"><button type="button" data-crm-copiar="mostrado">Copiar</button></div>`;
+}
+function crmCartao(i) {
+  return `<div class="eq-item crm-int" data-int="${esc(i.id)}"><div class="eq-quem"><b>${esc(i.nome)}</b> <span class="eq-pill ${i.ativo ? 'ok' : 'off'}">${i.ativo ? 'Ligada' : 'Desligada'}</span></div>
+<div><small>Endereço de entrada</small><code class="crm-token">${esc(NV.urlEntradaCrm)}</code></div>
+<div class="btnrow eq-acoes"><button type="button" data-crm-copiar="url">Copiar</button><button type="button" data-crm-chave="${esc(i.id)}">Gerar nova chave</button><button type="button" data-crm-ligar="${esc(i.id)}" data-v="${i.ativo ? 0 : 1}">${i.ativo ? 'Desligar' : 'Ligar'}</button></div>
+<label>Endereço de retorno <small>opcional</small><input data-crm-urlret="${esc(i.id)}" type="url" inputmode="url" maxlength="500" placeholder="https://…" value="${esc(i.retorno || '')}"></label>
+<p class="hint">O Rotas avisa este endereço quando a entrega sai, é concluída (com as fotos) ou não acontece. Deixe vazio para não avisar.</p>
+<div class="btnrow eq-acoes"><button type="button" data-crm-salvaret="${esc(i.id)}">Salvar retorno</button>${i.retorno ? `<button type="button" data-crm-novoseg="${esc(i.id)}">Gerar novo segredo</button>` : ''}</div></div>`;
+}
+async function renderIntegracoes(recarregar) {
+  if (!podeIntegracoes()) return;
+  const corpo = $('#crmCorpo');
+  crmCaixa();
+  if (recarregar) {
+    try {
+      crmLista = await NV.integracoesListar();
+      const [todos, filtrados, envios] = await Promise.all([NV.recebidosListar(null), crmFiltro ? NV.recebidosListar(crmFiltro) : null, NV.enviosListar()]);
+      crmRecebidos = { todos, lista: filtrados || todos }; crmEnvios = envios;
+    } catch (e) { corpo.innerHTML = `<p class="hint">${esc(e.message || 'Sem conexão com o sistema')}</p>`; return; }
+  }
+  if (!crmLista.length) { corpo.innerHTML = `<p>Nenhum sistema conectado. Ao conectar, o Rotas gera uma chave para colocar no CRM; a integração nasce desligada.</p><div class="btnrow"><button type="button" class="primary" data-crm-conectar="1">Conectar o CRM</button></div>`; return; }
+  const R0 = crmRecebidos || { todos: [], lista: [] }, hoje = todayISO();
+  const nHoje = R0.todos.filter(r => r.em && isoDia(new Date(r.em)) === hoje).length, nErro = R0.todos.filter(r => r.status === 'erro').length, nRev = (S.revisar || []).length;
+  corpo.innerHTML = `${crmLista.map(crmCartao).join('')}
+<div class="btnrow"><button type="button" data-crm-nova="1">Nova integração</button></div>
+<div class="crm-cont"><div><span>Recebidos hoje</span><b>${nHoje}</b></div><div><span>Com erro</span><b>${nErro}</b></div><button type="button" data-crm-revisar="1"><span>A revisar</span><b>${nRev}</b></button></div>
+<h3>Últimos recebimentos</h3>
+<div class="eq-filtro" role="group" aria-label="Mostrar">${[['', 'Todos'], ['ok', 'OK'], ['erro', 'Erro'], ['revisar', 'A revisar']].map(([k, t]) => `<button type="button" data-crmf="${k}" aria-pressed="${k === crmFiltro}">${t}</button>`).join('')}</div>
+${R0.lista.length ? `<div class="crm-tabwrap"><table id="crmTabela" class="crm-tab"><thead><tr><th>Quando</th><th>Venda</th><th>Integração</th><th>Situação</th><th>Motivo</th></tr></thead><tbody>${R0.lista.map(r => `<tr><td>${esc(dataHora(r.em))}</td><td>${esc(r.venda || '—')}</td><td>${esc(r.integracao || '')}</td><td>${esc(SIT_CRM[r.status] || r.status)}</td><td>${esc(r.erro || '')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint" id="crmTabela">Nada recebido ainda.</p>'}
+<h3>Últimos avisos enviados</h3>
+${crmEnvios.length ? `<div class="crm-tabwrap"><table id="crmEnvios" class="crm-tab"><thead><tr><th>Quando</th><th>Venda</th><th>Integração</th><th>Aviso</th><th>Situação</th><th>Tentativas</th><th>Erro</th><th></th></tr></thead><tbody>${crmEnvios.map(e => `<tr><td>${esc(dataHora(e.em))}</td><td>${esc(e.venda || '—')}</td><td>${esc(e.integracao)}</td><td>${esc(EVT_CRM[e.evento] || e.evento)}</td><td>${esc(ENV_CRM[e.status] || e.status)}</td><td>${e.tentativas}</td><td>${esc(e.erro || '')}</td><td>${e.status === 'falhou' ? `<button type="button" data-crm-reenviar="${esc(e.id)}">Reenviar</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint" id="crmEnvios">Nenhum aviso enviado ainda. Os avisos saem quando há endereço de retorno.</p>'}`;
+}
+$('#tab-integracoes').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || !podeIntegracoes()) return;
+  const ds = b.dataset, nomeDe = id => (crmLista.find(x => x.id === String(id)) || {}).nome || 'CRM';
+  const tentar = async (fn, ok) => { b.disabled = true; try { await fn(); if (ok) toast(ok); } catch (x) { toast(x.message || 'Não deu certo agora'); } finally { b.disabled = false; } await renderIntegracoes(true); };
+  if (ds.crmConectar) return tentar(async () => { const r = await NV.integracaoCriar('CRM Maxpower'); crmMostrar = { tipo: 'chave', valor: r.token, nome: 'CRM Maxpower' }; }, 'CRM conectado: copie a chave');
+  if (ds.crmNova) {
+    const nome = (prompt('Nome da integração (ex.: CRM Maxpower, Planilha de vendas)') || '').trim();
+    if (!nome) return;
+    if (nome.length < 2 || nome.length > 80) { toast('Use um nome de 2 a 80 letras'); return; }
+    return tentar(async () => { const r = await NV.integracaoCriar(nome); crmMostrar = { tipo: 'chave', valor: r.token, nome }; }, 'Integração criada: copie a chave');
+  }
+  if (ds.crmChave) { if (!confirm('A chave atual para de funcionar na hora. Continuar?')) return; return tentar(async () => { crmMostrar = { tipo: 'chave', valor: await NV.integracaoNovaChave(ds.crmChave), nome: nomeDe(ds.crmChave) }; }, 'Nova chave gerada'); }
+  if (ds.crmLigar) return tentar(() => NV.integracaoLigar(ds.crmLigar, ds.v === '1'), ds.v === '1' ? 'Integração ligada' : 'Integração desligada');
+  if (ds.crmSalvaret) {
+    const url = ($(`[data-crm-urlret="${ds.crmSalvaret}"]`) || {}).value.trim();
+    if (url && !/^https:\/\/\S+$/.test(url)) { toast('O endereço de retorno precisa começar com https://'); return; }
+    return tentar(async () => { const seg = await NV.integracaoRetorno(ds.crmSalvaret, url); if (seg) crmMostrar = { tipo: 'segredo', valor: seg, nome: nomeDe(ds.crmSalvaret) }; }, url ? 'Endereço de retorno salvo' : 'Aviso de volta desligado');
+  }
+  if (ds.crmNovoseg) { if (!confirm('O segredo atual para de valer na hora: o CRM precisa receber o novo. Continuar?')) return; return tentar(async () => { crmMostrar = { tipo: 'segredo', valor: await NV.integracaoNovoSegredo(ds.crmNovoseg), nome: nomeDe(ds.crmNovoseg) }; }, 'Novo segredo gerado'); }
+  if (ds.crmReenviar) return tentar(() => NV.envioReenviar(ds.crmReenviar), 'Aviso de volta na fila');
+  if (ds.crmf != null) { crmFiltro = ds.crmf; return renderIntegracoes(true); }
+  if (ds.crmCopiar) { const t = ds.crmCopiar === 'mostrado' ? (crmMostrar || {}).valor || '' : NV.urlEntradaCrm; try { await navigator.clipboard.writeText(t); toast('Copiado'); } catch (x) { toast('Não deu para copiar: selecione e copie'); } return; }
+  if (ds.crmRevisar) { showTab('entregas'); const r = $('#revisarBox'); if (r && !r.hidden) r.scrollIntoView({ block: 'start' }); }
 });
 // Empresas do sistema: só o admin da plataforma
 function renderEmpresas() {
@@ -5155,6 +5381,9 @@ function delHTML(d, aberto, linha) {
     else if (!R) eta = 'Calculando…';
     const flags = [];
     if (d.precision === 'city') flags.push('local aproximado (centro da cidade): ajuste o pino');
+    if (!d.done && d.crm && d.liberado === false) flags.push(esc(`Em preparo: ${d.preparo || 'aguardando o CRM'}`));
+    if (!d.done && d.revisar) flags.push(esc(`A revisar: ${d.revisar}`));
+    if (d.venda) flags.push(esc(`Venda ${d.venda} (CRM)`));
     if (!d.done && !String(d.phone || '').replace(/\D/g, '')) flags.push('falta o WhatsApp do cliente');
     if (!d.done && isPast(d.date)) flags.push('a data marcada já passou: entrou no primeiro dia');
     if (!d.done && S.settings.skipSunday && ehDomingo(d.date)) flags.push('data marcada num domingo: com "Pular domingo" ligado, vai na segunda');
@@ -5588,7 +5817,9 @@ function bind() {
     const lb = e.target.closest('[data-lib]');
     if (lb && R && R.trips[+lb.dataset.lib]) {
       const sel = $(`[data-libsel="${lb.dataset.lib}"]`);
-      if (!sel || !sel.value) { toast('Escolha o motorista'); if (sel) sel.focus(); }
+      const pl = podeLiberar(R.trips[+lb.dataset.lib]);
+      if (!pl.ok) toast('Em preparo no CRM: ' + pl.faltam.join('; '));
+      else if (!sel || !sel.value) { toast('Escolha o motorista'); if (sel) sel.focus(); }
       else liberar(R.trips[+lb.dataset.lib], sel.value);
     }
     const dl = e.target.closest('[data-deslib]');
@@ -5794,7 +6025,7 @@ function bind() {
   });
   $('#btnWipe').addEventListener('click', e => twoStep(e.currentTarget, 'Toque de novo para apagar tudo', () => { S.deliveries = []; S.sample = false; openEdit.clear(); save(); requestOptimize(0); toast('Entregas apagadas'); }));
   $('#sheetClose').addEventListener('click', () => { $('#sheet').hidden = true; });
-  window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if (['entregas', 'rotas', 'lojas', 'relatorios', 'agenda'].includes(t)) showTab(t); });
+  window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if (['entregas', 'rotas', 'lojas', 'relatorios', 'agenda', 'integracoes', 'equipe'].includes(t)) showTab(t); });
   // agenda
   $('#tab-agenda').addEventListener('click', e => {
     const nav = e.target.closest('[data-ag]');
