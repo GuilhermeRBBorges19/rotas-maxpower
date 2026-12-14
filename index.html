@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Segurança: o navegador só aceita o que a página precisa. connect-src aceita https: porque o servidor
      de rotas próprio (OSRM) é configurável na aba Lojas. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-bY0LU/3g3wMW+Mxad+qfA36tTg6ghOCJElrPf5iBOAo=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-QnFhwr8wh8ECUA+Jp3S4R0HVAoXnIVjpz0TCahaO+zU=' 'sha256-rnd0Yb++W66oH3zT7iBffoNCBtwQwxDY70L+p0hkJmw='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VhkpsWunztPg6JExcr2+rcy3JJEJX+CuxXGE12a0MjI=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-Qdi7c0qBLEG4dqVb60EP6Be185EO/6LAyuUZnv3R5HQ=' 'sha256-bY0LU/3g3wMW+Mxad+qfA36tTg6ghOCJElrPf5iBOAo=' 'sha256-cbTtod4bf7cABxSgOQf1aJGLKYZpK2uOxHiB5eGpFGk=' 'sha256-m14nf03OBlbOV8i42oHl46WlExLxOFCVevKyTfgXUkM=' 'sha256-QnFhwr8wh8ECUA+Jp3S4R0HVAoXnIVjpz0TCahaO+zU=' 'sha256-Qak/r9lreeIXZ/2QwwpJAPB6HEtPdwqD4yoPlb9L1WA='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://tile.openstreetmap.org https://grkvtjnatbmoiuaxwseu.supabase.co; connect-src 'self' https: wss://grkvtjnatbmoiuaxwseu.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1047,6 +1047,8 @@ body.com-integracoes.com-equipe .tabs{grid-template-columns:repeat(7,minmax(0,1f
 .nt-tipos legend{font-weight:600;margin-bottom:6px}
 .nt-tipos label.switch small{display:block;width:100%}
 .aviso-ios{padding:10px 12px;border-radius:10px;background:var(--surface2);line-height:1.45}
+/* 14/12/2026: o selo do servidor de rotas ("Estradas reais", "Modo estimativa") saiu do topo; o modo estimativa já é explicado no quadro das rotas */
+#modeChip{display:none!important}
 </style>
 </head>
 <body>
@@ -6208,9 +6210,11 @@ function whenLeaflet(cb) {
 const PAPEL = { admin: 'Administrador', gestao: 'Gestão', logistica: 'Logística', gestor_comercial: 'Gestor comercial', vendedor: 'Vendedor', motorista: 'Motorista' };
 const fixN = s => { const o = fix({ ...s, nuvem: true }); o.settings.orsKey = localStorage.getItem(KEY_ORS) || ''; return o; };
 let estadoNuvem = 'salvo', trocaT = 0;
+// 14/12/2026: com tudo salvo o botão some (o perfil fica no botão da foto); aparece só para entrar ou para avisar
+// "sem internet" e "sessão expirada"
 function chip() {
   const c = $('#userChip');
-  c.hidden = !NV;
+  c.hidden = !NV || (MODO === 'nuvem' && ['salvo', 'salvando'].includes(estadoNuvem));
   if (!NV) return;
   if (MODO !== 'nuvem') { c.textContent = 'Entrar'; c.dataset.s = ''; c.title = 'Os dados estão só neste aparelho. Toque para entrar no sistema.'; return; }
   const k = NV.pendentes();
