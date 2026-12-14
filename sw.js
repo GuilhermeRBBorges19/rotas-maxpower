@@ -1,5 +1,5 @@
 /* Rotas Maxpower — guarda o aplicativo para abrir sem internet. Rotas, endereços e mapa continuam vindo da internet. */
-const VERSAO = 'rotas-v25';
+const VERSAO = 'rotas-v26';
 const APP = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSAO).then(c => c.addAll(APP)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('rotas-') && k !== VERSAO).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -25,4 +25,26 @@ self.addEventListener('fetch', e => {
   }
   // mapa (Leaflet) e fontes já vêm dentro do index.html: nada de bibliotecas de terceiros
   // rotas, endereços e mapa: sempre da internet (o app tem modo estimativa se falhar)
+});
+
+// Avisos no celular (14/12/2026): a mensagem chega cifrada do serviço de push do aparelho (sem serviço de terceiros)
+// e vem sem o nome do cliente. Tocar no aviso abre (ou traz para frente) o Rotas na aba indicada.
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { corpo: e.data ? e.data.text() : '' }; }
+  const titulo = String(d.titulo || 'Rotas Maxpower').slice(0, 120);
+  e.waitUntil(self.registration.showNotification(titulo, {
+    body: String(d.corpo || '').slice(0, 1500), tag: d.tag || undefined, renotify: !!d.tag,
+    icon: './icon-192.png', badge: './icon-192.png', data: { url: String(d.url || '#entregas') }
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const destino = new URL((e.notification.data && e.notification.data.url) || '#entregas', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(janelas => {
+    const minha = janelas.find(j => j.url.startsWith(self.registration.scope));
+    // janela já aberta: só muda de aba (sem recarregar, para não perder o que ainda não foi enviado)
+    if (minha) { minha.postMessage({ tipo: 'rotas-abrir', url: destino }); return minha.focus(); }
+    return self.clients.openWindow(destino);
+  }));
 });
